@@ -36,5 +36,11 @@ jobs:
         run: node exhibit/check-live-parity.cjs
       - name: Reproduce 5000 input variations in the browser SQLite engine
         run: node exhibit/check-live-sweep.cjs
+      - name: Verify server restore decisions and lost confirmations
+        run: node exhibit/check-server-engine.cjs
+      - name: Reproduce the HTTP server restore evidence
+        run: python exhibit/record-server-http.py --check
+      - name: Compare server restore decisions with read-only SQL
+        run: python comparison/check_server_preflight.py
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py

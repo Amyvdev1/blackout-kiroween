@@ -1,6 +1,7 @@
 /* Optional shell regression tests; Playwright is never required by the exhibit. */
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const { default: AxeBuilder } = require('@axe-core/playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
@@ -37,6 +38,7 @@ async function main() {
     await page.locator('#open-live').click();
     await synced('live');
     assert.equal(await page.evaluate(() => document.activeElement.id),'live-id');
+    assert.equal(await page.getByRole('heading',{level:1}).count(),1);
     assert.ok(await idle.isVisible());
     assert.equal(await badge.innerText(),'Awaiting run');
     assert.equal(await page.locator('#live-form .setup-step').count(),3);
@@ -105,7 +107,30 @@ async function main() {
       assert.ok(await page.locator(selector).first().evaluate(el => parseFloat(getComputedStyle(el).borderTopLeftRadius) >= 10),selector+' must use the global rounded system');
     }
     assert.deepEqual(errors,[]);
-    console.log('Passed sidebar/native/hash/open-live sync, three native setup groups, real idle/complete/error monitor, focus, same-mode result/download preservation, invalidation, four visible mobile modes, 16 responsive combinations and global rounded controls.');
+    await page.goto(pathToFileURL(path.join(__dirname,'server.html')).href);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.className),'skip-link');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id),'server-workspace');
+    assert.equal(await page.getByRole('heading',{level:1}).count(),1);
+    assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'⌘\nServer recovery lab\n›');
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:1000});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server overflow at '+width);
+    }
+    let scan = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    assert.deepEqual(scan.violations.map(v => ({id:v.id,targets:v.nodes.map(n=>n.target)})),[],'server initial accessibility');
+    await page.selectOption('#server-backup','current');
+    await page.locator('#server-check').click();
+    await page.locator('#server-evidence').waitFor({state:'visible'});
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:1000});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server trace overflow at '+width);
+    }
+    scan = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    assert.deepEqual(scan.violations.map(v => ({id:v.id,targets:v.nodes.map(n=>n.target)})),[],'server trace accessibility');
+    assert.deepEqual(errors,[]);
+    console.log('Passed sidebar/native/hash/open-live sync, three native setup groups, real idle/complete/error monitor, focus, same-mode result/download preservation, invalidation, four visible mobile modes, 20 unique mode/page-width combinations, global rounded controls, server skip link and two server axe scans.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode=1; });

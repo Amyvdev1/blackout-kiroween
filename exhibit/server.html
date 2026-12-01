@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1018">
+<title>Server recovery lab · BLACKOUT</title>
+<link rel="stylesheet" href="workspace.css">
+<style>
+
+.server-workspace .hero-copy h1 span{color:var(--gold)}
+.server-workspace .hero{margin-top:0}
+.server-workspace .layout{display:flex;align-items:flex-start;gap:20px;margin-top:22px}
+.server-workspace #server-form{flex:0 0 38%;min-width:0}
+.server-workspace .layout>section{flex:1;min-width:0}
+.server-workspace .row{margin-bottom:19px}
+.server-workspace label{display:block;font-size:.85rem;color:var(--mute)}
+.server-workspace select,.server-workspace input[type="text"]{display:block;width:100%;margin-top:8px;min-width:0}
+.server-workspace input[type="text"]{border:1px solid #637086;border-radius:11px;background:#0f1c2c;color:var(--ink);padding:12px;font:400 .85rem/1.5 var(--sans)}
+.server-workspace input[type="checkbox"]{height:18px;width:18px;vertical-align:middle;accent-color:var(--gold)}
+.server-workspace .controls{display:flex;gap:10px;flex-wrap:wrap}
+.server-workspace #server-run,.server-workspace .history li p,.server-workspace code{font:400 .75rem/1.7 var(--mono);overflow-wrap:anywhere}
+.server-workspace .status{padding:14px;border:1px solid #685b3d;border-radius:12px;background:#2b291f;font-size:.85rem;color:var(--amber)}
+.server-workspace #server-probe{margin-top:20px}
+.server-workspace .history{margin:24px 0;padding:22px;background:#131e2d;border:1px solid #2d3c50;border-radius:20px}
+.server-workspace .history ol{padding-left:24px}
+.server-workspace .history li{margin:12px 0}
+.server-workspace .history details{padding:13px;background:#192536;border:1px solid #3a4b60;border-radius:12px}
+.server-workspace .history summary{overflow-wrap:anywhere}
+.server-workspace .history p{font-size:.85rem;color:var(--mute)}
+.server-workspace .server-notes{padding:20px;background:#131e2d;border:1px solid #2d3c50;border-radius:20px;margin:24px 0}
+.server-workspace #server-trace th:first-child{width:30%}
+@media(max-width:900px){.server-workspace .layout{display:block}.server-workspace #server-form{margin-bottom:18px}}
+@media(max-width:440px){.server-workspace .history{padding:18px 14px}.server-workspace .hero h1{font-size:2rem}}
+</style>
+<script defer src="vendor/sql-asm.js"></script>
+<script defer src="server-engine.js"></script>
+<script defer src="server-ui.js"></script>
+<script src="cinematic.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#server-workspace">Skip to server recovery workspace</a>
+<aside class="app-sidebar" aria-label="BLACKOUT workspace navigation">
+  <div><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div><p class="sidebar-subtitle">Recovery decision workspace</p></div>
+  <p class="nav-label">Workspace</p>
+  <nav class="app-nav" aria-label="Recovery modes">
+    <a class="nav-button" href="index.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#predict"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#compare"><span class="nav-icon" aria-hidden="true">⇄</span><span>Compare plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span><span>Fresh recovery</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="server.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span><span>Server recovery lab</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+  </nav>
+  <p class="nav-label">Resources</p>
+  <div class="resource-links"><a href="evidence.json"><span aria-hidden="true">↓</span> Recorded JSON</a><a href="crash-evidence.json"><span aria-hidden="true">↓</span> Crash evidence</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb"><span aria-hidden="true">↗</span> Python recovery lab</a><a href="index.html#evidence-heading"><span aria-hidden="true">?</span> Evidence guide</a></div>
+  <div class="sidebar-foot"><strong>Synthetic lab</strong>Local simulations only.<br>No real payments or infrastructure.</div>
+</aside>
+<main class="app-main server-workspace">
+<header class="app-topbar"><div class="breadcrumb"><span>BLACKOUT</span><span>/</span><strong>Server recovery lab</strong></div><span class="topbar-tag">Synthetic recovery lab</span></header>
+<div class="hero"><div class="hero-copy"><div class="kicker">Verify the image. Bind the approval.</div><h1>Can this server <span>reopen?</span></h1>
+<p class="intro">Transfer T-47 authorized $93.17 for Harbor Studio. Restore a backup into a fresh SQLite database and check who actually received the payment.</p>
+</div><aside class="hero-aside" aria-label="Conceptual recovery artwork"><figure class="hero-art"><img src="assets/art/blackout-obsidian-core.webp" alt="" width="832" height="1040"><figcaption>Concept art, not evidence</figcaption></figure></aside></div>
+<div class="provenance" aria-label="Evidence scope"><span class="record-label">Fresh browser execution</span><span>Browser SQLite · Synthetic server data</span><span class="boundary">Local simulation · Not production infrastructure</span></div>
+<noscript><p>Enable JavaScript to use this lab, or run <code>python -m scenarios.server_restore</code> in the repository.</p></noscript>
+<section class="workspace-shell" id="server-workspace" tabindex="-1" aria-label="Server restore workspace">
+<div class="layout">
+<form class="panel" id="server-form">
+<h2>Restore settings</h2>
+<label class="row">Backup<select id="server-backup"><option value="wrong-payee">Copy A · checkpoint 100</option><option value="current">Copy B · checkpoint 100</option><option value="older">Archive · checkpoint 90</option></select></label>
+<label class="row">Application version<select id="server-version"><option value="1">1</option><option value="2" selected>2</option></select></label>
+<label class="row">Minimum recovery point<select id="server-point"><option value="95">95</option><option value="100" selected>100</option></select></label>
+<label class="row">Shift note (optional)<input type="text" maxlength="240" id="server-note"></label>
+<button type="submit" id="server-check">Restore and verify</button>
+</form>
+<section class="panel" aria-labelledby="verify-title"><h2 id="verify-title">Verification trace</h2>
+<p class="status" id="server-status" role="status">Choose a backup and run its checks.</p>
+<div id="server-evidence" hidden><p id="server-run"></p>
+<table id="server-trace" aria-label="Expected and observed recovery checks"><thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Result</th></tr></thead><tbody></tbody></table></div>
+<button id="server-accept" type="button" disabled>Accept this recovery</button>
+</section></div>
+<section id="server-probe" class="panel" aria-labelledby="timeout-title" hidden>
+<h2 id="timeout-title">The client timed out. Did the payment land?</h2>
+<p>Send a separate $1.25 operation, ACK-47, to Elm Press and simulate a lost response. Inspect the saved receipt before deciding whether to retry.</p>
+<div class="row"><button id="server-timeout" type="button">Simulate client timeout</button></div>
+<label class="row"><input type="checkbox" id="server-available" checked> Receiver evidence available</label>
+<div class="controls"><button type="button" class="secondary" id="server-inspect" disabled>Inspect saved receipt</button><button type="button" class="secondary" id="server-retry" disabled>Retry the same ID</button></div>
+<p class="status" id="server-probe-state" aria-live="polite">The timeout test is ready.</p>
+</section>
+</section>
+<section class="history" aria-labelledby="history-title"><h2 id="history-title">Run history</h2><p>History stays in this tab until the page reloads.</p><p id="history-empty">Completed checks appear here.</p><ol id="server-history" reversed></ol></section>
+<section class="server-notes" aria-label="Reproduce the server drill"><p class="intro">This browser lab restores SQLite server data. To stop and restart an actual HTTP server and reproduce a lost response, run <code>python -m scenarios.server_restore</code> from the repository root.</p>
+<p class="controls"><a href="server-http-evidence.json">Read the HTTP server run (JSON)</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb#scrollTo=server-restore">Run the server drill in Colab</a></p>
+</section>
+<footer><span>BLACKOUT / LOCAL RECOVERY SIMULATION</span><a href="index.html#live">Back to payment recovery</a></footer>
+</main></body></html>

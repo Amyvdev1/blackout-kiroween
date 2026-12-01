@@ -2,6 +2,12 @@
 
 Two transfers appear in a restored ledger. One was canceled and the other was authorized. Before reopening the worker, predict which transfers will actually reach the receiver.
 
+In the [server recovery lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/server.html), restore a synthetic application backup and inspect its version, recovery point and payment record. One healthy database has the right transfer ID and amount but the wrong payee. An acceptance is valid for the verified run and snapshot. After accepting a good restore, investigate a lost confirmation and inspect the receipt before retrying.
+
+To reproduce the service interruption with actual localhost HTTP processes, run `python -m scenarios.server_restore --backup current` from the repository root. Try `wrong-payee` or `older` to see the non-passing cases. The browser exercise uses local SQLite images. The CLI stops and restarts its own disposable service.
+
+The [HTTP recovery evidence](exhibit/server-http-evidence.json) contains all three restores. An [independent SQL preflight](comparison/server_preflight.sql) checks the same backups against the original contract. Run `python comparison/check_server_preflight.py` to compare decisions and observed rows.
+
 Run a [fresh SQLite rehearsal](https://amyvdev1.github.io/blackout-kiroween/#live) in your browser. Enter a synthetic transfer ID and amount, choose a queue, and inspect which receipts the worker wrote. For an accepted plan the browser reopens the serialized database and retries a new transfer. Each run starts from a new database. To see why the initial receipt matters, repeat with the canceled transfer already delivered.
 
 Select **Run all three plans** to compare isolated runs with the same starting conditions and download their receipts as JSON. The [guided challenge](https://amyvdev1.github.io/blackout-kiroween/), [blind prediction](https://amyvdev1.github.io/blackout-kiroween/#predict), and [recorded plan comparison](https://amyvdev1.github.io/blackout-kiroween/#compare) replay a Python run. [Download the recorded evidence](exhibit/evidence.json) · [Watch the demo](presentation/BLACKOUT-demo.mp4) · [English captions](presentation/BLACKOUT-demo.srt)
