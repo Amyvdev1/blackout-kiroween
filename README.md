@@ -1,5 +1,7 @@
 # BLACKOUT — The False Recovery Challenge
 
+On December 1, 2026, we used the Kiro IDE to build recovery exercises on an existing Python/SQLite prototype. Kiro wrote the already-delivered scenario and its requirements, the original lost-acknowledgement drill, regression tests for both scenarios, and a local rehearsal server. The recovery engine, original browser exhibit and SQL comparison predate October 30. [Build history and source evidence](#how-kiro-contributed)
+
 Two transfers appear in a restored ledger. One was canceled and the other was authorized. Before reopening the worker, predict which transfers will actually reach the receiver.
 
 In the [server recovery lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/server.html), restore a synthetic application backup and inspect its version, recovery point and payment record. One healthy database has the right transfer ID and amount but the wrong payee. An acceptance is valid for the verified run and snapshot. After accepting a good restore, investigate a lost confirmation and inspect the receipt before retrying.
@@ -61,8 +63,12 @@ The [browser-engine sweep](exhibit/sweep-results.json) exercises 5,000 distinct 
 
 ## How Kiro contributed
 
-Kiro developed the [already-delivered requirements](.kiro/specs/already-delivered/requirements.md), the [original scenario](scenarios/already_delivered.py), and its initial [regression tests](tests/test_already_delivered.py). A subsequent Codex change tightened the verdict so an unrelated rejection cannot pass the exercise. The repository also includes a [PostTaskExecution hook](.kiro/hooks/check-exhibit.json) configured to run `python exhibit/build.py --check` after a Kiro spec task finishes. The same command can be run manually.
+| December 1 Kiro work | What it demonstrates |
+| --- | --- |
+| Already-delivered scenario, requirements and initial regression tests | A canceled transfer already has a receiver receipt. All four plans must stay offline. Codex subsequently tightened the verdict to require the specific cancellation finding. [Requirements](.kiro/specs/already-delivered/requirements.md) · [Scenario and tests in the first public release](https://github.com/Amyvdev1/blackout-kiroween/commit/b117bee) |
+| Original lost-acknowledgement drill and regression tests | Kiro stopped a worker between receipt commit and queue acknowledgement. Codex adapted the released drill to exercise the shared delivery code under a SQLite lock and check the persisted payment and queue. [Released drill and tests](https://github.com/Amyvdev1/blackout-kiroween/commit/d500e80) |
+| Local live rehearsal server | In the Kiro workspace, `blackout/server.py` runs a fresh recovery and lets the operator rehearse a restart on the selected instance. The public browser rehearsal runs SQLite in the browser. The separate [HTTP server restore drill](scenarios/server_restore.py) was added by Codex. |
 
 The engine uses separate local databases for the ledger, executor and receiver. All identities and transfers are synthetic. [MIT license](LICENSE)
 
-Kiro also developed the original controlled worker crash drill and its tests. The release runs the shared delivery code under a SQLite write lock to reproduce that boundary and verifies the persisted payment and queue before publishing the exhibit.
+The repository includes a [Kiro hook](.kiro/hooks/check-exhibit.json) configured to reproduce the exhibit after a spec task. The recovery CLI’s `kiro_evidence` field describes the scope of its automated run. The CLI checks recovery behavior. Kiro authorship is documented above.
