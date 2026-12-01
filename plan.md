@@ -55,3 +55,13 @@ Place “Recorded replay” and “Not a live recovery” before interaction. Ex
 ## Asset sources
 
 No decorative stock imagery is needed for this functional recovery tool. Typography references were collected through search and read at https://fonts.floriankarsten.com/space-grotesk and https://www.ibm.com/plex/ . Space Grotesk is released under SIL Open Font License; external font delivery must have local fallbacks. CSS creates the visual motifs, not simulated evidence.
+
+## Approved cinematic extension — December 1, 2026
+
+The owner approved merging pull request #1 and requested multiple luxury images, moving headline letters and richer transitions. This supersedes the earlier no-merge delivery boundary and single-entrance restraint. Preserve the current Codex crash/retry/handoff additions from main `d500e80`; conflict resolution retains both current engine behavior and the approved visual shell.
+
+Place one original obsidian/gold 3D artwork in the hero and three distinct coordinated artworks in a ledger/queue/receiver explanation after the recovery controls. Label them conceptual, never evidence. Use optimized local WebP with explicit dimensions and lazy loading below the fold.
+
+Add a one-time staggered headline-letter entrance and a brief word hover wave with an intact accessible heading name. Add bounded, pointer-driven hero parallax, progressive story-card reveals, subtle button sheen, selected-plan edge treatment, and short result/disclosure entrances. No flashing, continuous fake telemetry, altered receipts, audio or new backend features. Reduced-motion users receive static artwork and text. Graceful absence of motion must never affect recovery logic.
+
+New files: `exhibit/cinematic.js` owns decorative effects only; `exhibit/assets/art/` owns four optimized conceptual illustrations and source notes. Existing template/builder remain the single application path. User authorized merging and the resulting Pages publication; verify the deployed bytes before claiming the enhanced version is live.
