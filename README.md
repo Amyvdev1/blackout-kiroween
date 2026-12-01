@@ -1,5 +1,7 @@
 # BLACKOUT — The False Recovery Challenge
 
+Start at the [incident desk](https://amyvdev1.github.io/blackout-kiroween/exhibit/incident.html). An outage leaves three units in a restored dispatch queue. As the operator, reopen order lookup, inspect the payment and warehouse records, and decide how many units can ship. A second operator can open the replay link and independently recreate the run in a fresh browser database.
+
 On December 1, 2026, we used the Kiro IDE to build recovery exercises on an existing Python/SQLite prototype. Kiro wrote the already-delivered scenario and its requirements, the original lost-acknowledgement drill, regression tests for both scenarios, and a local rehearsal server. The recovery engine, original browser exhibit and SQL comparison predate October 30. [Build history and source evidence](#how-kiro-contributed)
 
 Two transfers appear in a restored ledger. One was canceled and the other was authorized. Before reopening the worker, predict which transfers will actually reach the receiver.
@@ -47,6 +49,8 @@ python -m blackout brief drill-run/report.json candidate-0003 --output recovery-
 Use fresh directory names for each run. The comparison reads each candidate’s saved decision and independently checks its current receiver table. The brief exports that evidence as JSON.
 
 ## Checks and scope
+
+The incident desk is a synthetic cross-service exercise added by Codex. It keeps lookup, payment verification and shipping decisions separate. Its four cases cover a partial shipment, cancellation of the remaining unit, an unavailable warehouse record and a mismatched payee. All exercises run locally. To reproduce the incident handoff checks, run `node exhibit/check-incident-replay.cjs`.
 
 The [public verification runs](https://github.com/Amyvdev1/blackout-kiroween/actions/workflows/verify.yml) test Windows and Linux and regenerate the exhibit against the published evidence.
 

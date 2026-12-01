@@ -38,6 +38,8 @@ jobs:
         run: node exhibit/check-live-sweep.cjs
       - name: Verify server restore decisions and lost confirmations
         run: node exhibit/check-server-engine.cjs
+      - name: Reproduce cross-service incident decisions and handoffs
+        run: node exhibit/check-incident-replay.cjs
       - name: Reproduce the HTTP server restore evidence
         run: python exhibit/record-server-http.py --check
       - name: Compare server restore decisions with read-only SQL

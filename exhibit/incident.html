@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1018">
+<title>Incident desk · BLACKOUT</title>
+<link rel="stylesheet" href="workspace.css">
+<style>
+.incident .hero .intro{font-size:1rem;max-width:690px}
+.case-form,.case-actions{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.case-form label{min-width:0;flex:1 1 180px;color:var(--mute);font-size:.85rem}
+.case-form input,.case-form select{display:block;width:100%;margin-top:5px}
+.case-form input{padding:11px;min-height:44px;font:inherit;color:var(--ink);background:#0f1c2c;border:1px solid #637086;border-radius:11px}
+.incident .workspace-shell>.panel,.incident #incident-work>.panel{margin-top:16px}
+.case-actions{align-items:stretch}.case-actions button{min-height:44px}
+.service-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.service-states>div{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px}
+.service-states dt,.case-note,.evidence-list dt{color:var(--mute);font-size:.85rem}
+.service-states dd{margin:5px 0 0;color:var(--gold);font-weight:600}
+.evidence-list{margin:10px 0}.evidence-list>div{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.5fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.evidence-list dd{margin:0;overflow-wrap:anywhere}
+.timeline{padding-left:24px}.timeline li{padding:8px 0;border-bottom:1px solid var(--line)}
+#incident-next{padding:12px 14px;background:#1e2b3a;border-radius:11px}
+@media(max-width:650px){.service-states{grid-template-columns:1fr}.service-states>div{display:flex;justify-content:space-between;align-items:center}.service-states dd{margin:0}.case-form label{flex-basis:100%}.evidence-list>div{grid-template-columns:1fr;gap:0}.case-actions button{flex:1 1 140px}}
+</style>
+<script defer src="vendor/sql-asm.js"></script>
+<script defer src="server-engine.js"></script>
+<script defer src="incident-engine.js"></script>
+<script defer src="incident-replay.js"></script>
+<script defer src="incident-ui.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#incident-form">Skip to incident controls</a>
+<aside class="app-sidebar" aria-label="BLACKOUT navigation">
+<div><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div><p class="sidebar-subtitle">Recovery decision workspace</p></div>
+<p class="nav-label">Workspace</p>
+<nav class="app-nav" aria-label="Recovery modes">
+<a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span>Payment recovery</a>
+<a class="nav-button" href="server.html"><span class="nav-icon" aria-hidden="true">⌘</span>Server recovery lab</a>
+<a class="nav-button" href="incident.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Incident desk</a>
+</nav>
+<div class="sidebar-foot"><strong>Synthetic lab</strong>Runs locally in your browser.</div>
+</aside>
+<main class="app-main incident">
+<header class="app-topbar"><div class="breadcrumb"><span>BLACKOUT</span><span>/</span><strong>Incident desk</strong></div><span class="topbar-tag">Local SQLite</span></header>
+<section class="hero"><div class="hero-copy"><h1>Should the warehouse <em>ship three again?</em></h1>
+<p class="intro">A customer ordered three units. After an outage, the restored queue still says “ship three.” You can reopen order lookup while you check the payment and ask the warehouse what already shipped.</p></div></section>
+<section class="workspace-shell" aria-label="Incident workspace">
+<h2>Open a case</h2>
+<form id="incident-form" class="case-form"><label>Case ID<input id="incident-seed" value="SHIFT-01" required maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" title="Use up to 32 letters, numbers, hyphens or underscores."></label>
+<label>Incident<select id="incident-scenario">
+<option value="partial">Partial shipment</option><option value="cancelled">One unit canceled</option><option value="unavailable">Warehouse evidence unavailable</option><option value="payee">Payment recipient mismatch</option>
+</select></label><button id="incident-start" type="submit">Open fresh case</button></form>
+<p id="incident-status" role="status">Choose a case to begin.</p>
+<noscript><p>Enable JavaScript to run the local database and inspect the case.</p></noscript>
+<div id="incident-work" hidden>
+<section class="panel" aria-labelledby="services-title"><h2 id="services-title" tabindex="-1">Service decisions</h2>
+<dl class="service-states" id="incident-services"></dl>
+<p id="incident-next"></p>
+<div class="case-actions" aria-label="Incident actions">
+<button type="button" id="incident-lookup" data-action="lookup">Open read-only lookup</button>
+<button type="button" class="secondary" id="incident-inspect-payment" data-action="inspect-payment">Inspect payment</button>
+<button type="button" class="secondary" id="incident-inspect-shipping" data-action="inspect-shipping">Inspect warehouse</button>
+<button type="button" class="secondary" id="incident-dispatch" data-action="dispatch">Request dispatch</button>
+<button type="button" class="secondary" id="incident-retry" data-action="retry">Retry dispatch ID</button>
+</div></section>
+<section class="panel" aria-labelledby="evidence-title"><h2 id="evidence-title">Observed evidence</h2>
+<dl id="incident-evidence" class="evidence-list"></dl></section>
+<section class="panel" aria-labelledby="timeline-title"><h2 id="timeline-title">Decision timeline</h2>
+<p id="incident-idle" class="case-note">The timeline records each operator decision, including requests the system holds.</p>
+<ol id="incident-timeline" class="timeline"></ol><div class="case-actions"><a id="incident-download" hidden>Download shift handoff (Markdown)</a><a id="incident-replay-link" hidden>Open verified replay</a></div></section>
+</div></section>
+<p id="incident-replay-status" aria-live="polite"></p>
+</main></body></html>
