@@ -5,16 +5,20 @@ const path = require("node:path");
 
 const entry = "https://blackout.test/exhibit/index.html";
 
-async function downloadEvidence(page) {
+async function readDownload(page, selector, filename) {
   const [file] = await Promise.all([
     page.waitForEvent("download"),
-    page.locator("#download-live").press("Enter"),
+    page.locator(selector).press("Enter"),
   ]);
-  assert.match(file.suggestedFilename(), /\.json$/i);
+  assert.match(file.suggestedFilename(), filename);
   const stream = await file.createReadStream();
   const parts = [];
   for await (const part of stream) parts.push(part);
-  return JSON.parse(Buffer.concat(parts).toString("utf8"));
+  return Buffer.concat(parts).toString("utf8");
+}
+
+async function downloadEvidence(page) {
+  return JSON.parse(await readDownload(page,"#download-live",/\.json$/i));
 }
 
 async function checkAllPlans(page) {
@@ -25,12 +29,22 @@ async function checkAllPlans(page) {
   await page.locator("#live-amount").fill("87.65");
   for (const alreadyDelivered of [false, true]) {
     await page.locator("#live-already").setChecked(alreadyDelivered);
+    assert.equal(await page.locator("#download-handoff").getAttribute("href"), null);
     await page.locator("#run-all-live").press("Enter");
     await page.locator("#live-all-result").waitFor({state:"visible"});
     const rows = await page.locator("#live-all-rows tr").evaluateAll(rows =>
       rows.map(row => Array.from(row.cells, cell => cell.textContent)));
     assert.equal(rows.length, 3);
+    assert.ok(await page.locator("#counts").isHidden());
+    assert.match(await page.locator("#live-all-retry").innerText(),
+      alreadyDelivered ? /No plan qualified/ : /0 → 1 → 1 → 1 receipts/);
     const data = await downloadEvidence(page);
+    const handoff = await readDownload(page,"#download-handoff",/^blackout-EXPORT-917-handoff\.md$/);
+    const sections = handoff.split("\n## ");
+    assert.equal(sections.length,4);
+    assert.ok(sections[0].startsWith(alreadyDelivered ? "# Keep all plans offline\n" : "# Reopen with the later queue\n"));
+    assert.ok(sections[0].includes("Case `EXPORT-917` · $87.65"));
+    assert.ok(sections[0].includes(alreadyDelivered ? "canceled payment already recorded" : "empty receiver"));
     assert.equal(data.format, "blackout-browser-run-v1");
     assert.equal(data.mode, "all");
     assert.deepEqual(data.inputs, {id, amountCents, alreadyDelivered});
@@ -38,6 +52,15 @@ async function checkAllPlans(page) {
     for (const [index, item] of data.observations.entries()) {
       const [status, suffixes] = alreadyDelivered ? ["rejected", ["C"]] : expectedClean[item.plan];
       const expectedIds = suffixes.map(suffix => id + "-" + suffix);
+      const section = sections[index+1];
+      assert.ok(section.startsWith(["Earlier queue","Paused queue","Later queue"][index] + " · " + status));
+      assert.deepEqual([...section.matchAll(/`([^`]+)`/g)].map(match => match[1]),expectedIds);
+      for (const suffix of suffixes) {
+        const name = {C:"Canceled payment",A:"Approved payment",P:"Separate retry test"}[suffix];
+        assert.ok(section.includes(name + " receipt `" + id + "-" + suffix + "` · $87.65."));
+      }
+      assert.ok(section.includes(status === "accepted" ? "0 → 1 → 1 → 1" : "Retry test did not run"));
+      if (!suffixes.length) assert.ok(section.includes("No original payment receipts"));
       assert.equal(item.status, status);
       assert.ok(rows[index][2].toLowerCase().includes(status));
       const originalIds = item.receipts.filter(receipt => receipt.id !== item.probeId).map(receipt => receipt.id);
@@ -148,6 +171,7 @@ async function checkLive(browser) {
     await verifyRun("Accepted", [longId + "-A", longId + "-P"], "$1,000,000.00");
     const single = await downloadEvidence(page);
     assert.equal(single.mode, "single");
+    assert.ok(await page.locator("#download-handoff").isHidden());
     assert.equal(single.observations.length, 1);
     assert.equal(single.inputs.id, longId);
     assert.equal(single.inputs.amountCents, 100000000);
@@ -187,6 +211,8 @@ async function checkLive(browser) {
     await page.waitForFunction(() => /^Not verified/i.test(document.querySelector("#live-status").textContent));
     assert.ok(await page.locator("#live-all-result").isHidden());
     assert.ok(await page.locator("#download-live").isHidden());
+    assert.ok(await page.locator("#download-handoff").isHidden());
+    assert.equal(await page.locator("#download-handoff").getAttribute("href"), null);
     assert.equal(assets.filter(name => name === "vendor/sql-asm.js").length, 1);
     assert.equal(assets.filter(name => name === "live-engine.js").length, 1);
     assert.deepEqual(errors, []);

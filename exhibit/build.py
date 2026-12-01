@@ -14,6 +14,35 @@ from blackout.engine import search
 from blackout.fixture import create_fixture
 from blackout.process import ServiceClient
 from scenarios.already_delivered import run as run_already_delivered
+from scenarios.lost_ack import run as run_crash_drill
+
+
+def crash_evidence(root):
+    operation_id, cancelled_id, cents = "CRASH-A", "CRASH-C", 9317
+    result = run_crash_drill(base_dir=root, authorized_id=operation_id, cancelled_id=cancelled_id,
+                             amount_cents=cents, payee="DemoReceiver")
+    if result["verdict"] != "PASS":
+        raise ValueError("The worker crash drill failed")
+    before, killed, after, retry = result["observations"]
+    if not killed["worker_exit_code"] or killed["worker_pid"] <= 0:
+        raise ValueError("Missing worker termination evidence")
+    observations = [
+        {"stage": stage, "receipts": row["receiver_receipts_for_P"], "pending": row["pending_jobs_for_P"]}
+        for stage, row in (("before-kill", before), ("after-kill", after), ("after-retry", retry))
+    ]
+    if [(row["receipts"], row["pending"]) for row in observations] != [(1, 1), (1, 1), (1, 0)]:
+        raise ValueError("The observed crash boundary or retry has changed")
+    instance = root / "instance"
+    receipts = read_table(instance / "receiver.sqlite", "receipts")
+    expected = {"id": operation_id, "amount_cents": cents, "payee": "DemoReceiver", "currency": "USD"}
+    if receipts != [expected] or result["cancelled_receipts"] != 0:
+        raise ValueError("The stored receipt does not match the synthetic transfer")
+    jobs = {row["id"]: row["state"] for row in read_table(instance / "executor.sqlite", "jobs")}
+    if jobs != {operation_id: "done", cancelled_id: "cancelled"}:
+        raise ValueError("The persisted queue did not preserve the cancellation and complete the retry")
+    return {"operation_id": operation_id, "cancelled_id": cancelled_id, "amount_cents": cents,
+            "observations": observations, "cancelled_receipts": result["cancelled_receipts"],
+            "verdict": result["verdict"]}
 
 
 def already_delivered_evidence(root):
@@ -120,12 +149,15 @@ def main():
     args = parser.parse_args()
     with TemporaryDirectory(prefix="blackout-exhibit-") as scratch:
         evidence = record(Path(scratch))
+        crash = crash_evidence(Path(scratch) / "crash")
     payload = json.dumps(evidence, indent=2, ensure_ascii=True) + "\n"
+    crash_payload = json.dumps(crash, indent=2, ensure_ascii=True) + "\n"
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    if page.count("{{RUN_DATA}}") != 1:
-        raise ValueError("Missing or repeated exhibit data marker")
-    page = page.replace("{{RUN_DATA}}", payload.replace("<", "\\u003c"))
-    for name, content in (("evidence.json", payload), ("index.html", page)):
+    for marker, data in (("{{RUN_DATA}}", payload), ("{{CRASH_DATA}}", crash_payload)):
+        if page.count(marker) != 1:
+            raise ValueError(f"Missing or repeated exhibit data marker {marker}")
+        page = page.replace(marker, data.replace("<", "\\u003c"))
+    for name, content in (("evidence.json", payload), ("crash-evidence.json", crash_payload), ("index.html", page)):
         path = HERE / name
         if args.check:
             if path.read_text(encoding="utf-8") != content:

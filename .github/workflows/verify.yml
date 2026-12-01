@@ -34,5 +34,7 @@ jobs:
         run: python exhibit/build.py --check
       - name: Compare live browser SQLite decisions with the regenerated Python evidence
         run: node exhibit/check-live-parity.cjs
+      - name: Reproduce 5000 input variations in the browser SQLite engine
+        run: node exhibit/check-live-sweep.cjs
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
