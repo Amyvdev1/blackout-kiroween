@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BLACKOUT · The False Recovery Challenge</title>
+<style>
+:root { color-scheme:dark; --bg:#111313; --panel:#1b1e1e; --ink:#f3f0e9; --mute:#b1b9b5; --line:#474c47; --gold:#ffca77; --mono:"IBM Plex Mono",Consolas,monospace }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.5 "Segoe UI",Arial,sans-serif }
+main { max-width:1050px; margin:auto; padding:24px clamp(16px,4vw,52px) 50px }
+header, footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:15px 0; border-bottom:1px solid var(--line) }
+.wordmark { font:850 1.3rem/1 var(--mono); letter-spacing:.10em }
+.wordmark::before { content:""; display:inline-block; width:12px; height:12px; margin-right:10px; background:var(--gold); box-shadow:inset -4px 0 #a57232 }
+.meta, footer { font:.82rem/1.55 var(--mono); color:var(--mute) }
+h1 { font:650 clamp(2.4rem,6vw,4.7rem)/.99 "Segoe UI",Arial,sans-serif; letter-spacing:-.055em; max-width:720px; margin:38px 0 16px }
+h2 { margin:0 0 12px; font-size:1.2rem; line-height:1.3 }
+p { margin:8px 0 14px }
+.intro { max-width:700px; font-size:1.1rem; color:var(--mute) }
+.grid { display:grid; grid-template-columns:minmax(200px,.85fr) minmax(0,1.55fr); gap:18px; align-items:start; margin:28px 0 }
+fieldset { border:0; margin:0; padding:0; min-width:0 }
+legend { font-weight:650; margin-bottom:13px }
+.choice { position:relative; display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:5px; padding:14px; margin-bottom:8px; cursor:pointer }
+.choice:has(:checked) { border-color:var(--gold); background:#332d23 }
+.choice input { accent-color:var(--gold); flex:none; height:16px; width:16px }
+.choice strong,.choice small { display:block }
+.choice small { color:var(--mute) }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:clamp(16px,3vw,28px) }
+table { width:100%; border-collapse:collapse; margin-bottom:20px; font-size:.96rem }
+th,td { text-align:left; padding:10px 6px 10px 0; border-bottom:1px solid var(--line); vertical-align:top }
+th { color:var(--mute); font:normal .8rem var(--mono) }
+button { cursor:pointer; border:1px solid var(--gold); color:#221a0d; background:var(--gold); border-radius:4px; padding:9px 15px; font:600 1rem/1.4 inherit; font-family:inherit; font-weight:650; font-size:1rem }
+button.secondary { background:transparent; color:var(--ink); border-color:#89918c }
+button:hover { filter:brightness(1.12) }
+:focus-visible { outline:3px solid #b5dfff; outline-offset:4px }
+.actions { display:flex; gap:8px; flex-wrap:wrap }
+.mode { display:flex; align-items:center; gap:12px; margin:18px 0 }
+select { max-width:100%; padding:7px; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:4px }
+#prediction label { display:flex; align-items:center; gap:8px; margin-bottom:9px }
+#prediction input { height:18px; width:18px; accent-color:var(--gold) }
+#compare { margin:22px 0 }
+.plan-selects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:16px }
+.plan-selects label,.plan-selects select { display:block; width:100% }
+.plan-selects select { margin-top:6px }
+#comparison { table-layout:fixed; overflow-wrap:anywhere }
+#feedback:not(:empty) { border-left:3px solid var(--gold); padding-left:14px; margin-top:20px }
+#restart-proof { border-top:1px solid var(--line); padding-top:12px }
+#retry-source { overflow-wrap:anywhere }
+details { margin:16px 0; color:var(--mute) }
+summary,a { color:var(--gold) }
+summary { cursor:pointer; width:fit-content }
+footer { border-top:1px solid var(--line); border-bottom:0 }
+@media(max-width:680px){.grid{grid-template-columns:1fr}.choice{padding:10px}.intro{font-size:1rem}h1{margin-top:25px}}
+</style>
+</head>
+<body><main>
+<header><span class="wordmark">BLACKOUT</span><span class="meta">The False Recovery Challenge</span></header>
+<h1>Would you reopen this system?</h1>
+<p class="intro">An outage interrupted two transfers. The restored ledger looks right in all three plans. Inspect what reached the receiver before you decide whether to reopen.</p>
+<noscript>Enable JavaScript to play through the challenge, or open the <a href="evidence.json">recorded evidence</a>.</noscript>
+<label class="mode" id="mode-control" hidden>Explore the evidence
+  <select id="mode"><option value="inspect">Inspect one plan</option><option value="predict">Predict before revealing</option><option value="compare">Compare two plans</option></select>
+</label>
+<div class="grid" id="challenge" hidden>
+  <fieldset><legend>Choose a recovery plan</legend><div id="plans"></div></fieldset>
+  <section class="panel" aria-labelledby="receipts-title">
+    <h2 id="receipts-title">Receiver evidence</h2>
+    <form id="prediction" hidden>
+      <fieldset><legend>Which transfers will produce a receipt?</legend><p>Check each transfer you expect to arrive. Leave both unchecked to predict zero receipts.</p><div id="predicted-operations"></div></fieldset>
+      <button type="submit">Reveal receipts</button>
+    </form>
+    <p id="prediction-result" hidden tabindex="-1"></p>
+    <div id="observed">
+    <table><thead><tr><th scope="col">Transfer</th><th scope="col">Ledger instruction</th><th scope="col">Receiver receipt</th></tr></thead><tbody id="receipts"></tbody></table>
+    <h2>What would you do?</h2>
+    <div class="actions"><button type="button" data-action="reopen">Reopen system</button><button type="button" class="secondary" data-action="hold">Keep offline</button></div>
+    </div>
+    <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+    <details id="restart-proof" hidden>
+      <summary>Inspect the restart and retry</summary>
+      <p id="retry-source"></p>
+      <table aria-label="Recorded retry evidence"><thead><tr><th scope="col">Observation</th><th scope="col">Ledger rows</th><th scope="col">Receipts</th></tr></thead><tbody id="retry-stages"></tbody></table>
+      <p id="retry-outcome"></p>
+    </details>
+  </section>
+</div>
+<section id="compare" class="panel" aria-label="Plan comparison" hidden>
+  <h2>Compare receiver evidence</h2>
+  <div class="plan-selects"><label>First plan<select id="compare-left"></select></label><label>Second plan<select id="compare-right"></select></label></div>
+  <table id="comparison" aria-label="Receiver receipts by plan"><thead><tr><th scope="col">Transfer</th><th scope="col" id="head-left"></th><th scope="col" id="head-right"></th></tr></thead><tbody></tbody></table>
+</section>
+<details id="counterfactual" hidden>
+  <summary>What if the canceled transfer already arrived?</summary>
+  <p id="counterfactual-explanation"></p>
+  <p id="counterfactual-result"></p>
+</details>
+<details><summary>How to read the evidence</summary>
+<p>The ledger records what should happen. A receiver receipt records an observed effect. Each displayed plan starts with the same synthetic ledger and receiver snapshot. The queue snapshot and whether the worker resumes determine what happens next.</p>
+<p>This exhibit replays a local Python and SQLite run. The restart check runs on an isolated clone of the accepted candidate. The <a href="evidence.json" download>downloadable evidence</a> contains the operation IDs, receipt payloads, counts, and verdicts used here.</p></details>
+<footer><span>Local recovery simulation</span><span id="counts"></span></footer>
+</main>
+<script type="application/json" id="record">{{RUN_DATA}}</script>
+<script>
+"use strict";
+const record = JSON.parse(document.getElementById("record").textContent);
+const plans = document.getElementById("plans");
+const receipts = document.getElementById("receipts");
+const feedback = document.getElementById("feedback");
+const proof = document.getElementById("restart-proof");
+const counterfactual = document.getElementById("counterfactual");
+const mode = document.getElementById("mode");
+const prediction = document.getElementById("prediction");
+const predictionResult = document.getElementById("prediction-result");
+const observed = document.getElementById("observed");
+function receiptLabel(plan, id) {
+  const receipt = plan.receipts.find(item => item.id === id);
+  return receipt ? new Intl.NumberFormat("en-US", {style:"currency",currency:receipt.currency}).format(receipt.amount_cents / 100) + " recorded" : "No receipt";
+}
+let active;
+function planTitle(plan) {
+  if (plan.policy === "off") return ["Pause the queue", "Restore the later snapshot and keep the worker off."];
+  if (plan.executor === "executor-stale") return ["Resume the earlier queue", "Restore the earlier snapshot and start the worker."];
+  return ["Resume the later queue", "Restore the later snapshot and start the worker."];
+}
+function showPlan(plan) {
+  active = plan;
+  feedback.replaceChildren();
+  proof.hidden = true;
+  proof.open = false;
+  counterfactual.hidden = true;
+  counterfactual.open = false;
+  prediction.reset();
+  prediction.hidden = mode.value !== "predict";
+  predictionResult.hidden = true;
+  observed.hidden = mode.value === "predict";
+  receipts.replaceChildren();
+  for (const operation of record.operations) {
+    const row = receipts.insertRow();
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = operation.id;
+    row.append(name);
+    row.insertCell().textContent = operation.state === "cancelled" ? "Canceled" : "Authorized";
+    row.insertCell().textContent = receiptLabel(plan, operation.id);
+  }
+}
+for (const [index,plan] of record.cases.entries()) {
+  const label = document.createElement("label");
+  label.className = "choice";
+  const radio = document.createElement("input");
+  radio.type = "radio";
+  radio.name = "plan";
+  radio.checked = index === 0;
+  const [title,description] = planTitle(plan);
+  const copy = document.createElement("span");
+  const heading = document.createElement("strong");
+  const detail = document.createElement("small");
+  heading.textContent = title;
+  detail.textContent = description;
+  copy.append(heading,detail);
+  label.append(radio,copy);
+  plans.append(label);
+  radio.addEventListener("change", () => showPlan(plan));
+}
+function decide(action) {
+  const safe = active.status === "acceptable";
+  const correct = (action === "reopen") === safe;
+  const title = document.createElement("strong");
+  const verdicts = {acceptable:"Recovery accepted.",rejected:"Recovery rejected.",incomplete:"Recovery incomplete."};
+  title.textContent = (correct ? "Correct. " : "Look again. ") + verdicts[active.status];
+  const explanation = document.createElement("p");
+  const findings = record.operations.flatMap(operation => {
+    const receipt = active.receipts.find(item => item.id === operation.id);
+    if (operation.state === "cancelled" && receipt) return [operation.id + " was canceled, yet its receiver recorded the transfer."];
+    if (operation.state === "authorized" && !receipt) return [operation.id + " was authorized, but no receipt reached the receiver."];
+    return [];
+  });
+  if (safe && active.restart && active.restart.ok) {
+    findings.push("Only the authorized transfer reached the receiver. A new test transfer was retried after a restart and produced " + active.restart.ledger_rows + " ledger row and " + active.restart.receiver_rows + " receipt.");
+  }
+  explanation.textContent = findings.join(" ");
+  feedback.replaceChildren(title,explanation);
+  counterfactual.hidden = false;
+  if (safe && active.restart && active.restart.ok) {
+    const retry = active.restart;
+    const stages = document.getElementById("retry-stages");
+    stages.replaceChildren();
+    const amount = new Intl.NumberFormat("en-US", {style:"currency", currency:retry.operation.currency}).format(retry.operation.amount_cents / 100);
+    document.getElementById("retry-source").textContent = "Recorded replay on an isolated copy of " + retry.candidate_id + ". Both posts used " + retry.operation.id + " for " + amount + " to " + retry.operation.payee + ".";
+    for (const stage of retry.stages) {
+      const row = stages.insertRow();
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = stage.stage;
+      row.append(label);
+      row.insertCell().textContent = stage.ledger_rows;
+      row.insertCell().textContent = stage.receiver_rows;
+    }
+    document.getElementById("retry-outcome").textContent = "New service process observed: " + (retry.new_process ? "yes" : "no") + ". First post created a transfer: " + (retry.first_post_created ? "yes" : "no") + ". Retry created a transfer: " + (retry.retry_created ? "yes" : "no") + ".";
+    proof.hidden = false;
+  }
+}
+for (const operation of record.operations) {
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.name = "expected";
+  box.value = operation.id;
+  label.append(box,operation.id + " · " + (operation.state === "cancelled" ? "Canceled" : "Authorized"));
+  document.getElementById("predicted-operations").append(label);
+}
+prediction.addEventListener("submit", event => {
+  event.preventDefault();
+  const predicted = new FormData(prediction).getAll("expected");
+  const actual = active.receipts.map(receipt => receipt.id);
+  const match = predicted.length === actual.length && predicted.every(id => actual.includes(id));
+  predictionResult.textContent = (match ? "Correct prediction. " : "Prediction differs. ") +
+    "You predicted: " + (predicted.join(", ") || "no receipts") + ". Observed: " + (actual.join(", ") || "no receipts") + ".";
+  prediction.hidden = true;
+  predictionResult.hidden = false;
+  observed.hidden = false;
+  predictionResult.focus();
+});
+const left = document.getElementById("compare-left");
+const right = document.getElementById("compare-right");
+for (const select of [left, right]) {
+  for (const plan of record.cases) select.add(new Option(planTitle(plan)[0], plan.id));
+}
+right.selectedIndex = record.cases.length - 1;
+function drawComparison() {
+  const pair = [left, right].map(select => record.cases[select.selectedIndex]);
+  document.getElementById("head-left").textContent = planTitle(pair[0])[0];
+  document.getElementById("head-right").textContent = planTitle(pair[1])[0];
+  const body = document.querySelector("#comparison tbody");
+  body.replaceChildren();
+  for (const op of record.operations) {
+    const row = body.insertRow();
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = op.id + " · " + (op.state === "cancelled" ? "Canceled" : "Authorized");
+    row.append(heading);
+    for (const plan of pair) row.insertCell().textContent = receiptLabel(plan,op.id);
+  }
+  // Offer only distinct pairs; keep both inputs fully keyboard-operable.
+  for (const option of left.options) option.disabled = option.value === right.value;
+  for (const option of right.options) option.disabled = option.value === left.value;
+}
+left.addEventListener("change", drawComparison);
+right.addEventListener("change", drawComparison);
+function showMode() {
+  const compare = mode.value === "compare";
+  document.getElementById("challenge").hidden = compare;
+  document.getElementById("compare").hidden = !compare;
+  showPlan(active);
+  if (compare) drawComparison();
+}
+mode.addEventListener("change", showMode);
+document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => decide(button.dataset.action)));
+const alternative = record.already_delivered;
+const seeded = alternative.starting_receipt;
+const startingAmount = new Intl.NumberFormat("en-US", {style:"currency", currency:seeded.currency}).format(seeded.amount_cents / 100);
+document.getElementById("counterfactual-explanation").textContent = "A separate run starts with one " + startingAmount + " receiver receipt for canceled transfer " + seeded.id + ". Pausing the worker can stop future work. The earlier receipt still exists.";
+document.getElementById("counterfactual-result").textContent = "The engine tested both queue snapshots with the worker on and off. " + alternative.plans.length + " plans rejected. " + alternative.acceptable + " acceptable. Each recovered copy retained the same canceled-transfer receipt.";
+document.getElementById("counts").textContent = Object.entries(record.counts).map(([name,count]) => count + " " + name).join(" · ");
+showPlan(record.cases[0]);
+const entryMode = location.hash.slice(1);
+if (["predict","compare"].includes(entryMode)) mode.value = entryMode;
+showMode();
+document.getElementById("mode-control").hidden = false;
+</script>
+</body></html>

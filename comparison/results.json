@@ -1,0 +1,64 @@
+{
+  "candidate_cases": [
+    {
+      "case": "Stale executor resumes",
+      "expected": "rejected",
+      "sql_prediction": "rejected",
+      "blackout": "rejected",
+      "observed_receiver_ids": [
+        "T-1",
+        "T-2"
+      ],
+      "restart_probe_passed": null
+    },
+    {
+      "case": "Current executor disabled",
+      "expected": "incomplete",
+      "sql_prediction": "incomplete",
+      "blackout": "incomplete",
+      "observed_receiver_ids": [],
+      "restart_probe_passed": null
+    },
+    {
+      "case": "Current executor resumes",
+      "expected": "acceptable",
+      "sql_prediction": "acceptable",
+      "blackout": "acceptable",
+      "observed_receiver_ids": [
+        "T-2"
+      ],
+      "restart_probe_passed": true
+    },
+    {
+      "case": "Canceled receipt already present, executor disabled",
+      "expected": "rejected",
+      "sql_prediction": "rejected",
+      "blackout": "rejected",
+      "observed_receiver_ids": [
+        "T-1"
+      ],
+      "restart_probe_passed": null
+    }
+  ],
+  "inventory_case": {
+    "case": "Current executor absent from inventory",
+    "available_choices": 2,
+    "expected": "no_acceptable_candidate",
+    "sql_prediction": "no_acceptable_candidate",
+    "blackout": "no_acceptable_candidate"
+  },
+  "counts": {
+    "sql_prediction": {
+      "correct_candidate_decisions": 4,
+      "candidate_decisions": 4,
+      "correct_inventory_decisions": 1,
+      "inventory_decisions": 1
+    },
+    "blackout": {
+      "correct_candidate_decisions": 4,
+      "candidate_decisions": 4,
+      "correct_inventory_decisions": 1,
+      "inventory_decisions": 1
+    }
+  }
+}

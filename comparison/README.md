@@ -1,0 +1,11 @@
+# Can a SQL preflight make the same recovery decision?
+
+From the BLACKOUT directory, run `python comparison/run_comparison.py` with Python 3.12 or newer. The command creates disposable SQLite fixtures, prints JSON, and exits unsuccessfully if either method disagrees with a stated expectation. The current run is in [results.json](results.json).
+
+The operator baseline reads the same ledger, executor queue, receiver and public operation contract that BLACKOUT receives. It compares operation IDs and payloads, accounts for existing receipts, and predicts the result of running pending jobs under the documented worker policy. Its decision function reads only those inputs. It receives neither the case label nor the expected answer, and it imports no BLACKOUT verification logic. The runner fingerprints inputs before and after both methods.
+
+The four candidate decisions cover a stale executor, a disabled executor, a successful restart candidate, and an already-recorded canceled operation. The separate inventory decision removes the current executor and asks whether either remaining choice can reopen. The inventory case reuses the stale scenario, so its score is reported separately.
+
+**Observed result:** SQL and BLACKOUT both correctly classified 4/4 candidate decisions and 1/1 inventory decision. The stale worker left receipts for T-1 and T-2, the disabled clean candidate left none, the accepted candidate left only T-2, and the contaminated disabled instance retained T-1. BLACKOUT's new-write/restart/retry probe passed on the accepted candidate. A null probe result means a probe was unnecessary for a rejected or incomplete candidate.
+
+Expected outcomes come from the deliberately planted operations. These fixture labels are the answer key. SQL is a practical comparator making a prediction, and BLACKOUT inspects receipts from isolated SQLite copies and attempts a new-write/restart/retry probe on an acceptable choice. Published receipt IDs are read directly from the candidate receiver after the run. The fixture covers a deterministic worker with a known schema. The comparison measures decision agreement and evidence produced. Human diagnosis time, recovery from real disasters, production performance and general superiority remain unmeasured.

@@ -1,0 +1,155 @@
+{
+  "format": 3,
+  "operations": [
+    {
+      "id": "T-1",
+      "amount_cents": 25000,
+      "payee": "Acct-A",
+      "currency": "USD",
+      "state": "cancelled"
+    },
+    {
+      "id": "T-2",
+      "amount_cents": 25000,
+      "payee": "Acct-A",
+      "currency": "USD",
+      "state": "authorized"
+    }
+  ],
+  "counts": {
+    "acceptable": 1,
+    "incomplete": 6,
+    "rejected": 9
+  },
+  "cases": [
+    {
+      "id": "candidate-0001",
+      "executor": "executor-stale",
+      "policy": "run",
+      "status": "rejected",
+      "receipts": [
+        {
+          "id": "T-1",
+          "amount_cents": 25000,
+          "payee": "Acct-A",
+          "currency": "USD"
+        },
+        {
+          "id": "T-2",
+          "amount_cents": 25000,
+          "payee": "Acct-A",
+          "currency": "USD"
+        }
+      ],
+      "restart": null
+    },
+    {
+      "id": "candidate-0004",
+      "executor": "executor-current",
+      "policy": "off",
+      "status": "incomplete",
+      "receipts": [],
+      "restart": null
+    },
+    {
+      "id": "candidate-0003",
+      "executor": "executor-current",
+      "policy": "run",
+      "status": "acceptable",
+      "receipts": [
+        {
+          "id": "T-2",
+          "amount_cents": 25000,
+          "payee": "Acct-A",
+          "currency": "USD"
+        }
+      ],
+      "restart": {
+        "ok": true,
+        "candidate_id": "candidate-0003",
+        "scope": "isolated candidate copy",
+        "operation": {
+          "id": "JUDGE-RETRY-01",
+          "amount_cents": 1,
+          "payee": "ProbeReceiver",
+          "currency": "USD"
+        },
+        "new_process": true,
+        "first_post_created": true,
+        "retry_created": false,
+        "stages": [
+          {
+            "stage": "Before first post",
+            "ledger_rows": 0,
+            "receiver_rows": 0
+          },
+          {
+            "stage": "After first post",
+            "ledger_rows": 1,
+            "receiver_rows": 1
+          },
+          {
+            "stage": "After service restart",
+            "ledger_rows": 1,
+            "receiver_rows": 1
+          },
+          {
+            "stage": "After same-ID retry",
+            "ledger_rows": 1,
+            "receiver_rows": 1
+          }
+        ],
+        "ledger_rows": 1,
+        "receiver_rows": 1,
+        "persisted_ledger": {
+          "id": "JUDGE-RETRY-01",
+          "amount_cents": 1,
+          "payee": "ProbeReceiver",
+          "currency": "USD",
+          "state": "authorized"
+        },
+        "persisted_receipt": {
+          "id": "JUDGE-RETRY-01",
+          "amount_cents": 1,
+          "payee": "ProbeReceiver",
+          "currency": "USD"
+        }
+      }
+    }
+  ],
+  "already_delivered": {
+    "starting_receipt": {
+      "id": "T-1",
+      "amount_cents": 25000,
+      "payee": "Acct-A",
+      "currency": "USD"
+    },
+    "acceptable": 0,
+    "plans": [
+      {
+        "executor": "executor-stale",
+        "policy": "run",
+        "status": "rejected",
+        "cancelled_receipts": 1
+      },
+      {
+        "executor": "executor-stale",
+        "policy": "off",
+        "status": "rejected",
+        "cancelled_receipts": 1
+      },
+      {
+        "executor": "executor-current",
+        "policy": "run",
+        "status": "rejected",
+        "cancelled_receipts": 1
+      },
+      {
+        "executor": "executor-current",
+        "policy": "off",
+        "status": "rejected",
+        "cancelled_receipts": 1
+      }
+    ]
+  }
+}
