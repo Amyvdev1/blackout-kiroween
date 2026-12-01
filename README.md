@@ -1,5 +1,7 @@
 # BLACKOUT — The False Recovery Challenge
 
+Project lead: **Amy Villa**. Built with the **Kiro IDE**. [Kiro contributions and evidence](#how-kiro-contributed).
+
 Start at the [incident desk](https://amyvdev1.github.io/blackout-kiroween/exhibit/incident.html). An outage leaves three units in a restored dispatch queue. As the operator, reopen order lookup, inspect the payment and warehouse records, and decide how many units can ship. A second operator can open the replay link and independently recreate the run in a fresh browser database.
 
 On December 1, 2026, we used the Kiro IDE to build recovery exercises on an existing Python/SQLite prototype. Kiro wrote the already-delivered scenario and its requirements, the original lost-acknowledgement drill, regression tests for both scenarios, and a local rehearsal server. The recovery engine, original browser exhibit and SQL comparison predate October 30. [Build history and source evidence](#how-kiro-contributed)
