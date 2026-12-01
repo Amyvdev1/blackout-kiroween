@@ -107,6 +107,7 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
   <section id="live-all-result" aria-labelledby="live-all-title" hidden>
     <h2 id="live-all-title" tabindex="-1">Three fresh recoveries</h2>
     <p id="live-all-summary"></p>
+    <p id="live-all-retry"></p>
     <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
     <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
   </section>
@@ -155,7 +156,7 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
 </details>
 <details><summary>How to read the evidence</summary>
 <p>The ledger records what should happen. A receiver receipt records an observed effect. Each displayed plan starts with the same synthetic ledger and receiver snapshot. The queue snapshot and whether the worker resumes determine what happens next.</p>
-<p>This exhibit replays a local Python and SQLite run. The restart check runs on an isolated clone of the accepted candidate. The <a href="evidence.json" download>downloadable evidence</a> contains the operation IDs, receipt payloads, counts, and verdicts used here.</p>
+<p>The guided plans replay a recorded Python and SQLite run. Its restart check ran on an isolated copy of the accepted candidate. <a href="evidence.json" download>Download the recorded evidence</a> to inspect those receipts. The fresh browser rehearsal creates its own SQLite records and provides a separate JSON download after each run.</p>
 <p><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb">Run a fresh recovery in Colab</a></p></details>
 <footer><span>Local recovery simulation</span><span id="counts"></span></footer>
 </main>
@@ -620,6 +621,10 @@ function renderAllLive(results) {
   }
   const accepted = results.filter(result => result.status === "accepted").length;
   document.getElementById("live-all-summary").textContent = accepted + " of " + results.length + " plans met the reopening criteria.";
+  const passed = results.find(result => result.status === "accepted");
+  document.getElementById("live-all-retry").textContent = passed
+    ? "Retry evidence for " + passed.probeId + " (before posting, after posting, after reopening SQLite, after retry): " + passed.restartCounts.join(" → ") + " receipts."
+    : "No plan qualified for the reopen and retry check.";
   liveAllResult.hidden = false;
   document.getElementById("live-all-title").focus();
 }
@@ -684,6 +689,7 @@ document.getElementById("open-live").addEventListener("click", () => {
 function showMode() {
   const compare = mode.value === "compare";
   const live = mode.value === "live";
+  document.getElementById("counts").hidden = live;
   clearLive();
   livePanel.hidden = !live;
   document.getElementById("open-live").hidden = live;

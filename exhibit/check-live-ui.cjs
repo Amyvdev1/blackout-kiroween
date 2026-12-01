@@ -30,6 +30,9 @@ async function checkAllPlans(page) {
     const rows = await page.locator("#live-all-rows tr").evaluateAll(rows =>
       rows.map(row => Array.from(row.cells, cell => cell.textContent)));
     assert.equal(rows.length, 3);
+    assert.ok(await page.locator("#counts").isHidden());
+    assert.match(await page.locator("#live-all-retry").innerText(),
+      alreadyDelivered ? /No plan qualified/ : /0 → 1 → 1 → 1 receipts/);
     const data = await downloadEvidence(page);
     assert.equal(data.format, "blackout-browser-run-v1");
     assert.equal(data.mode, "all");
