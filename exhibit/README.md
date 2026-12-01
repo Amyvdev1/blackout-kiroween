@@ -21,4 +21,16 @@ python exhibit/build.py --check
 
 Both commands generate a fresh synthetic fixture, run all recovery candidates in temporary local directories and independently read the three displayed candidates’ SQLite ledger and receiver tables. The generator checks the tables against the search report and expected ledger. The check compares the resulting JSON and HTML to the saved exhibit. The export includes synthetic operation data, verdicts and retry counts. The browser replays this evidence locally.
 
-The `#live` rehearsal creates a fresh SQLite database in the browser from the visitor’s synthetic ID, amount and queue selection. Its retry check reopens exported database bytes within the browser. The Python lab separately tests a worker process restart. Publish the exhibit directory with its `live-engine.js` and `vendor/` assets so the rehearsal can load on demand. Run `node exhibit/check-ui.cjs` in an environment with Playwright and Chromium to exercise the visitor flow.
+The `#live` rehearsal creates a fresh SQLite database in the browser from the visitor’s synthetic ID, amount and queue selection. Its retry check reopens exported database bytes within the browser. The Python lab separately tests a worker process restart. Keep the entire exhibit directory together, including `index.html`, `evidence.json`, `live-engine.js`, `vendor/` and `assets/`. The rehearsal loads on demand. Fonts are self-hosted under `assets/fonts/`, with their SIL Open Font Licenses and sources included. No external runtime font request is required.
+
+Run `node exhibit/check-ui.cjs` in an environment with Playwright and Chromium to exercise the visitor flow. `node exhibit/check-design.cjs` additionally requires `@axe-core/playwright` and checks mode-aware provenance, explicit verdict labels, self-hosted fonts, reduced motion, the skip link, responsive widths and automated WCAG scans. Automated scans do not establish full accessibility compliance.
+
+## Visual redesign
+
+The cinematic console keeps native controls and the original evidence-generation path. Recorded modes are labeled “Recorded replay” and “Not a live recovery” before interaction. The fresh mode is labeled “Fresh browser execution” and “Local simulation · Not production infrastructure.” Undecided recorded plans show “Not verified”; selected-plan changes reset that status. The hero path illustrates ledger, queue and receiver without disclosing hidden receipts in prediction mode.
+
+## Cinematic artwork and motion
+
+The hero and three ledger/queue/receiver chapters use original conceptual 3D artwork under `assets/art/`. These images are not diagrams or recovery evidence. Keep `cinematic.js` and the assets with the rest of the exhibit when serving it. The independent motion layer adds kinetic headline lettering, a word hover wave, bounded hero parallax and progressive artwork reveals without changing recovery state. It honors reduced-motion preferences.
+
+`node exhibit/check-motion.cjs` (with Playwright installed) checks four loaded local images, three lazy images, the accessible animated heading, letter entrance and hover wave, pointer bounds, scroll reveals, mobile widths and motion shutdown. `node exhibit/check-design.cjs` requires Playwright plus `@axe-core/playwright`; existing `check-ui.cjs` retains crash/JSON/handoff coverage. All browser dependencies are development-only; the deployed exhibit requires no package installation or external image/font service.
