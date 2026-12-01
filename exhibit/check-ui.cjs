@@ -48,6 +48,12 @@ async function main() {
     assert.ok(await page.getByText("Retry created a transfer: no.", {exact:false}).isVisible());
     assert.ok(await page.getByText("JUDGE-RETRY-01", {exact:false}).isVisible());
     await page.setViewportSize({width:320, height:700});
+    const recap = page.getByRole("region", {name:"Your recovery decisions"});
+    await page.getByRole("button", {name:"See my decisions"}).click();
+    assert.ok((await recap.innerText()).includes("0 of 3 first decisions"));
+    assert.equal(await recap.getByRole("listitem").count(), 3);
+    assert.ok(await page.evaluate(() => document.activeElement.id === "recap-title"));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await counterfactual.focus();
     await page.keyboard.press("Enter");
     assert.ok(await page.getByText("one $250.00 receiver receipt for canceled transfer T-1", {exact:false}).isVisible());
@@ -60,6 +66,27 @@ async function main() {
     assert.equal(await retryTable.isVisible(), false);
     assert.equal(await counterfactual.isVisible(), false);
     const url = pathToFileURL(path.join(__dirname, "index.html")).href;
+    await page.reload();
+    for (const [index, sample] of cases.entries()) {
+      assert.equal(await radios.nth(index).isChecked(), true);
+      assert.equal(await page.locator("#progress").innerText(), "Plan " + (index+1) + " of 3 · " + index + " decided");
+      await page.getByRole("button", {name:sample.action}).focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      if (sample.action === "Reopen system") await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "next-plan");
+      await page.keyboard.press("Enter");
+    }
+    assert.ok((await recap.innerText()).includes("3 of 3 first decisions"));
+    const decisions = await recap.getByRole("listitem").allTextContents();
+    assert.match(decisions[0], /You chose to keep offline\. Rejected\. T-1 was canceled/);
+    assert.match(decisions[1], /You chose to keep offline\. Incomplete\. T-2 was authorized/);
+    assert.match(decisions[2], /You chose to reopen\. Accepted\. Only the authorized transfer/);
+    await recap.getByRole("button", {name:"Start again"}).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await recap.isVisible(), false);
+    assert.equal(await radios.first().isChecked(), true);
+    assert.equal(await page.locator("#progress").innerText(), "Plan 1 of 3 · 0 decided");
     await page.goto(url + "#predict");
     await page.reload();
     const mode = page.getByRole("combobox", {name:"Explore the evidence"});
@@ -108,7 +135,7 @@ async function main() {
     await page.setViewportSize({width:320, height:700});
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, []);
-    console.log("Passed six decisions, four replay checkpoints, the counterfactual, four blind predictions, all six plan comparison pairs, keyboard use and 320px layout.");
+    console.log("Passed the three-plan keyboard walkthrough, first-decision recap and reset, six decisions, four retry checkpoints, the counterfactual, four blind predictions, all six comparison pairs and 320px layout.");
   } finally {
     await browser.close();
   }

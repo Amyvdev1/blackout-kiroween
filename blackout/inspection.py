@@ -38,7 +38,9 @@ def inspect_candidate(directory: Path, report: dict, candidate_id: str) -> dict:
     if not receiver.is_relative_to(root):
         raise ValueError("Receiver must be inside the saved run")
 
-    recorded = row["effects"]
+    # Format 1 initializes effects to [] before the first snapshot read.
+    # These two states mean the search never obtained that observation.
+    recorded = None if row["data_status"] in {"unknown", "incompatible"} else row["effects"]
     observed = None
     verification = "unavailable"
     if row["instance"] is not None and receiver.is_file():
@@ -48,7 +50,9 @@ def inspect_candidate(directory: Path, report: dict, candidate_id: str) -> dict:
             pass
         else:
             current = {item["id"]: item for item in observed}
-            if any(current.get(item["id"]) != item for item in recorded):
+            if recorded is None:
+                verification = "no_search_receipt_observation"
+            elif any(current.get(item["id"]) != item for item in recorded):
                 verification = "recorded_receipts_changed_or_missing"
             elif len(observed) > len(recorded):
                 verification = "additional_receipts_observed"

@@ -4,6 +4,8 @@ Two transfers appear in a restored ledger. One was canceled and the other was au
 
 Open the [interactive challenge](https://amyvdev1.github.io/blackout-kiroween/), try the [blind prediction](https://amyvdev1.github.io/blackout-kiroween/#predict), or [compare two recovery plans](https://amyvdev1.github.io/blackout-kiroween/#compare). The static exhibit runs locally in a browser and replays evidence from a real Python and SQLite run. [Download the evidence](exhibit/evidence.json) · [Watch or download the demo](presentation/BLACKOUT-demo.mp4) · [English captions](presentation/BLACKOUT-demo.srt)
 
+To execute a fresh recovery from your browser, [open the Python lab in Colab](https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb). Run the cells in order, change the drill label, and inspect the receipt. The second exercise shows what happens when the canceled transfer arrived before the outage. The [notebook](recovery_lab.ipynb) also runs locally.
+
 ## Reproduce a recovery
 
 Python 3.12 or later includes every required runtime dependency. From the repository root, run:
@@ -30,6 +32,8 @@ python -m blackout brief drill-run/report.json candidate-0003 --output recovery-
 Use fresh directory names for each run. The comparison reads each candidate’s saved decision and independently checks its current receiver table. The brief exports that evidence as JSON.
 
 ## Checks and scope
+
+The [public verification runs](https://github.com/Amyvdev1/blackout-kiroween/actions/workflows/verify.yml) test Windows and Linux and regenerate the exhibit against the published evidence.
 
 ```sh
 python -m unittest discover -s tests -v

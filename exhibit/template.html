@@ -46,6 +46,12 @@ select { max-width:100%; padding:7px; font:inherit; color:var(--ink); background
 .plan-selects select { margin-top:6px }
 #comparison { table-layout:fixed; overflow-wrap:anywhere }
 #feedback:not(:empty) { border-left:3px solid var(--gold); padding-left:14px; margin-top:20px }
+#next-plan { margin:4px 0 12px }
+#progress { display:block; margin-top:3px; font-weight:400 }
+#recap { margin:20px 0 }
+#recap ol { padding-left:1.5rem }
+#recap li { border-top:1px solid var(--line); padding:10px 0 }
+#recap li p { margin:3px 0 0; color:var(--mute) }
 #restart-proof { border-top:1px solid var(--line); padding-top:12px }
 #retry-source { overflow-wrap:anywhere }
 details { margin:16px 0; color:var(--mute) }
@@ -58,15 +64,16 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
 <body><main>
 <header><span class="wordmark">BLACKOUT</span><span class="meta">The False Recovery Challenge</span></header>
 <h1>Would you reopen this system?</h1>
-<p class="intro">An outage interrupted two transfers. The restored ledger looks right in all three plans. Inspect what reached the receiver before you decide whether to reopen.</p>
+<p class="intro">You’re on call after a payment outage. A customer canceled one transfer and approved another. All three plans restore the same account records. Which plan actually sent the right payment?</p>
 <noscript>Enable JavaScript to play through the challenge, or open the <a href="evidence.json">recorded evidence</a>.</noscript>
 <label class="mode" id="mode-control" hidden>Explore the evidence
   <select id="mode"><option value="inspect">Inspect one plan</option><option value="predict">Predict before revealing</option><option value="compare">Compare two plans</option></select>
 </label>
 <div class="grid" id="challenge" hidden>
-  <fieldset><legend>Choose a recovery plan</legend><div id="plans"></div></fieldset>
+  <fieldset><legend>Choose a recovery plan <span class="meta" id="progress"></span></legend><div id="plans"></div></fieldset>
   <section class="panel" aria-labelledby="receipts-title">
-    <h2 id="receipts-title">Receiver evidence</h2>
+    <h2 id="receipts-title" tabindex="-1">Receiver evidence</h2>
+    <p>A receipt means the money arrived. Reopen only when the approved transfer arrived and the canceled transfer stayed unpaid.</p>
     <form id="prediction" hidden>
       <fieldset><legend>Which transfers will produce a receipt?</legend><p>Check each transfer you expect to arrive. Leave both unchecked to predict zero receipts.</p><div id="predicted-operations"></div></fieldset>
       <button type="submit">Reveal receipts</button>
@@ -78,6 +85,7 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
     <div class="actions"><button type="button" data-action="reopen">Reopen system</button><button type="button" class="secondary" data-action="hold">Keep offline</button></div>
     </div>
     <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+    <button type="button" id="next-plan" hidden></button>
     <details id="restart-proof" hidden>
       <summary>Inspect the restart and retry</summary>
       <p id="retry-source"></p>
@@ -86,6 +94,12 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
     </details>
   </section>
 </div>
+<section class="panel" id="recap" aria-labelledby="recap-title" hidden>
+  <h2 id="recap-title" tabindex="-1">Your recovery decisions</h2>
+  <p id="score"></p>
+  <ol id="decision-list"></ol>
+  <button type="button" id="start-over" class="secondary">Start again</button>
+</section>
 <section id="compare" class="panel" aria-label="Plan comparison" hidden>
   <h2>Compare receiver evidence</h2>
   <div class="plan-selects"><label>First plan<select id="compare-left"></select></label><label>Second plan<select id="compare-right"></select></label></div>
@@ -98,7 +112,8 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
 </details>
 <details><summary>How to read the evidence</summary>
 <p>The ledger records what should happen. A receiver receipt records an observed effect. Each displayed plan starts with the same synthetic ledger and receiver snapshot. The queue snapshot and whether the worker resumes determine what happens next.</p>
-<p>This exhibit replays a local Python and SQLite run. The restart check runs on an isolated clone of the accepted candidate. The <a href="evidence.json" download>downloadable evidence</a> contains the operation IDs, receipt payloads, counts, and verdicts used here.</p></details>
+<p>This exhibit replays a local Python and SQLite run. The restart check runs on an isolated clone of the accepted candidate. The <a href="evidence.json" download>downloadable evidence</a> contains the operation IDs, receipt payloads, counts, and verdicts used here.</p>
+<p><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb">Run a fresh recovery in Colab</a></p></details>
 <footer><span>Local recovery simulation</span><span id="counts"></span></footer>
 </main>
 <script type="application/json" id="record">{{RUN_DATA}}</script>
@@ -114,6 +129,9 @@ const mode = document.getElementById("mode");
 const prediction = document.getElementById("prediction");
 const predictionResult = document.getElementById("prediction-result");
 const observed = document.getElementById("observed");
+const firstDecisions = new Map();
+const nextPlan = document.getElementById("next-plan");
+const recap = document.getElementById("recap");
 function receiptLabel(plan, id) {
   const receipt = plan.receipts.find(item => item.id === id);
   return receipt ? new Intl.NumberFormat("en-US", {style:"currency",currency:receipt.currency}).format(receipt.amount_cents / 100) + " recorded" : "No receipt";
@@ -124,8 +142,14 @@ function planTitle(plan) {
   if (plan.executor === "executor-stale") return ["Resume the earlier queue", "Restore the earlier snapshot and start the worker."];
   return ["Resume the later queue", "Restore the later snapshot and start the worker."];
 }
+function updateProgress() {
+  document.getElementById("progress").textContent = "Plan " + (record.cases.indexOf(active) + 1) + " of " + record.cases.length + " · " + firstDecisions.size + " decided";
+}
 function showPlan(plan) {
   active = plan;
+  updateProgress();
+  nextPlan.hidden = true;
+  recap.hidden = true;
   feedback.replaceChildren();
   proof.hidden = true;
   proof.open = false;
@@ -182,6 +206,11 @@ function decide(action) {
   }
   explanation.textContent = findings.join(" ");
   feedback.replaceChildren(title,explanation);
+  if (!firstDecisions.has(active.id)) firstDecisions.set(active.id, {action, correct, finding:findings[0]});
+  updateProgress();
+  const pending = record.cases.find(plan => !firstDecisions.has(plan.id));
+  nextPlan.textContent = pending ? "Next plan: " + planTitle(pending)[0] : "See my decisions";
+  nextPlan.hidden = false;
   counterfactual.hidden = false;
   if (safe && active.restart && active.restart.ok) {
     const retry = active.restart;
@@ -202,6 +231,41 @@ function decide(action) {
     proof.hidden = false;
   }
 }
+function visitPlan(plan) {
+  const radio = plans.querySelectorAll("input")[record.cases.indexOf(plan)];
+  radio.checked = true;
+  showPlan(plan);
+  radio.focus();
+}
+nextPlan.addEventListener("click", () => {
+  const pending = record.cases.find(plan => !firstDecisions.has(plan.id));
+  if (pending) {
+    visitPlan(pending);
+    return;
+  }
+  const list = document.getElementById("decision-list");
+  list.replaceChildren();
+  const correct = [...firstDecisions.values()].filter(decision => decision.correct).length;
+  document.getElementById("score").textContent = correct + " of " + record.cases.length + " first decisions matched the recorded outcomes.";
+  for (const plan of record.cases) {
+    const decision = firstDecisions.get(plan.id);
+    const item = document.createElement("li");
+    const name = document.createElement("strong");
+    name.textContent = planTitle(plan)[0];
+    const note = document.createElement("p");
+    const chosen = decision.action === "reopen" ? "reopen" : "keep offline";
+    const verdict = {acceptable:"Accepted",rejected:"Rejected",incomplete:"Incomplete"}[plan.status];
+    note.textContent = "You chose to " + chosen + ". " + verdict + ". " + decision.finding;
+    item.append(name,note);
+    list.append(item);
+  }
+  recap.hidden = false;
+  document.getElementById("recap-title").focus();
+});
+document.getElementById("start-over").addEventListener("click", () => {
+  firstDecisions.clear();
+  visitPlan(record.cases[0]);
+});
 for (const operation of record.operations) {
   const label = document.createElement("label");
   const box = document.createElement("input");

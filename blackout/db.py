@@ -3,9 +3,11 @@ from __future__ import annotations
 
 from contextlib import closing, contextmanager
 import hashlib
+import os
 import re
 import sqlite3
 from pathlib import Path
+from urllib.parse import quote_from_bytes
 
 VERSION = 2
 FILES = ("ledger.sqlite", "executor.sqlite", "receiver.sqlite")
@@ -23,7 +25,15 @@ def readonly(path: Path) -> sqlite3.Connection:
     path = Path(path).resolve()
     if not path.is_file():
         raise ValueError(f"Missing database: {path.name}")
-    connection = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+    # Build a local SQLite URI without importing urllib.request in each short-lived worker.
+    # Let pathlib retain platform-specific handling for network shares and device paths.
+    filename = path.as_posix()
+    if filename.startswith("//"):
+        uri = path.as_uri()
+    else:
+        encoded = quote_from_bytes(os.fsencode(filename), safe="/:")
+        uri = ("file:///" if path.drive else "file://") + encoded
+    connection = sqlite3.connect(uri + "?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA query_only=ON")
     return connection

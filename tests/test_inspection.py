@@ -91,3 +91,22 @@ class InspectionTests(unittest.TestCase):
         self.assertEqual(portable_reason("PermissionError:C:\\private\\fixture"), "PermissionError")
         with self.assertRaises(ValueError):
             inspect_candidate(self.run_dir, self.report, "../candidate-0001")
+
+    def test_incompatible_snapshot_does_not_verify_an_unobserved_empty_receiver(self):
+        row = next(row for row in self.report["candidates"] if row["data_status"] == "incompatible")
+        output = self.root / "incompatible.json"
+        command = self.cli("brief", self.report_path, row["id"], "--output", output)
+        self.assertEqual(command.returncode, 0, command.stderr)
+        brief = json.loads(output.read_bytes())
+        self.assertEqual(brief["recorded_decision"], "rejected")
+        self.assertEqual(brief["receiver_evidence"], {
+            "verification": "no_search_receipt_observation",
+            "recorded_receipts": None, "observed_receipts": [],
+        })
+
+    def test_exact_empty_match_still_requires_two_observations(self):
+        candidate = inspect_candidate(self.run_dir, self.report, "candidate-0002")
+        self.assertEqual(candidate["recorded_decision"], "incomplete")
+        self.assertEqual(candidate["receiver_evidence"], {
+            "verification": "match", "recorded_receipts": [], "observed_receipts": [],
+        })
