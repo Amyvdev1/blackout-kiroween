@@ -8,7 +8,7 @@
 
 ## Verified before publication
 
-Linux Python 3.12: 74 tests passed, including the new server restore tests. The exhibit builder's fresh-evidence check passed. Original payment/keyboard/crash/handoff, server UI, live parity and server engine suites passed. Design and workspace checks cover 20 unique mode/page-width combinations and seven axe scans across recorded/fresh modes and the server page; automated scans are not full accessibility certification. Kinetic lettering, four local conceptual artworks, bounded parallax, scroll reveals and reduced-motion checks passed. Recovery engines, Python scenarios/tests, and recorded JSON artifacts are unchanged relative to Codex main `f82eda8`.
+Linux Python 3.12: 74 tests passed, including the new server restore tests. The exhibit builder's fresh-evidence check passed. Original payment/keyboard/crash/handoff, server UI, live parity and server engine suites passed. Design and workspace checks cover 20 unique mode/page-width combinations and seven axe scans across recorded/fresh modes and the server page; automated scans are not full accessibility certification. Kinetic lettering, four local conceptual artworks, bounded parallax, scroll reveals and reduced-motion checks passed. Recovery engines, Python scenarios/tests, and recorded JSON artifacts are unchanged relative to commit `f82eda8`.
 
 ## Publication verified
 

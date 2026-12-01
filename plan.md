@@ -4,7 +4,7 @@
 
 Redesign the existing static GitHub Pages exhibit in `exhibit/template.html`, regenerate `exhibit/index.html` with the existing Python builder, and preserve the current recovery engine, evidence JSON, operation IDs and all three interaction modes. No separate application, backend, payment service or new recovery capability is introduced. Work on a dedicated feature branch and deliver a pull request; do not merge main or change the published site without approval. Existing GitHub Pages serving and root redirect remain unchanged.
 
-Codex advanced main to `1df160b` during design. This branch fast-forwarded to that commit before editing the template. Preserve its fourth mode, fresh browser SQLite execution, custom case/amount, preexisting canceled receipt, all-three-plan runs, evidence validation and JSON downloads. Mode-aware provenance must distinguish recorded Python playback from fresh local browser execution; neither is production recovery. The user approved the direction and asked for luxury cinematic execution.
+The main branch advanced to `1df160b` during design. This branch fast-forwarded to that commit before editing the template. Preserve its fourth mode, fresh browser SQLite execution, custom case/amount, preexisting canceled receipt, all-three-plan runs, evidence validation and JSON downloads. Mode-aware provenance must distinguish recorded Python playback from fresh local browser execution; neither is production recovery. The user approved the direction and asked for luxury cinematic execution.
 
 ## Design candidates
 
@@ -58,7 +58,7 @@ No decorative stock imagery is needed for this functional recovery tool. Typogra
 
 ## Approved cinematic extension — December 1, 2026
 
-The owner approved merging pull request #1 and requested multiple luxury images, moving headline letters and richer transitions. This supersedes the earlier no-merge delivery boundary and single-entrance restraint. Preserve the current Codex crash/retry/handoff additions from main `d500e80`; conflict resolution retains both current engine behavior and the approved visual shell.
+The owner approved merging pull request #1 and requested multiple luxury images, moving headline letters and richer transitions. This supersedes the earlier no-merge delivery boundary and single-entrance restraint. Preserve the crash/retry/handoff additions from main `d500e80`; conflict resolution retains both current engine behavior and the approved visual shell.
 
 Place one original obsidian/gold 3D artwork in the hero and three distinct coordinated artworks in a ledger/queue/receiver explanation after the recovery controls. Label them conceptual, never evidence. Use optimized local WebP with explicit dimensions and lazy loading below the fold.
 

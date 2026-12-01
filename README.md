@@ -50,7 +50,7 @@ Use fresh directory names for each run. The comparison reads each candidate’s 
 
 ## Checks and scope
 
-The incident desk is a synthetic cross-service exercise added by Codex. It keeps lookup, payment verification and shipping decisions separate. Its four cases cover a partial shipment, cancellation of the remaining unit, an unavailable warehouse record and a mismatched payee. All exercises run locally. To reproduce the incident handoff checks, run `node exhibit/check-incident-replay.cjs`.
+The incident desk is a synthetic cross-service exercise. It keeps lookup, payment verification and shipping decisions separate. Its four cases cover a partial shipment, cancellation of the remaining unit, an unavailable warehouse record and a mismatched payee. All exercises run locally. To reproduce the incident handoff checks, run `node exhibit/check-incident-replay.cjs`.
 
 The [public verification runs](https://github.com/Amyvdev1/blackout-kiroween/actions/workflows/verify.yml) test Windows and Linux and regenerate the exhibit against the published evidence.
 
@@ -69,9 +69,9 @@ The [browser-engine sweep](exhibit/sweep-results.json) exercises 5,000 distinct 
 
 | December 1 Kiro work | What it demonstrates |
 | --- | --- |
-| Already-delivered scenario, requirements and initial regression tests | A canceled transfer already has a receiver receipt. All four plans must stay offline. Codex subsequently tightened the verdict to require the specific cancellation finding. [Requirements](.kiro/specs/already-delivered/requirements.md) · [Scenario and tests in the first public release](https://github.com/Amyvdev1/blackout-kiroween/commit/b117bee) |
-| Original lost-acknowledgement drill and regression tests | Kiro stopped a worker between receipt commit and queue acknowledgement. Codex adapted the released drill to exercise the shared delivery code under a SQLite lock and check the persisted payment and queue. [Released drill and tests](https://github.com/Amyvdev1/blackout-kiroween/commit/d500e80) |
-| Local live rehearsal server | In the Kiro workspace, `blackout/server.py` runs a fresh recovery and lets the operator rehearse a restart on the selected instance. The public browser rehearsal runs SQLite in the browser. The separate [HTTP server restore drill](scenarios/server_restore.py) was added by Codex. |
+| Already-delivered scenario, requirements and initial regression tests | A canceled transfer already has a receiver receipt. All four plans must stay offline. The released regression test also requires the specific cancellation finding. [Requirements](.kiro/specs/already-delivered/requirements.md) · [Scenario and tests in the first public release](https://github.com/Amyvdev1/blackout-kiroween/commit/b117bee) |
+| Original lost-acknowledgement drill and regression tests | Kiro stopped a worker between receipt commit and queue acknowledgement. The released drill was subsequently adapted to exercise the shared delivery code under a SQLite lock and check the persisted payment and queue. [Released drill and tests](https://github.com/Amyvdev1/blackout-kiroween/commit/d500e80) |
+| Local live rehearsal server | In the Kiro workspace, `blackout/server.py` runs a fresh recovery and lets the operator rehearse a restart on the selected instance. The public browser rehearsal runs SQLite in the browser. The separate [HTTP server restore drill](scenarios/server_restore.py) is a later addition. |
 
 The engine uses separate local databases for the ledger, executor and receiver. All identities and transfers are synthetic. [MIT license](LICENSE)
 
