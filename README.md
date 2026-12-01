@@ -16,13 +16,18 @@ Python 3.12 or later includes every required runtime dependency. From the reposi
 python -m blackout demo
 python scenarios/seeded_drill.py midnight
 python scenarios/already_delivered.py
+python -m scenarios.lost_ack
 ```
 
 The first command runs all 16 synthetic recovery candidates and prints a JSON report. In the standard fixture, nine are rejected, six are incomplete and one passes. The selected recovery executes the authorized operation, preserves the cancellation and leaves one receiver receipt for a new operation retried after a service restart.
 
 The seeded drill derives new operation IDs, amount and payee from a label of your choosing. The already-delivered scenario starts with a receipt for the canceled transfer and verifies why all four recovery plans must stay offline.
 
+In the worker crash drill, the receiver has recorded the payment while the executor still lists it as pending. BLACKOUT terminates the worker at that boundary and retries the queued payment in a new process. Inspect the [three observations](exhibit/crash-evidence.json) or run the last command to produce fresh ones. The browser’s fresh rehearsal tests closing and reopening SQLite separately.
+
 ## Inspect your own run
+
+For a shift change, run all three plans in the browser and choose **Download shift handoff (Markdown)**. The note identifies which plan can reopen for that case, the payment receipts from each plan, and any separate retry probe. Changing the inputs requires a fresh run before exporting.
 
 ```sh
 python -m blackout fixture drill-input
@@ -41,12 +46,17 @@ The [public verification runs](https://github.com/Amyvdev1/blackout-kiroween/act
 python -m unittest discover -s tests -v
 python exhibit/build.py --check
 python comparison/run_comparison.py
+node exhibit/check-live-sweep.cjs
 ```
 
 A separate read-only SQL implementation classified the same four candidate cases and one missing-backup inventory case correctly. BLACKOUT also runs the worker and retries an operation across a process restart. Findings apply to this synthetic fixture and its documented behaviors. [Comparison and results](comparison/README.md) · [Engine contract](CONTRACT.md)
+
+The [browser-engine sweep](exhibit/sweep-results.json) exercises 5,000 distinct synthetic inputs across the three plans, with and without a pre-existing canceled receipt. It checks exact payment IDs and amounts, verdicts, and retry counts against independently specified expectations. Reproduce a single input with `node exhibit/check-live-sweep.cjs --case 42`.
 
 ## How Kiro contributed
 
 Kiro developed the [already-delivered requirements](.kiro/specs/already-delivered/requirements.md), the [original scenario](scenarios/already_delivered.py), and its initial [regression tests](tests/test_already_delivered.py). A subsequent Codex change tightened the verdict so an unrelated rejection cannot pass the exercise. The repository also includes a [PostTaskExecution hook](.kiro/hooks/check-exhibit.json) configured to run `python exhibit/build.py --check` after a Kiro spec task finishes. The same command can be run manually.
 
 The engine uses separate local databases for the ledger, executor and receiver. All identities and transfers are synthetic. [MIT license](LICENSE)
+
+Kiro also developed the original controlled worker crash drill and its tests. The release runs the shared delivery code under a SQLite write lock to reproduce that boundary and verifies the persisted payment and queue before publishing the exhibit.

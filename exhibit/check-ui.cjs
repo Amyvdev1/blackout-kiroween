@@ -61,7 +61,7 @@ async function main() {
     assert.ok(await page.getByText("4 plans rejected. 0 acceptable.", {exact:false}).isVisible());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await page.getByText("How to read the evidence").click();
-    assert.ok(await page.getByRole("link", {name:"downloadable evidence"}).isVisible());
+    assert.ok(await page.getByRole("link", {name:"Download the recorded evidence", exact:true}).isVisible());
     await radios.first().check();
     assert.equal(await proof.isVisible(), false);
     assert.equal(await retryTable.isVisible(), false);
@@ -134,6 +134,17 @@ async function main() {
       assert.deepEqual(await rows.nth(2).getByRole("cell").allTextContents(), authorized.map(i=>amounts[i]));
     }
     await page.setViewportSize({width:320, height:700});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await mode.selectOption("live");
+    await page.locator("#crash-evidence summary").focus();
+    await page.keyboard.press("Enter");
+    const crash = page.getByRole("table", {name:"Recorded worker crash checkpoints"});
+    const counts = await crash.locator("tbody tr").evaluateAll(rows =>
+      rows.map(row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)));
+    assert.deepEqual(counts, [["1","1"],["1","1"],["1","0"]]);
+    assert.match(await page.locator("#crash-outcome").innerText(), /^Passed\./);
+    assert.ok(await page.getByText("python -m scenarios.lost_ack", {exact:true}).isVisible());
+    assert.equal(await page.getByRole("link", {name:"Open the recorded crash evidence (JSON)"}).getAttribute("href"), "crash-evidence.json");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, []);
     console.log("Passed the three-plan keyboard walkthrough, first-decision recap and reset, six decisions, four retry checkpoints, the counterfactual, four blind predictions, all six comparison pairs and 320px layout.");

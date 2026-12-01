@@ -1,0 +1,24 @@
+{
+  "operation_id": "CRASH-A",
+  "cancelled_id": "CRASH-C",
+  "amount_cents": 9317,
+  "observations": [
+    {
+      "stage": "before-kill",
+      "receipts": 1,
+      "pending": 1
+    },
+    {
+      "stage": "after-kill",
+      "receipts": 1,
+      "pending": 1
+    },
+    {
+      "stage": "after-retry",
+      "receipts": 1,
+      "pending": 0
+    }
+  ],
+  "cancelled_receipts": 0,
+  "verdict": "PASS"
+}

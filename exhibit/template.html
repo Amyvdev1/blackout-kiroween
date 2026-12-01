@@ -111,7 +111,17 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
     <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
     <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
   </section>
-  <a id="download-live" hidden>Download this run as JSON</a>
+  <div class="actions"><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
+  <details id="crash-evidence">
+    <summary>Inspect recorded worker crash evidence</summary>
+    <p>A payment reached the receiver while its queue entry still said “pending.” A separate Python drill terminated the worker at that moment, then retried the same payment ID.</p>
+    <div id="crash-checkpoints" hidden>
+      <table aria-label="Recorded worker crash checkpoints"><thead><tr><th scope="col">Checkpoint</th><th scope="col">Payment receipts</th><th scope="col">Pending jobs</th></tr></thead><tbody id="crash-rows"></tbody></table>
+    </div>
+    <p id="crash-outcome"></p>
+    <p>To repeat the process termination on your computer, run <code>python -m scenarios.lost_ack</code> from the repository root.</p>
+    <a href="crash-evidence.json">Open the recorded crash evidence (JSON)</a>
+  </details>
 </section>
 <div class="grid" id="challenge" hidden>
   <fieldset><legend>Choose a recovery plan <span class="meta" id="progress"></span></legend><div id="plans"></div></fieldset>
@@ -161,6 +171,7 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
 <footer><span>Local recovery simulation</span><span id="counts"></span></footer>
 </main>
 <script type="application/json" id="record">{{RUN_DATA}}</script>
+<script type="application/json" id="crash-record">{{CRASH_DATA}}</script>
 <script>
 "use strict";
 const record = JSON.parse(document.getElementById("record").textContent);
@@ -176,6 +187,45 @@ const observed = document.getElementById("observed");
 const firstDecisions = new Map();
 const nextPlan = document.getElementById("next-plan");
 const recap = document.getElementById("recap");
+function showCrashEvidence() {
+  const outcome = document.getElementById("crash-outcome");
+  const stages = [
+    ["before-kill","Payment committed, worker still running"],
+    ["after-kill","Worker terminated before acknowledging payment"],
+    ["after-retry","Same payment ID retried"],
+  ];
+  try {
+    const data = JSON.parse(document.getElementById("crash-record").textContent);
+    const rows = data.observations;
+    if (!Array.isArray(rows) || rows.length !== stages.length || !Number.isSafeInteger(data.amount_cents) ||
+        data.amount_cents < 1 || !data.operation_id || !data.cancelled_id || data.cancelled_id === data.operation_id ||
+        !Number.isSafeInteger(data.cancelled_receipts) || data.cancelled_receipts < 0 ||
+        rows.some((row,index) => row.stage !== stages[index][0] ||
+          !Number.isSafeInteger(row.receipts) || row.receipts < 0 || !Number.isSafeInteger(row.pending) || row.pending < 0)) {
+      throw new Error("Incomplete checkpoints");
+    }
+    const body = document.getElementById("crash-rows");
+    for (const [i,row] of rows.entries()) {
+      const line = body.insertRow();
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = stages[i][1];
+      line.append(label);
+      line.insertCell().textContent = row.receipts;
+      line.insertCell().textContent = row.pending;
+    }
+    document.getElementById("crash-checkpoints").hidden = false;
+    const passed = data.verdict === "PASS" && data.cancelled_receipts === 0 &&
+      rows.every((row,i) => row.receipts === 1 && row.pending === (i === 2 ? 0 : 1));
+    const amount = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(data.amount_cents / 100);
+    outcome.textContent = passed ? "Passed. The receiver retained one " + amount + " payment for " + data.operation_id +
+      " after retry. The queue cleared, and the canceled transfer " + data.cancelled_id + " had zero receipts." :
+      "Not verified. The recorded checkpoints did not establish a successful recovery.";
+  } catch {
+    outcome.textContent = "Not verified. The recorded checkpoints are unavailable.";
+  }
+}
+showCrashEvidence();
 function receiptLabel(plan, id) {
   const receipt = plan.receipts.find(item => item.id === id);
   return receipt ? new Intl.NumberFormat("en-US", {style:"currency",currency:receipt.currency}).format(receipt.amount_cents / 100) + " recorded" : "No receipt";
@@ -365,6 +415,7 @@ const runLive = document.getElementById("run-live");
 const runAllLive = document.getElementById("run-all-live");
 const liveAllResult = document.getElementById("live-all-result");
 const downloadLive = document.getElementById("download-live");
+const downloadHandoff = document.getElementById("download-handoff");
 const liveVerdicts = {accepted:"Accepted · Reopen system",rejected:"Rejected · Keep offline",incomplete:"Incomplete · Keep offline"};
 let engineReady;
 let liveVersion = 0;
@@ -386,11 +437,13 @@ function clearLive() {
   liveVersion++;
   liveResult.hidden = true;
   liveAllResult.hidden = true;
-  if (downloadLive.hasAttribute("href")) {
-    URL.revokeObjectURL(downloadLive.href);
-    downloadLive.removeAttribute("href");
+  for (const link of [downloadLive,downloadHandoff]) {
+    if (link.hasAttribute("href")) {
+      URL.revokeObjectURL(link.href);
+      link.removeAttribute("href");
+    }
+    link.hidden = true;
   }
-  downloadLive.hidden = true;
   liveStatus.textContent = "";
   runLive.disabled = false;
   runAllLive.disabled = false;
@@ -479,6 +532,35 @@ function prepareDownload(mode,inputs,observations) {
   downloadLive.download = "blackout-" + inputs.id + "-" + mode + ".json";
   downloadLive.href = URL.createObjectURL(file);
   downloadLive.hidden = false;
+  if (mode === "all") {
+    const names = {earlier:"Earlier queue",paused:"Paused queue",later:"Later queue"};
+    const accepted = observations.filter(plan => plan.status === "accepted").map(plan => names[plan.plan]);
+    const decision = accepted.length ? "Reopen with the " + accepted.join(", ").toLowerCase() : "Keep all plans offline";
+    const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+    const lines = ["# " + decision, "",
+      "Case `" + inputs.id + "` · " + usd.format(inputs.amountCents / 100) + " per simulated payment.",
+      "Three fresh browser SQLite runs. " +
+        (inputs.alreadyDelivered ? "Each started with the canceled payment already recorded." : "Each started with an empty receiver."), ""];
+    for (const plan of observations) {
+      lines.push("## " + names[plan.plan] + " · " + plan.status, "");
+      const payments = plan.receipts.filter(receipt => receipt.id !== plan.probeId);
+      if (!payments.length) lines.push("- No original payment receipts.");
+      for (const row of payments) {
+        const purpose = row.id === plan.cancelledId ? "Canceled payment" : "Approved payment";
+        lines.push("- " + purpose + " receipt `" + row.id + "` · " + usd.format(row.amountCents / 100) + ".");
+      }
+      const probe = plan.receipts.find(row => row.id === plan.probeId);
+      if (probe) {
+        lines.push("- Separate retry test receipt `" + probe.id + "` · " + usd.format(probe.amountCents / 100) +
+          ". Receipt counts before posting, after posting, after reopening SQLite, and after retrying were " + plan.restartCounts.join(" → ") + ".");
+      } else lines.push("- Retry test did not run.");
+      lines.push("");
+    }
+    const file = new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+    downloadHandoff.download = "blackout-" + inputs.id + "-handoff.md";
+    downloadHandoff.href = URL.createObjectURL(file);
+    downloadHandoff.hidden = false;
+  }
 }
 liveForm.addEventListener("input", clearLive);
 liveForm.addEventListener("submit", async event => {
