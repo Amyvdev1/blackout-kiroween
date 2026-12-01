@@ -2,9 +2,11 @@
 
 Two transfers appear in a restored ledger. One was canceled and the other was authorized. Before reopening the worker, predict which transfers will actually reach the receiver.
 
-Open the [interactive challenge](https://amyvdev1.github.io/blackout-kiroween/), try the [blind prediction](https://amyvdev1.github.io/blackout-kiroween/#predict), or [compare two recovery plans](https://amyvdev1.github.io/blackout-kiroween/#compare). The static exhibit runs locally in a browser and replays evidence from a real Python and SQLite run. [Download the evidence](exhibit/evidence.json) · [Watch or download the demo](presentation/BLACKOUT-demo.mp4) · [English captions](presentation/BLACKOUT-demo.srt)
+Run a [fresh SQLite rehearsal](https://amyvdev1.github.io/blackout-kiroween/#live) in your browser. Enter a synthetic transfer ID and amount, choose a queue, and inspect which receipts the worker wrote. For an accepted plan the browser reopens the serialized database and retries a new transfer. Each run starts from a new database. To see why the initial receipt matters, repeat with the canceled transfer already delivered.
 
-To execute a fresh recovery from your browser, [open the Python lab in Colab](https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb). Run the cells in order, change the drill label, and inspect the receipt. The second exercise shows what happens when the canceled transfer arrived before the outage. The [notebook](recovery_lab.ipynb) also runs locally.
+Select **Run all three plans** to compare isolated runs with the same starting conditions and download their receipts as JSON. The [guided challenge](https://amyvdev1.github.io/blackout-kiroween/), [blind prediction](https://amyvdev1.github.io/blackout-kiroween/#predict), and [recorded plan comparison](https://amyvdev1.github.io/blackout-kiroween/#compare) replay a Python run. [Download the recorded evidence](exhibit/evidence.json) · [Watch the demo](presentation/BLACKOUT-demo.mp4) · [English captions](presentation/BLACKOUT-demo.srt)
+
+To run the full 16-candidate search and restart the actual Python worker process, [open the Python lab in Colab](https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb). Run the cells in order, change the drill label, and inspect the receipt. The [notebook](recovery_lab.ipynb) also runs locally.
 
 ## Reproduce a recovery
 

@@ -37,6 +37,19 @@ button:hover { filter:brightness(1.12) }
 :focus-visible { outline:3px solid #b5dfff; outline-offset:4px }
 .actions { display:flex; gap:8px; flex-wrap:wrap }
 .mode { display:flex; align-items:center; gap:12px; margin:18px 0 }
+.entry { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px; margin:18px 0 }
+.entry .mode { margin:0; flex-wrap:wrap }
+#live { margin:22px 0 }
+#live-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; margin:20px 0 }
+#live-form .field { display:grid; gap:4px; min-width:0 }
+#live-form .field input { min-width:0; width:100%; padding:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; border-radius:4px }
+#live-form .wide { grid-column:1 / -1 }
+#live-form button { justify-self:start }
+#live-already { accent-color:var(--gold); width:18px; height:18px; vertical-align:middle }
+#live-result, #live-all-result { border-top:1px solid var(--line); margin-top:16px; padding-top:16px; overflow-wrap:anywhere }
+#live table { table-layout:fixed; overflow-wrap:anywhere }
+#live-status:not(:empty) { margin-top:12px }
+@media(max-width:540px){#live-form{grid-template-columns:1fr}}
 select { max-width:100%; padding:7px; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:4px }
 #prediction label { display:flex; align-items:center; gap:8px; margin-bottom:9px }
 #prediction input { height:18px; width:18px; accent-color:var(--gold) }
@@ -65,10 +78,40 @@ footer { border-top:1px solid var(--line); border-bottom:0 }
 <header><span class="wordmark">BLACKOUT</span><span class="meta">The False Recovery Challenge</span></header>
 <h1>Would you reopen this system?</h1>
 <p class="intro">You’re on call after a payment outage. A customer canceled one transfer and approved another. All three plans restore the same account records. Which plan actually sent the right payment?</p>
-<noscript>Enable JavaScript to play through the challenge, or open the <a href="evidence.json">recorded evidence</a>.</noscript>
-<label class="mode" id="mode-control" hidden>Explore the evidence
-  <select id="mode"><option value="inspect">Inspect one plan</option><option value="predict">Predict before revealing</option><option value="compare">Compare two plans</option></select>
-</label>
+<noscript><section class="panel"><h2>What the recorded run found</h2>
+<p>The earlier queue sent both $250 transfers, including the canceled one. Pausing the queue sent neither. Only the later queue sent the approved transfer alone.</p>
+<p><a href="evidence.json">Read the recorded receipts</a> or enable JavaScript to run your own case.</p></section></noscript>
+<div class="entry" id="mode-control" hidden>
+  <button id="open-live" type="button">Run your own recovery</button>
+  <label class="mode">Explore the evidence
+    <select id="mode"><option value="inspect">Inspect one recorded plan</option><option value="predict">Predict before revealing</option><option value="compare">Compare two plans</option><option value="live">Fresh browser run</option></select>
+  </label>
+</div>
+<section id="live" class="panel" aria-labelledby="live-title" hidden>
+  <h2 id="live-title">Run a fresh recovery</h2>
+  <p>Choose a transfer amount and restore plan. Your browser creates a new SQLite database, executes the plan, and reads back the receipts. All payments are simulated.</p>
+  <form id="live-form">
+    <label class="field">Case ID<input id="live-id" type="text" maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" value="CASE-01" required aria-describedby="id-hint"><small id="id-hint">Use letters, numbers, dashes or underscores.</small></label>
+    <label class="field">Amount per transfer (USD)<input id="live-amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="250.00" required></label>
+    <label class="field wide">Recovery plan<select id="live-plan"><option value="earlier">Resume the earlier queue</option><option value="paused">Pause the queue</option><option value="later">Resume the later queue</option></select></label>
+    <label class="wide"><input id="live-already" type="checkbox"> Start with a receipt for the canceled transfer</label>
+    <div class="actions wide"><button type="submit" id="run-live">Run recovery</button><button type="submit" id="run-all-live" class="secondary">Run all three plans</button></div>
+  </form>
+  <div aria-live="polite" aria-atomic="true" id="live-status"></div>
+  <section id="live-result" aria-labelledby="live-verdict" hidden>
+    <h2 id="live-verdict" tabindex="-1"></h2>
+    <p id="live-finding"></p>
+    <table aria-label="Fresh receiver receipts"><thead><tr><th scope="col">Transfer ID</th><th scope="col">Purpose</th><th scope="col">Amount received</th></tr></thead><tbody id="live-receipts"></tbody></table>
+    <p id="live-proof"></p>
+  </section>
+  <section id="live-all-result" aria-labelledby="live-all-title" hidden>
+    <h2 id="live-all-title" tabindex="-1">Three fresh recoveries</h2>
+    <p id="live-all-summary"></p>
+    <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
+    <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
+  </section>
+  <a id="download-live" hidden>Download this run as JSON</a>
+</section>
 <div class="grid" id="challenge" hidden>
   <fieldset><legend>Choose a recovery plan <span class="meta" id="progress"></span></legend><div id="plans"></div></fieldset>
   <section class="panel" aria-labelledby="receipts-title">
@@ -313,9 +356,183 @@ function drawComparison() {
 }
 left.addEventListener("change", drawComparison);
 right.addEventListener("change", drawComparison);
+const livePanel = document.getElementById("live");
+const liveForm = document.getElementById("live-form");
+const liveResult = document.getElementById("live-result");
+const liveStatus = document.getElementById("live-status");
+const runLive = document.getElementById("run-live");
+const runAllLive = document.getElementById("run-all-live");
+const liveAllResult = document.getElementById("live-all-result");
+const downloadLive = document.getElementById("download-live");
+const liveVerdicts = {accepted:"Accepted · Reopen system",rejected:"Rejected · Keep offline",incomplete:"Incomplete · Keep offline"};
+let engineReady;
+let liveVersion = 0;
+function loadScript(src) {
+  return new Promise((resolve,reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => { script.remove(); reject(new Error("Local script unavailable")); };
+    document.head.append(script);
+  });
+}
+async function loadEngine() {
+  if (!window.initSqlJs) await loadScript("vendor/sql-asm.js");
+  if (!window.BlackoutLive) await loadScript("live-engine.js");
+  if (typeof window.BlackoutLive?.run !== "function") throw new Error("Missing database engine");
+}
+function clearLive() {
+  liveVersion++;
+  liveResult.hidden = true;
+  liveAllResult.hidden = true;
+  if (downloadLive.hasAttribute("href")) {
+    URL.revokeObjectURL(downloadLive.href);
+    downloadLive.removeAttribute("href");
+  }
+  downloadLive.hidden = true;
+  liveStatus.textContent = "";
+  runLive.disabled = false;
+  runAllLive.disabled = false;
+}
+function verifyLive(result, inputs) {
+  const ids = [result.cancelledId,result.authorizedId,result.probeId];
+  const counts = [result.cancelledCount,result.authorizedCount,result.probeCount];
+  const rows = result.receipts;
+  if (typeof result.sqliteVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(result.sqliteVersion) ||
+      result.plan !== inputs.plan || ["-C","-A","-P"].some((suffix,index) => ids[index] !== inputs.id + suffix) ||
+      !Array.isArray(rows) || rows.length !== result.receiptCount || !Array.isArray(result.restartCounts) ||
+      rows.some(row => !ids.includes(row.id) || row.amountCents !== inputs.amountCents) ||
+      counts.some((count,index) => count > 1 || count !== rows.filter(row => row.id === ids[index]).length)) {
+    throw new Error("Incomplete receipt evidence");
+  }
+  const [canceled,authorized,probe] = counts;
+  const verifiedRetry = result.reopened === true && result.restartCounts.length === 4 &&
+    [0,1,1,1].every((count,index) => count === result.restartCounts[index]);
+  const accepted = !inputs.alreadyDelivered && inputs.plan === "later" && canceled === 0 && authorized === 1 && probe === 1 && verifiedRetry;
+  const noProbe = probe === 0 && result.reopened === false && result.restartCounts.length === 0;
+  const rejected = canceled === 1 && noProbe && (inputs.alreadyDelivered ? authorized === 0 : inputs.plan === "earlier" && authorized === 1);
+  const incomplete = !inputs.alreadyDelivered && inputs.plan === "paused" && canceled === 0 && authorized === 0 && noProbe;
+  if (!(result.status === "accepted" && accepted || result.status === "rejected" && rejected || result.status === "incomplete" && incomplete)) {
+    throw new Error("Receipt evidence and decision disagree");
+  }
+}
+function renderLive(result, inputs) {
+  const rows = result.receipts;
+  const ids = [result.cancelledId,result.authorizedId,result.probeId];
+  const accepted = result.status === "accepted";
+  const body = document.getElementById("live-receipts");
+  body.replaceChildren();
+  const purposes = ["Canceled payment","Approved payment","Retry test"];
+  const format = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+  for (const receipt of rows) {
+    const row = body.insertRow();
+    row.insertCell().textContent = receipt.id;
+    row.insertCell().textContent = purposes[ids.indexOf(receipt.id)];
+    row.insertCell().textContent = format.format(receipt.amountCents / 100);
+  }
+  if (!rows.length) {
+    const empty = body.insertRow().insertCell();
+    empty.colSpan = 3;
+    empty.textContent = "No receipts recorded.";
+  }
+  const verdict = document.getElementById("live-verdict");
+  verdict.textContent = liveVerdicts[result.status];
+  document.getElementById("live-finding").textContent = accepted ? "The approved payment arrived once and the canceled payment stayed unpaid." :
+    result.status === "incomplete" ? "The approved payment never reached the receiver." : inputs.alreadyDelivered ?
+    "The receiver already had the canceled payment when recovery began. Reopening cannot undo that payment." :
+    "The receiver recorded a payment the customer canceled.";
+  document.getElementById("live-proof").textContent = accepted ?
+    "SQLite closed and reopened the database in this browser. Receipts for " + result.probeId +
+    " before posting, after posting, after reopening, and after retrying the same ID: " + result.restartCounts.join(" → ") + "." :
+    "The database stopped at the payment check. The reopen and retry test did not run.";
+  liveResult.hidden = false;
+  liveStatus.textContent = "";
+  verdict.focus();
+}
+function renderAllLive(results) {
+  const body = document.getElementById("live-all-rows");
+  body.replaceChildren();
+  const planOptions = [...document.getElementById("live-plan").options];
+  for (const result of results) {
+    const row = body.insertRow();
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = planOptions.find(option => option.value === result.plan).textContent;
+    row.append(name);
+    const original = result.receipts.filter(receipt => receipt.id !== result.probeId);
+    row.insertCell().textContent = original.length ? original.length + " · " + original.map(receipt => receipt.id).join(", ") : "0 · No receipts";
+    row.insertCell().textContent = liveVerdicts[result.status];
+  }
+  const accepted = results.filter(result => result.status === "accepted").length;
+  document.getElementById("live-all-summary").textContent = accepted + " of " + results.length + " plans met the reopening criteria.";
+  liveAllResult.hidden = false;
+  document.getElementById("live-all-title").focus();
+}
+function prepareDownload(mode,inputs,observations) {
+  const payload = {format:"blackout-browser-run-v1",mode,inputs,observations};
+  const file = new Blob([JSON.stringify(payload,null,2) + "\n"],{type:"application/json"});
+  downloadLive.download = "blackout-" + inputs.id + "-" + mode + ".json";
+  downloadLive.href = URL.createObjectURL(file);
+  downloadLive.hidden = false;
+}
+liveForm.addEventListener("input", clearLive);
+liveForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  clearLive();
+  const version = liveVersion;
+  const amount = document.getElementById("live-amount");
+  const inputs = {
+    id:document.getElementById("live-id").value,
+    amountCents:Math.round(amount.valueAsNumber * 100),
+    alreadyDelivered:document.getElementById("live-already").checked,
+  };
+  const all = event.submitter === runAllLive;
+  const planInput = document.getElementById("live-plan");
+  const choices = all ? [...planInput.options].map(option => option.value) : [planInput.value];
+  runLive.disabled = true;
+  runAllLive.disabled = true;
+  liveStatus.textContent = all ? "Running three separate recoveries in SQLite…" : "Running the recovery in SQLite…";
+  try {
+    engineReady ??= loadEngine().catch(error => { engineReady = undefined; throw error; });
+    await engineReady;
+    const results = [];
+    for (const plan of choices) {
+      if (version !== liveVersion) return;
+      const request = {...inputs,plan};
+      const result = await window.BlackoutLive.run(request);
+      if (version !== liveVersion) return;
+      verifyLive(result,request);
+      results.push(result);
+    }
+    if (!all) inputs.plan = choices[0];
+    prepareDownload(all ? "all" : "single",inputs,results);
+    if (all) renderAllLive(results);
+    else renderLive(results[0],inputs);
+    liveStatus.textContent = "";
+  } catch {
+    if (version === liveVersion) {
+      clearLive();
+      liveStatus.textContent = "Not verified. The database run did not provide complete evidence. Try running the recovery again.";
+    }
+  } finally {
+    if (version === liveVersion) {
+      runLive.disabled = false;
+      runAllLive.disabled = false;
+    }
+  }
+});
+document.getElementById("open-live").addEventListener("click", () => {
+  mode.value = "live";
+  showMode();
+  document.getElementById("live-id").focus();
+});
 function showMode() {
   const compare = mode.value === "compare";
-  document.getElementById("challenge").hidden = compare;
+  const live = mode.value === "live";
+  clearLive();
+  livePanel.hidden = !live;
+  document.getElementById("open-live").hidden = live;
+  document.getElementById("challenge").hidden = compare || live;
   document.getElementById("compare").hidden = !compare;
   showPlan(active);
   if (compare) drawComparison();
@@ -330,7 +547,7 @@ document.getElementById("counterfactual-result").textContent = "The engine teste
 document.getElementById("counts").textContent = Object.entries(record.counts).map(([name,count]) => count + " " + name).join(" · ");
 showPlan(record.cases[0]);
 const entryMode = location.hash.slice(1);
-if (["predict","compare"].includes(entryMode)) mode.value = entryMode;
+if (["predict","compare","live"].includes(entryMode)) mode.value = entryMode;
 showMode();
 document.getElementById("mode-control").hidden = false;
 </script>

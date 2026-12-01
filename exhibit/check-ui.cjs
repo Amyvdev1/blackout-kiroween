@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
+const { checkLive } = require("./check-live-ui.cjs");
 
 async function main() {
   const browser = await chromium.launch({ headless: true });
@@ -136,6 +137,7 @@ async function main() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, []);
     console.log("Passed the three-plan keyboard walkthrough, first-decision recap and reset, six decisions, four retry checkpoints, the counterfactual, four blind predictions, all six comparison pairs and 320px layout.");
+    await checkLive(browser);
   } finally {
     await browser.close();
   }

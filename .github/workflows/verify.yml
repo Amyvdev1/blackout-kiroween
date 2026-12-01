@@ -32,5 +32,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Reproduce the published exhibit
         run: python exhibit/build.py --check
+      - name: Compare live browser SQLite decisions with the regenerated Python evidence
+        run: node exhibit/check-live-parity.cjs
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
