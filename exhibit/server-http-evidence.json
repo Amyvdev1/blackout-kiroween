@@ -1,0 +1,116 @@
+{
+  "format_version": 1,
+  "scenario": "Synthetic localhost HTTP server restore",
+  "contract": {
+    "schema_version": 2,
+    "recovery_point": 100,
+    "receipts": [
+      {
+        "id": "T-12",
+        "amount_cents": 1800,
+        "payee": "Elm Press",
+        "currency": "USD"
+      },
+      {
+        "id": "T-47",
+        "amount_cents": 9317,
+        "payee": "Harbor Studio",
+        "currency": "USD"
+      }
+    ]
+  },
+  "runs": {
+    "current": {
+      "verdict": "accepted",
+      "http_ready": true,
+      "distinct_restored_process": true,
+      "schema_version": 2,
+      "recovery_point": 100,
+      "observed_receipts": [
+        {
+          "id": "T-12",
+          "amount_cents": 1800,
+          "payee": "Elm Press",
+          "currency": "USD"
+        },
+        {
+          "id": "T-47",
+          "amount_cents": 9317,
+          "payee": "Harbor Studio",
+          "currency": "USD"
+        }
+      ],
+      "missing_ids": [],
+      "mismatched_ids": [],
+      "source_backup_unchanged": true,
+      "probe": {
+        "lost_confirmation_observed": true,
+        "distinct_restarted_process": true,
+        "http_ready_after_restart": true,
+        "recovery_point_after_restart": 110,
+        "observed_receipt": {
+          "id": "ACK-47",
+          "amount_cents": 125,
+          "payee": "Elm Press",
+          "currency": "USD"
+        },
+        "receipt_counts": {
+          "after_restart": 1,
+          "after_retry": 1,
+          "after_conflict": 1
+        },
+        "retry_http_status": 200,
+        "retry_created": false,
+        "conflict_http_status": 409
+      }
+    },
+    "wrong-payee": {
+      "verdict": "rejected",
+      "http_ready": true,
+      "distinct_restored_process": true,
+      "schema_version": 2,
+      "recovery_point": 100,
+      "observed_receipts": [
+        {
+          "id": "T-12",
+          "amount_cents": 1800,
+          "payee": "Elm Press",
+          "currency": "USD"
+        },
+        {
+          "id": "T-47",
+          "amount_cents": 9317,
+          "payee": "Harbor Supply",
+          "currency": "USD"
+        }
+      ],
+      "missing_ids": [],
+      "mismatched_ids": [
+        "T-47"
+      ],
+      "source_backup_unchanged": true,
+      "probe": null
+    },
+    "older": {
+      "verdict": "incomplete",
+      "http_ready": true,
+      "distinct_restored_process": true,
+      "schema_version": 2,
+      "recovery_point": 90,
+      "observed_receipts": [
+        {
+          "id": "T-12",
+          "amount_cents": 1800,
+          "payee": "Elm Press",
+          "currency": "USD"
+        }
+      ],
+      "missing_ids": [
+        "T-47"
+      ],
+      "mismatched_ids": [],
+      "source_backup_unchanged": true,
+      "probe": null
+    }
+  }
+}
