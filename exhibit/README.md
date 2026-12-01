@@ -28,3 +28,9 @@ Run `node exhibit/check-ui.cjs` in an environment with Playwright and Chromium t
 ## Visual redesign
 
 The cinematic console keeps native controls and the original evidence-generation path. Recorded modes are labeled “Recorded replay” and “Not a live recovery” before interaction. The fresh mode is labeled “Fresh browser execution” and “Local simulation · Not production infrastructure.” Undecided recorded plans show “Not verified”; selected-plan changes reset that status. The hero path illustrates ledger, queue and receiver without disclosing hidden receipts in prediction mode.
+
+## Cinematic artwork and motion
+
+The hero and three ledger/queue/receiver chapters use original conceptual 3D artwork under `assets/art/`. These images are not diagrams or recovery evidence. Keep `cinematic.js` and the assets with the rest of the exhibit when serving it. The independent motion layer adds kinetic headline lettering, a word hover wave, bounded hero parallax and progressive artwork reveals without changing recovery state. It honors reduced-motion preferences.
+
+`node exhibit/check-motion.cjs` (with Playwright installed) checks four loaded local images, three lazy images, the accessible animated heading, letter entrance and hover wave, pointer bounds, scroll reveals, mobile widths and motion shutdown. `node exhibit/check-design.cjs` requires Playwright plus `@axe-core/playwright`; existing `check-ui.cjs` retains crash/JSON/handoff coverage. All browser dependencies are development-only; the deployed exhibit requires no package installation or external image/font service.

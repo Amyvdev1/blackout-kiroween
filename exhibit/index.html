@@ -266,6 +266,88 @@ button:disabled { cursor:wait; opacity:.6; transform:none }
   #live-form .actions button { text-align:left; white-space:normal; width:100% }
   #live table th,#live table td { font-size:.75rem }
 }
+/* Art and motion are decorative. Receipt visibility and verification remain unchanged. */
+.hero { align-items:center; gap:44px; padding:36px 0 32px }
+.hero-copy { flex:1 1 62%; position:relative; z-index:1 }
+.hero-aside { flex:0 1 350px; min-width:250px; padding:0 }
+.hero-art { position:relative; margin:0; isolation:isolate; perspective:900px }
+.hero-art::before { content:""; position:absolute; inset:8% -9%; background:radial-gradient(ellipse,#b6cc3b13,transparent 65%); z-index:-1 }
+.hero-art img { display:block; width:100%; height:auto; max-height:390px; object-fit:contain; transition:transform .6s cubic-bezier(.2,.65,.2,1),filter .6s; will-change:transform; transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) rotateY(var(--art-turn,0deg)); mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 88%,transparent) }
+.hero-art figcaption { position:relative; display:flex; justify-content:space-between; gap:10px; padding:10px 0 0; border-top:1px solid var(--line); color:var(--mute); font:400 .75rem/1.6 var(--mono) }
+.hero-art figcaption span:first-child { color:var(--gold) }
+.art-label { letter-spacing:.05em }
+.hero h1 { font-size:clamp(2.7rem,5.7vw,5rem); overflow:visible }
+.kinetic-line { display:block }
+.kinetic-word { display:inline-block; white-space:nowrap; margin-right:0 }
+.kinetic-word:last-child { margin-right:0 }
+.kinetic-letter { display:inline-block; transform-origin:50% 90%; animation:letter-enter .9s cubic-bezier(.2,.75,.2,1) both; animation-delay:calc(var(--letter-index) * 18ms) }
+@keyframes letter-enter { from { opacity:0; transform:translateY(24px) rotateX(35deg) rotateZ(3deg); filter:blur(3px) } to { opacity:1; transform:translateY(0) rotateX(0) rotateZ(0); filter:blur(0) } }
+@keyframes letter-wave { 0%,100% { transform:translateY(0) } 40% { transform:translateY(-5px) } 70% { transform:translateY(1px) } }
+.kinetic-word.is-waving .kinetic-letter { animation:letter-wave .6s cubic-bezier(.25,.7,.35,1) both; animation-delay:calc(var(--word-index) * 25ms) }
+.story { margin:36px 0 42px; padding-top:28px; border-top:1px solid var(--line) }
+.story-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:24px }
+.story-heading h2 { margin:8px 0 0; font-size:1.5rem }
+.story-heading>p { max-width:360px; color:var(--mute); font-size:.85rem; margin:0 }
+.story-cards { display:flex; gap:24px }
+.story-card { flex:1; min-width:0; border-bottom:1px solid var(--line); padding-bottom:22px; transition:transform .55s cubic-bezier(.2,.65,.2,1),opacity .55s }
+.story-card:nth-child(2) { transition-delay:70ms }
+.story-card:nth-child(3) { transition-delay:140ms }
+.story-art { position:relative; margin:0 0 20px; overflow:hidden; aspect-ratio:3 / 2; background:#0c100e }
+.story-art::after { content:""; position:absolute; inset:0; pointer-events:none; border:1px solid #d8e6a017; transition:border-color .4s }
+.story-art img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .8s cubic-bezier(.2,.65,.2,1),filter .8s }
+.story-card:hover .story-art img { transform:scale(1.035); filter:brightness(1.08) }
+.story-card:hover .story-art::after { border-color:#e5ff5a60 }
+.story-title { display:flex; gap:12px; align-items:baseline; margin:0 0 8px }
+.story-title>span { color:var(--gold); font:400 .75rem/1.6 var(--mono) }
+.story-title h3 { font:500 1.2rem/1.4 var(--sans); letter-spacing:-.035em; margin:0 }
+.story-card p { color:var(--mute); font-size:.85rem; line-height:1.7; margin:0 }
+.story-card .meta { display:block; margin-top:10px; color:var(--gold) }
+.motion-enabled .story-card:not(.is-revealed) { opacity:.5; transform:translateY(18px) }
+.story-footnote { display:block; margin-top:17px; font:400 .75rem/1.6 var(--mono); color:var(--mute) }
+button { position:relative; overflow:hidden }
+button::before { content:""; position:absolute; pointer-events:none; width:40%; height:200%; top:-50%; left:-65%; background:linear-gradient(100deg,transparent,#ffffff35,transparent); transform:skewX(-20deg); transition:left .6s cubic-bezier(.2,.65,.2,1) }
+button:hover::before { left:140% }
+.choice { transition:border-color .25s,background .25s,box-shadow .25s,transform .25s }
+.choice:hover { transform:translateX(3px) }
+.choice:has(:checked) { box-shadow:inset 3px 0 0 var(--gold),0 0 24px #d0ea4d06 }
+#feedback:not(:empty),#live-result:not([hidden]),#live-all-result:not([hidden]),#recap:not([hidden]) { animation:evidence-enter .35s cubic-bezier(.2,.65,.2,1) both }
+@keyframes evidence-enter { from { opacity:.4; transform:translateY(7px) } to { opacity:1; transform:translateY(0) } }
+details[open] > :not(summary) { animation:detail-enter .3s ease-out }
+@keyframes detail-enter { from { opacity:.4; transform:translateY(-4px) } to { opacity:1; transform:translateY(0) } }
+#download-handoff,#download-live { border-bottom:1px solid #78933e; text-decoration:none; padding:9px 0; margin-right:16px; transition:color .2s,border-color .2s }
+#download-handoff:hover,#download-live:hover { border-color:var(--gold); color:#efffac }
+#crash-evidence { border-top:1px solid var(--line); padding-top:20px; margin-top:24px }
+#crash-evidence code { overflow-wrap:anywhere; color:var(--gold); font:400 .8rem/1.7 var(--mono) }
+#crash-rows th { width:48% }
+@media(max-width:1000px) {
+  .hero-aside { flex-basis:270px; min-width:220px }
+  .hero-art img { max-height:340px }
+  .hero h1 { font-size:clamp(2.7rem,5.6vw,4.1rem) }
+  .story-cards { gap:18px }
+}
+@media(max-width:720px) {
+  .hero { display:flex; flex-direction:column; gap:22px; padding:30px 0 20px; align-items:stretch }
+  .hero-copy,.hero-aside { flex:auto; min-width:0; margin:0 }
+  .hero h1 { font-size:clamp(2.4rem,8.3vw,3.6rem); line-height:1.07 }
+  .hero-aside { align-self:center; width:100%; max-width:300px }
+  .hero-art img { max-height:265px }
+  .hero-art::before { inset:8% 0 }
+  .hero-art figcaption { font-size:.75rem }
+  .story-heading { display:block }
+  .story-heading>p { margin-top:12px; max-width:none }
+  .story-cards { flex-direction:column; gap:26px }
+  .story-art { max-height:240px; aspect-ratio:auto; height:220px }
+  .story-card { padding-bottom:20px }
+  .story-card:hover,.choice:hover { transform:none }
+  .story-card { transition-delay:0ms !important }
+  #crash-rows th { width:45% }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+  .hero-art img,.kinetic-letter,.choice:hover,.story-card,.story-card:hover .story-art img { transform:none !important; filter:none !important }
+  .motion-enabled .story-card { opacity:1 !important }
+}
+
 </style>
 </head>
 <body>
@@ -281,14 +363,11 @@ button:disabled { cursor:wait; opacity:.6; transform:none }
     <h1 id="hero-title">The ledger survived.<em>What happens next?</em></h1>
     <p class="intro">You’re on call after a payment outage. One transfer was canceled. Another was approved. <strong>All three plans restore the same account records.</strong> What happens when the queue resumes?</p>
   </div>
-  <aside class="hero-aside" aria-label="How to inspect a recovery">
-    <p class="diagram-heading"><span>01—03</span> FOLLOW THE EFFECT</p>
-    <ol class="system-path">
-      <li><span class="path-icon" aria-hidden="true">01</span><div><strong>Ledger</strong><small>What should happen</small></div></li>
-      <li><span class="path-icon" aria-hidden="true">02</span><div><strong>Queue</strong><small id="queue-caption">Earlier snapshot · worker on</small></div></li>
-      <li><span class="path-icon" aria-hidden="true">03</span><div><strong>Receiver</strong><small>What actually arrived</small></div></li>
-    </ol>
-    <p class="diagram-note">Restored records tell half the story.<br>The receiver tells the rest.</p>
+  <aside class="hero-aside" aria-label="Conceptual recovery artwork">
+    <figure class="hero-art">
+      <img src="assets/art/blackout-obsidian-core.webp" width="832" height="1040" alt="" fetchpriority="high" decoding="async">
+      <figcaption><span class="art-label">BLACKOUT / CORE</span><span>Concept art, not evidence</span></figcaption>
+    </figure>
   </aside>
 </section>
 <div class="provenance" aria-label="Evidence scope">
@@ -383,6 +462,30 @@ button:disabled { cursor:wait; opacity:.6; transform:none }
   <h2>Compare receiver evidence</h2>
   <div class="plan-selects"><label>First plan<select id="compare-left"></select></label><label>Second plan<select id="compare-right"></select></label></div>
   <table id="comparison" aria-label="Receiver receipts by plan"><thead><tr><th scope="col">Transfer</th><th scope="col" id="head-left"></th><th scope="col" id="head-right"></th></tr></thead><tbody></tbody></table>
+</section>
+<section class="story" aria-labelledby="story-title">
+  <div class="story-heading"><div><span class="section-index">01—03 / Follow the effect</span><h2 id="story-title">Restoration is only the beginning.</h2></div><p>A recovery has three parts. The last one is where intentions become observable effects.</p></div>
+  <div class="story-cards">
+    <article class="story-card">
+      <figure class="story-art"><img src="assets/art/blackout-ledger.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
+      <div class="story-title"><span>01</span><h3>The ledger</h3></div>
+      <p>What should happen. The restored records distinguish the canceled transfer from the approved one.</p>
+      <span class="meta">Same ledger in all three plans</span>
+    </article>
+    <article class="story-card">
+      <figure class="story-art"><img src="assets/art/blackout-queue.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
+      <div class="story-title"><span>02</span><h3>The queue</h3></div>
+      <p>What runs next. The queue snapshot and the worker policy determine which work will execute.</p>
+      <span class="meta" id="queue-caption">Earlier snapshot · worker on</span>
+    </article>
+    <article class="story-card">
+      <figure class="story-art"><img src="assets/art/blackout-receiver.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
+      <div class="story-title"><span>03</span><h3>The receiver</h3></div>
+      <p>What actually arrived. Inspect the receipt payloads, not just the restored records or a balanced total.</p>
+      <span class="meta">Observed effects, not assumptions</span>
+    </article>
+  </div>
+  <span class="story-footnote">Conceptual illustrations. Recovery decisions come from the evidence above, never from these images.</span>
 </section>
 <section class="details-rail" aria-labelledby="evidence-heading">
   <div class="rail-heading"><span class="section-index">Behind the verdict</span><h2 id="evidence-heading">Evidence, not reassurance.</h2><p>Inspect the recorded run, its limits, and what a recovery cannot undo.</p></div>
@@ -1073,4 +1176,5 @@ if (["predict","compare","live"].includes(entryMode)) mode.value = entryMode;
 showMode();
 document.getElementById("mode-control").hidden = false;
 </script>
+<script src="cinematic.js" defer></script>
 </body></html>
