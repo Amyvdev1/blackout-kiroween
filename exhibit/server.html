@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Server recovery lab · BLACKOUT</title>
+<style>
+:root{color-scheme:dark;--bg:#111313;--panel:#1b1e1e;--ink:#f3f0e9;--muted:#b8bfbb;--line:#535953;--gold:#ffca77}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px clamp(16px,4vw,50px) 44px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.brand{font:850 1.3rem/1 Consolas,monospace;letter-spacing:.10em}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--gold);box-shadow:inset -4px 0 #a57232}
+a,summary{color:var(--gold)}
+h1{font:650 clamp(2.3rem,6vw,4.3rem)/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.05em;max-width:730px;margin:34px 0 14px}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 10px} p{margin:6px 0 14px}
+.intro{max-width:740px;color:var(--muted);font-size:1.08rem}.layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:start;gap:16px;margin-top:22px}
+.panel{padding:clamp(14px,2.7vw,25px);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.row{margin-bottom:14px}label{display:block}select,input[type=text]{display:block;width:100%;min-width:0;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:8px;margin-top:5px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--gold)}
+button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#241c10;border-radius:4px;padding:9px 14px;font:650 1rem "Segoe UI",Arial,sans-serif}
+button.secondary{background:transparent;color:var(--ink);border-color:#989f9a}button:disabled{opacity:.47;cursor:default}
+:focus-visible{outline:3px solid #b5dfff;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:9px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere;margin:15px 0}
+td,th{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:7px 4px}th{color:var(--muted);font-size:.87rem}
+#server-run,#server-history,code{overflow-wrap:anywhere}.status{border-left:3px solid var(--gold);padding-left:10px}
+#server-probe{margin-top:16px}.history{margin:20px 0}.history li{margin:8px 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding-top:8px}table{font-size:.9rem}}
+</style>
+<script defer src="vendor/sql-asm.js"></script>
+<script defer src="server-engine.js"></script>
+<script defer src="server-ui.js"></script>
+</head>
+<body><main>
+<header><span class="brand">BLACKOUT</span><a href="index.html#live">Back to payment recovery</a></header>
+<h1>Can this server reopen?</h1>
+<p class="intro">Transfer T-47 authorized $93.17 for Harbor Studio. Restore a backup into a fresh SQLite database and check who actually received the payment.</p>
+<noscript><p>Enable JavaScript to use this lab, or run <code>python -m scenarios.server_restore</code> in the repository.</p></noscript>
+<div class="layout">
+<form class="panel" id="server-form">
+<h2>Restore settings</h2>
+<label class="row">Backup<select id="server-backup"><option value="wrong-payee">Copy A · checkpoint 100</option><option value="current">Copy B · checkpoint 100</option><option value="older">Archive · checkpoint 90</option></select></label>
+<label class="row">Application version<select id="server-version"><option value="1">1</option><option value="2" selected>2</option></select></label>
+<label class="row">Minimum recovery point<select id="server-point"><option value="95">95</option><option value="100" selected>100</option></select></label>
+<label class="row">Shift note (optional)<input type="text" maxlength="240" id="server-note"></label>
+<button type="submit" id="server-check">Restore and verify</button>
+</form>
+<section class="panel" aria-labelledby="verify-title"><h2 id="verify-title">Verification trace</h2>
+<p class="status" id="server-status" role="status">Choose a backup and run its checks.</p>
+<div id="server-evidence" hidden><p id="server-run"></p>
+<table id="server-trace" aria-label="Expected and observed recovery checks"><thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Result</th></tr></thead><tbody></tbody></table></div>
+<button id="server-accept" type="button" disabled>Accept this recovery</button>
+</section></div>
+<section id="server-probe" class="panel" aria-labelledby="timeout-title" hidden>
+<h2 id="timeout-title">The client timed out. Did the payment land?</h2>
+<p>Send a separate $1.25 operation, ACK-47, to Elm Press and simulate a lost response. Inspect the saved receipt before deciding whether to retry.</p>
+<div class="row"><button id="server-timeout" type="button">Simulate client timeout</button></div>
+<label class="row"><input type="checkbox" id="server-available" checked> Receiver evidence available</label>
+<div class="controls"><button type="button" class="secondary" id="server-inspect" disabled>Inspect saved receipt</button><button type="button" class="secondary" id="server-retry" disabled>Retry the same ID</button></div>
+<p class="status" id="server-probe-state" aria-live="polite">The timeout test is ready.</p>
+</section>
+<section class="history" aria-labelledby="history-title"><h2 id="history-title">Run history</h2><p>History stays in this tab until the page reloads.</p><p id="history-empty">Completed checks appear here.</p><ol id="server-history" reversed></ol></section>
+<p class="intro">This browser lab restores SQLite server data. To stop and restart an actual HTTP server and reproduce a lost response, run <code>python -m scenarios.server_restore</code> from the repository root.</p>
+<p class="controls"><a href="server-http-evidence.json">Read the HTTP server run (JSON)</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb#scrollTo=server-restore">Run the server drill in Colab</a></p>
+</main></body></html>
