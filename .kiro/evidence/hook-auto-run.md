@@ -51,3 +51,26 @@ Status: automatic execution is still **unverified**. No run was seen, no screens
 `hook-auto-run.png`. This note does not show that the hook fired, and it does not show why it did not. The crossed-eye
 icons and Restricted Mode were observed alongside the missing output. No link between them was tested. Trust settings
 were not changed.
+
+## Follow-up check after Amy's panel step, 2026-12-02 (Kiro)
+Status: **awaits a capture.** Automatic execution is still unverified.
+
+Amy reported that the workspace trust and panel steps were done. What could be verified afterward:
+- `.kiro/evidence/hook-auto-run.png` does not exist. A search of the project found only this note.
+- `.kiro/hooks/` holds the same two hand-written files with their earlier modification times
+  (`check-exhibit.json` 12:36, `verify-intake.json` 15:37). No panel-generated hook file or other new hook
+  configuration is present.
+- Codex's report from the intake workspace: the Agent Hooks panel still shows two crossed-eye icons, and the terminal
+  shows manual test output. That is a person-run or tool-run command. It is not a hook run, and it is not evidence of
+  automatic execution. Kiro did not see the panel or the terminal.
+
+Not observed running: any hook. The command in `verify-intake.json` ends with
+`node exhibit/check-plan-explanations.cjs --no-browser`. That extra third command is part of the file as written and
+has not been seen running from a hook. The two checks this evidence requires are
+`node exhibit/check-spec-trace.cjs` and `node exhibit/check-intake.cjs`. `exhibit/check-verify-ui.cjs` is not part of
+the hook and stays in CI (draft PR #3, green at `2581f22`, which shows CI only).
+
+Missing evidence: a screenshot or log showing a hook name and output produced by a save, a panel-generated hook file,
+and an enabled (not crossed-eye) hook state. The README and Devpost wording should stay at "awaits a capture".
+Not done, because no run was captured: choosing a source-of-truth hook file, recreating `check-exhibit.json` through
+the panel, and the `.kiro/evidence/README.md` and `HANDOFF.md` updates.
