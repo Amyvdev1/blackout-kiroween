@@ -1,0 +1,10 @@
+.case-intro,.case-study{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,8rem)}
+.case-intro{padding:clamp(3rem,6vw,6rem) 0 2.5rem;align-items:center}.case-intro h1{font-size:clamp(3.6rem,7vw,7rem)}
+.case-index{display:flex;flex-wrap:wrap;gap:.5rem 1.45rem;padding:1rem 0;border-top:1px solid var(--line)}
+.case-index a,.extra,.original{color:var(--mint);text-underline-offset:.25em}
+.case-study{padding:clamp(2rem,4vw,4rem) 0;border-top:1px solid var(--line);scroll-margin-top:1rem}
+.case-study h2{font-size:clamp(1.85rem,3.2vw,3.4rem);line-height:1.05;letter-spacing:-.04em;margin:.6rem 0 1rem;font-weight:500}
+.case-study h3{font-size:1.1rem;margin-bottom:.7rem}.case-study p:not(.kicker){color:var(--muted);max-width:58ch}.original{display:inline-block;margin-top:.8rem}
+.drill{align-self:start;padding:1rem 1.35rem 1.35rem;border-left:2px solid #76956f;background:#102017}.drill .actions{margin-top:1rem;gap:.65rem 1rem}.extra{font-size:.85rem}
+.reproduce{margin-bottom:2rem}.reproduce p{max-width:75ch;color:var(--muted);margin:.7rem 0}.reproduce code{overflow-wrap:anywhere}
+@media(max-width:720px){.case-intro,.case-study{grid-template-columns:1fr;gap:1rem}.case-index a{font-size:.88rem}.case-intro .deck{font-size:1rem}}

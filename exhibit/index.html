@@ -45,6 +45,7 @@
   </nav>
 <span id="app-location" hidden>Recorded plans</span>
 <section class="workspace-shell" aria-labelledby="workspace-title">
+<p><a href="cases.html#orders">Knight Capital and replaying orders</a> · <a href="cases.html#retry">Payment retries</a> · <a href="cases.html#handoff">Shift handoffs</a></p>
 <div class="workspace-heading" id="workspace" tabindex="-1">
   <h2 id="workspace-title">Would you reopen this system?</h2>
 <div class="entry" id="mode-control" hidden>
@@ -851,6 +852,13 @@ document.getElementById("counts").textContent = Object.entries(record.counts).ma
 showPlan(record.cases[0]);
 const entryMode = location.hash.slice(1);
 if (["predict","compare","live"].includes(entryMode)) mode.value = entryMode;
+window.addEventListener("hashchange", () => {
+  const target = location.hash.slice(1) || "inspect";
+  if (["inspect","predict","compare","live"].includes(target) && mode.value !== target) {
+    mode.value = target;
+    mode.dispatchEvent(new Event("change", {bubbles:true}));
+  }
+});
 showMode();
 document.getElementById("mode-control").hidden = false;
 </script>

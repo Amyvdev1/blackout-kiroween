@@ -2,6 +2,8 @@
 
 Project lead: **Amy Villa**. Built with the **Kiro IDE**. [Kiro contributions and evidence](#how-kiro-contributed).
 
+Start with [Real cases](exhibit/cases.html) to choose a documented decision, read the original source, and open the corresponding BLACKOUT exercise. The historical events and published policies provide context. The recovery runs use synthetic data.
+
 Open [Verify an AI answer](exhibit/answers.html) to compare a pasted answer with source passages, review conflicting numbers, check arithmetic, and export the evidence for each finding. Worked examples use Smithsonian and NASA sources. Free-text conclusions that require interpretation stay open for human review. The optional Wikipedia lookup sends only the topic entered in the search field. Run `node exhibit/check-answer-claims.cjs` to reproduce the deterministic checks.
 
 Start at the [incident desk](https://amyvdev1.github.io/blackout-kiroween/exhibit/incident.html). An outage leaves three units in a restored dispatch queue. As the operator, reopen order lookup, inspect the payment and warehouse records, and decide how many units can ship. A second operator can open the replay link and independently recreate the run in a fresh browser database.

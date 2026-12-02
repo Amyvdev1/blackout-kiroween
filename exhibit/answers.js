@@ -5,6 +5,7 @@
   const node=(tag,text)=>{const e=document.createElement(tag); if(text!==undefined)e.textContent=text;return e;};
   const sources=[];
   let serial=0,results=[],search=null;
+  let caseQuestion="";
   const decisions=["Supported","Contradicted","Still uncertain"];
   const say=text=>{$("message").textContent=text;};
   function invalidate() {
@@ -22,6 +23,7 @@
     } else caption.append(node("span",source.name));
     if(source.checked) caption.append(document.createTextNode(" · Checked "+source.checked));
     parent.append(caption);
+    if(source.summary)parent.append(node("small","Rate table row in plain English"));
     for(const p of source.passages||[source.text])parent.append(node("blockquote",p));
     if(source.wiki) {
       const license=node("a","Wikipedia contributors · CC BY-SA 4.0");license.href="https://creativecommons.org/licenses/by-sa/4.0/";parent.append(license);
@@ -80,16 +82,30 @@
     finally{clearTimeout(timer);if(search===request){search=null;$("lookup").disabled=false;}}
   };
   function clear() {
+    caseQuestion="";
     cancelSearch();sources.length=0;$("review-form").reset();
     $("sources").open=false;$("sources").querySelector("details").open=false;
     updateSources();say("");
   }
   $("clear").onclick=()=>{clear();$("answer-input").focus();};
-  for(const button of document.querySelectorAll("[data-example]")){
-    button.onclick=()=>{clear();const c=cases[button.dataset.example];
+  function loadExample(key) {
+    clear();
+    if(key==="postage") {
+      const url="https://about.usps.com/who/profile/history/domestic-letter-rates-since-1863.htm";
+      const rate=cents=>"Postage for one standard domestic one-ounce letter is "+cents+" cents.";
+      caseQuestion="Historical estimate · July 14, 2025 · 20 standard domestic one-ounce letters · amounts in cents";
+      $("answer-input").value=[rate(73),"20 × 78 = 1460"].join("\n");
+      for(const [date,cents] of [["2024-07-14",73],["2025-07-13",78]]) {
+        addSource({id:"usps-"+date,name:"USPS · Rate effective "+date,url,text:rate(cents),summary:true,checked:"2026-12-02"});
+      }
+    } else {
+      const c=cases[key];
       $("answer-input").value=c.claims.map(row=>row[0]).join("\n");addSource({...c.source});
-      $("review-form").requestSubmit();};
+    }
+    $("review-form").requestSubmit();
   }
+  for(const button of document.querySelectorAll("[data-example]"))button.onclick=()=>loadExample(button.dataset.example);
+  $("answer-input").addEventListener("input",()=>{caseQuestion="";});
   for(const id of ["answer-input","passage","source-link"])$(id).addEventListener("input",()=>{invalidate();say("");});
   function totals() {
     const open=results.filter(r=>r.review ? r.review.decision==="Still uncertain" : ["Evidence needed","Wording found","Number differs in passage","Sources disagree"].includes(r.status)).length;
@@ -135,11 +151,14 @@
       if(!result.evidence.length && result.status==="Evidence needed")result.candidates=relevantPassages(c,sources);
       return result;
     });$("claims").replaceChildren();results.forEach(reviewCard);
+    $("case-question").textContent=caseQuestion;
     $("report").hidden=false;totals();say("");$("report-heading").focus();
   };
   $("export").onclick=()=>{
-    const report={version:1,answer:$("answer-input").value,sources,claims:results};
+    const report={version:1,answer:$("answer-input").value,...(caseQuestion?{context:caseQuestion}:{}),sources,claims:results};
     const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
     const a=node("a");a.href=url;a.download="blackout-answer-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
+  const requested=new URLSearchParams(location.search).get("example");
+  if(Array.from(document.querySelectorAll("[data-example]")).some(button=>button.dataset.example===requested))loadExample(requested);
 })();

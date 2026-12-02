@@ -67,6 +67,7 @@
 <div class="layout">
 <form class="panel" id="server-form">
 <h2>Restore settings</h2>
+<p><a href="cases.html#restore">GitLab’s backup decision</a> · <a href="cases.html#payee">Pay.UK’s recipient check</a></p>
 <label class="row">Backup<select id="server-backup"><option value="wrong-payee">Copy A · checkpoint 100</option><option value="current">Copy B · checkpoint 100</option><option value="older">Archive · checkpoint 90</option></select></label>
 <label class="row">Application version<select id="server-version"><option value="1">1</option><option value="2" selected>2</option></select></label>
 <label class="row">Minimum recovery point<select id="server-point"><option value="95">95</option><option value="100" selected>100</option></select></label>
@@ -81,6 +82,7 @@
 </section></div>
 <section id="server-probe" class="panel" aria-labelledby="timeout-title" hidden>
 <h2 id="timeout-title">The client timed out. Did the payment land?</h2>
+<p><a href="cases.html#retry">See Stripe’s real payment retry example ↗</a></p>
 <p>Send a separate $1.25 operation, ACK-47, to Elm Press and simulate a lost response. Inspect the saved receipt before deciding whether to retry.</p>
 <div class="row"><button id="server-timeout" type="button">Simulate client timeout</button></div>
 <label class="row"><input type="checkbox" id="server-available" checked> Receiver evidence available</label>

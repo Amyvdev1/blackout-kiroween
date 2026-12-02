@@ -1,6 +1,8 @@
 "use strict";
 (() => {
   const el = id => document.getElementById("incident-" + id);
+  const scenario = new URLSearchParams(location.search).get("scenario");
+  if (!location.hash.startsWith("#replay=") && Array.from(el("scenario").options).some(option=>option.value===scenario)) el("scenario").value=scenario;
   const actionNames = {
     lookup:"Open read-only lookup", "inspect-payment":"Inspect payment", "inspect-shipping":"Inspect warehouse",
     dispatch:"Request dispatch", retry:"Retry dispatch ID",
