@@ -448,6 +448,88 @@ test("R-replay replay recomputes from fresh storage and exposes every tampered f
   assert.equal((await V.replay(saved, {SQL: null})).ok, false);
 });
 
+/* Gap closures (PI-retry replay, PI-program fixtures, PI-replay forged snapshot and verdict, PI-stale per input) */
+test("R-retry replaying a saved file again and again always finds the same single persisted row", async () => {
+  const saved = JSON.parse(JSON.stringify((await V.assess(withInputs({receiver: "match", claimed: "2025-04-07"}), {SQL})).record));
+  assert.equal(saved.observed.total_rows, 1);
+  const refs = new Set();
+  for (let i = 0; i < 6; i++) {
+    const replayed = await V.replay(saved, {SQL});
+    assert.equal(replayed.ok, true, "replay " + i + " " + JSON.stringify(replayed.differences));
+    const seen = replayed.recomputed.observed;
+    assert.equal(seen.total_rows, 1, "[R-retry] replay " + i + " finds exactly 1 intake row in total");
+    assert.equal(seen.matching_rows, 1, "[R-retry] replay " + i + " finds exactly 1 row for the application");
+    assert.deepStrictEqual([seen.retry.created, seen.retry.rows_before, seen.retry.rows_after], [false, 1, 1],
+      "[R-retry] the resubmission inside replay " + i + " creates no second row");
+    refs.add(replayed.recomputed.receipt.receipt_ref);
+  }
+  assert.deepStrictEqual([...refs], [saved.receipt.receipt_ref], "[R-retry] every replay reports the saved receipt reference");
+  // The same stored bytes, replayed through a resubmission six more times, still hold one row.
+  const receiver = Receiver.create(SQL);
+  let image = receiver.submit({caseId: V.CASE_ID, application: V.APPLICATION, draft: V.DRAFT, interruption: "after-commit"}).image;
+  const first = receiver.inspect(image, {caseId: V.CASE_ID, application: V.APPLICATION}).matching[0].receipt_ref;
+  for (let i = 0; i < 6; i++) {
+    image = receiver.submit({caseId: V.CASE_ID, application: V.APPLICATION, draft: V.DRAFT, interruption: "none", image}).image;
+    const seen = receiver.inspect(image, {caseId: V.CASE_ID, application: V.APPLICATION});
+    assert.deepStrictEqual([seen.total, seen.matching.length, seen.matching[0].receipt_ref], [1, 1, first],
+      "[R-retry] retry " + i + " on the same stored database leaves the same single row");
+  }
+});
+
+test("R-program both official notice fixtures state April 7, yet the Public Assistance notice cannot establish the household deadline", async () => {
+  const notice = id => Deadline.NOTICES.find(n => n.id === id);
+  const ia = notice("nc-ia-0307"), pa = notice("nc-pa-0311");
+  assert.equal(ia.program, "individual");
+  assert.equal(pa.program, "public");
+  assert.equal(ia.deadline, "2025-04-07", "[R-program] the March 7 Individual Assistance notice states April 7");
+  assert.equal(pa.deadline, "2025-04-07", "[R-program] the March 11 Public Assistance notice also states April 7");
+  for (const n of [ia, pa]) assert.ok(n.excerpts.some(text => /April 7, 2025/.test(text)), n.id + " quotes April 7, 2025");
+  assert.ok(pa.counties.includes("Buncombe"), "the Public Assistance notice also lists Buncombe");
+  for (const county of Deadline.OPTIONS.county) for (const claimed of Deadline.OPTIONS.claimed) {
+    const r = await V.assess(withInputs({asOf: "2025-03-12", packet: "other", county, claimed}), {SQL});
+    assert.equal(r.deadline.status, "none", "[R-program] April 7 in the Public Assistance notice does not establish the household deadline: " + county + " / " + claimed);
+    assert.equal(r.deadline.sources[0].deadline, "2025-04-07");
+    assert.equal(r.deadline.sources[0].role, "not-applicable");
+    assert.equal(r.deadline.programDate, null);
+  }
+  // With the Individual Assistance notice present, the household deadline is established by that notice, not the other.
+  const mixed = await V.assess(withInputs({asOf: "2025-03-12", packet: "mixed", claimed: "2025-04-07"}), {SQL});
+  assert.equal(mixed.deadline.current.id, "nc-ia-0307", "[R-program] the governing notice is the Individual Assistance one");
+  assert.equal(mixed.deadline.sources.find(s => s.id === "nc-pa-0311").role, "not-applicable");
+});
+
+test("R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are recomputed, never reused", async () => {
+  const run = await V.assess(withInputs({receiver: "match", asOf: "2025-03-06", county: "Wake", claimed: "2025-03-08"}), {SQL});
+  const original = JSON.parse(JSON.stringify(run.record));
+  assert.equal(original.verdicts.deadline.status, "coverage-unverified");
+  const refit = s => { const {checksum, engine, ...rest} = s; return {...rest, engine, checksum: Hash.sha256(Hash.canonical(rest))}; };
+  const forged = JSON.parse(JSON.stringify(original));
+  forged.snapshot = "blackout-verify-packet-forged";
+  forged.packet_sha256 = "a".repeat(64);
+  forged.verdicts.deadline = {...forged.verdicts.deadline, status: "supported", title: "Supported as of March 6"};
+  forged.verdicts.intake.title = "Forged intake verdict";
+  const result = await V.replay(refit(forged), {SQL});       // checksum refitted: only a fresh recomputation can catch it
+  const fields = result.differences.map(d => d.field);
+  assert.equal(result.ok, false, "[R-replay] a forged snapshot and verdict never replay as a match");
+  for (const name of ["snapshot", "packet_sha256", "verdicts"]) assert.ok(fields.includes(name), "[R-replay] the mismatch names " + name);
+  assert.equal(fields.includes("checksum"), false);
+  assert.equal(result.recomputed.snapshot, Deadline.SNAPSHOT, "[R-replay] the snapshot comes from the fresh run");
+  assert.equal(result.recomputed.packet_sha256, Deadline.packetFingerprint(), "[R-replay] the packet fingerprint comes from the fresh run");
+  assert.deepStrictEqual(result.recomputed.verdicts, original.verdicts, "[R-replay] the verdict is recomputed, not the forged one");
+  assert.notDeepStrictEqual(result.recomputed.verdicts, forged.verdicts);
+  const verdictDiff = result.differences.find(d => d.field === "verdicts");
+  assert.equal(verdictDiff.saved.deadline.title, "Supported as of March 6");
+  assert.equal(verdictDiff.recomputed.deadline.title, "Coverage unverified", "[R-replay] the mismatch reports the fresh verdict beside the forged one");
+  // Each forged piece alone is also caught.
+  for (const [name, edit] of [["snapshot", s => { s.snapshot = "blackout-verify-packet-older"; }],
+    ["packet_sha256", s => { s.packet_sha256 = "b".repeat(64); }],
+    ["verdicts", s => { s.verdicts.deadline.title = "Supported as of March 6"; }]]) {
+    const one = JSON.parse(JSON.stringify(original)); edit(one);
+    const single = await V.replay(refit(one), {SQL});
+    assert.deepStrictEqual(single.differences.map(d => d.field), [name], "[R-replay] only the forged " + name + " is reported");
+  }
+});
+
 /* R10 / guards ------------------------------------------------------------------------- */
 test("R-scope the dropdown fixture is gone and the scope labels are present", async () => {
   const source = fs.readFileSync(path.join(__dirname, "verify.js"), "utf8");

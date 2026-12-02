@@ -299,6 +299,107 @@ test("R-stale reset works from the keyboard and discards a run still in flight",
   assert.equal(await page.locator("#download").isDisabled(), true);
 });
 
+// Gap closures. Every supported input, by the engine's name and the control that sets it.
+const CONTROLS = {asOf: "day", claimed: "claim", packet: "packet", county: "county", receiver: "receipt", wording: "wording"};
+const holdRuns = page => page.evaluate(() => {
+  const original = BlackoutVerify.assess.bind(BlackoutVerify);
+  window.__held = [];
+  window.__hold = true;
+  BlackoutVerify.assess = (inputs, options) => window.__hold
+    ? new Promise(resolve => window.__held.push(() => resolve(original(inputs, options).finally(() => { window.__done = true; }))))
+    : original(inputs, options);
+});
+// Releases one held run and waits until its result has been handed back and the page has had time to act on it,
+// so a late response that wrongly renders would be visible to the next assertion.
+const release = (page, index) => page.evaluate(async index => {
+  window.__done = false;
+  window.__held[index]();
+  for (let i = 0; i < 200 && !window.__done; i++) await new Promise(r => setTimeout(r, 25));
+  await new Promise(r => setTimeout(r, 100));
+}, index);
+const snapshotOf = page => page.evaluate(() => ({state: document.getElementById("findings").dataset.state,
+  busy: document.getElementById("findings").getAttribute("aria-busy"), download: document.getElementById("download").disabled,
+  verdicts: ["deadline-title", "intake-title", "case-county", "claimed-text", "wording-text"].map(id => document.getElementById(id).textContent).join("|")}));
+
+test("R-stale every supported input invalidates the verdict and download, and a late older response cannot bring them back", async () => {
+  const engineInputs = await (await open()).evaluate(() => Object.keys(BlackoutVerify.OPTIONS).sort());
+  assert.deepEqual(engineInputs, Object.keys(CONTROLS).sort(), "[R-stale] the test covers every input the engine supports");
+  for (const [name, id] of Object.entries(CONTROLS)) {
+    const page = await open();
+    await check(page);
+    const values = await page.locator("#" + id + " option").evaluateAll(nodes => nodes.map(node => node.value));
+    const current = await page.locator("#" + id).inputValue();
+    const [first, second] = values.filter(value => value !== current).concat(current);   // two values, the second may be the original
+    const before = await snapshotOf(page);
+    assert.equal(before.state, "fresh");
+    assert.equal(before.download, false);
+    await holdRuns(page);
+    await page.selectOption("#" + id, first);                              // run A, held
+    await page.waitForFunction(() => document.getElementById("findings").dataset.state === "stale");
+    const staleA = await snapshotOf(page);
+    assert.equal(staleA.state, "stale", "[R-stale] changing " + name + " marks the old verdict stale");
+    assert.equal(staleA.busy, "true", "[R-stale] changing " + name + " marks the findings busy");
+    assert.equal(staleA.download, true, "[R-stale] changing " + name + " disables the download");
+    await page.selectOption("#" + id, second);                             // run B, held, newer
+    await release(page, 0);                                                // the older response arrives late
+    const afterLate = await snapshotOf(page);
+    assert.equal(afterLate.state, "stale", "[R-stale] a late response for " + name + " cannot mark the findings fresh");
+    assert.equal(afterLate.busy, "true");
+    assert.equal(afterLate.download, true, "[R-stale] a late response for " + name + " cannot re-enable the download");
+    assert.equal(afterLate.verdicts.split("|").slice(0, 2).join("|"), before.verdicts.split("|").slice(0, 2).join("|"),
+      "[R-stale] a late response for " + name + " renders no verdict");
+    await page.evaluate(() => { window.__hold = false; });
+    await release(page, 1);                                                // the newest response renders
+    await settled(page);
+    assert.equal((await snapshotOf(page)).download, false);
+    assert.equal((await downloaded(page)).inputs[name], second, "[R-stale] only the newest " + name + " value reaches the download");
+    assert.deepEqual(page.errors, []);
+  }
+});
+
+test("R-retry replaying again and again leaves the same single persisted row on the page", async () => {
+  const page = await open();
+  await check(page);
+  await set(page, "receipt", "match");
+  const receipt = await recordValue(page, "Receiver receipt");
+  const saved = await downloaded(page);
+  for (let i = 0; i < 3; i++) {
+    assert.match(await loadFile(page, saved), /^Replay matches\./);          // replay from the saved file
+    assert.equal(await recordValue(page, "Rows read"), "1 intake row(s) in total, 1 for DEMO-017", "[R-retry] the page still reads 1 row after replay " + i);
+    await page.click("#replay"); await settled(page);                        // the page's own replay toggle, to draft
+    assert.equal(await recordValue(page, "Rows read"), "0 intake row(s) in total, 0 for DEMO-017");
+    await page.click("#replay"); await settled(page);                        // and back to the committed run
+    assert.equal(await recordValue(page, "Rows read"), "1 intake row(s) in total, 1 for DEMO-017", "[R-retry] the replay toggle never creates a second row (" + i + ")");
+    assert.equal(await recordValue(page, "Receiver receipt"), receipt, "[R-retry] the same receipt after replay " + i);
+    assert.match(await recordValue(page, "Retry check"), /created no second row \(1 row before, 1 after\)/, "[R-retry] resubmission creates no second row after replay " + i);
+  }
+});
+
+test("R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values, and the page keeps its own verdict", async () => {
+  const page = await open();
+  await check(page);
+  await set(page, "day", "2025-03-06");
+  await set(page, "county", "Wake");
+  await set(page, "receipt", "match");
+  const saved = await downloaded(page);
+  const shown = await text(page, "#deadline-title");
+  assert.equal(shown, "Coverage unverified");
+  const forged = JSON.parse(JSON.stringify(saved));
+  forged.snapshot = "blackout-verify-packet-forged";
+  forged.verdicts.deadline.title = "Supported as of March 6";
+  forged.verdicts.deadline.status = "supported";
+  const result = await loadFile(page, refit(forged));
+  assert.doesNotMatch(result, /Replay matches/, "[R-replay] a forged snapshot and verdict never display as a match");
+  assert.match(result, /Replay mismatch\. The saved file and a fresh run disagree on: snapshot, verdicts\./, "[R-replay] the mismatch names the snapshot and the verdicts");
+  const lines = await page.locator("#replay-result li").allTextContents();
+  assert.ok(lines.some(line => line.includes('snapshot — saved "blackout-verify-packet-forged"') && line.includes('fresh run "blackout-verify-packet-2025-12-02"')),
+    "[R-replay] the fresh snapshot is shown beside the forged one");
+  assert.ok(lines.some(line => line.startsWith("verdicts — saved") && line.includes("fresh run")), "[R-replay] the verdicts line shows saved and fresh values");
+  assert.equal(await text(page, "#deadline-title"), shown, "[R-replay] the forged verdict is not reused as the page's verdict");
+  assert.match(await loadFile(page, saved), /^Replay matches\./);
+  assert.deepEqual(page.errors, []);
+});
+
 test("if SQLite cannot start, intake stays unconfirmed and no receipt is invented", async () => {
   const page = await open({blockSql: true});
   await page.selectOption("#receipt", "match");
