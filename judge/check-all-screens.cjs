@@ -75,7 +75,7 @@ async function review(browser, profile, settings) {
       }
       if (name === "live") {
         await press("#guided-run");
-        await page.locator("#plan-decision").selectOption("later");
+        await page.locator('#plan-decision input[value="later"]').check();
         await press("#reveal-outcomes");
         await page.locator("#live-all-result").waitFor();
         await fits("live results");

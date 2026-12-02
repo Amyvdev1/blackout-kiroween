@@ -54,7 +54,7 @@ async function main() {
   try {
     const page = await browser.newPage({viewport:{width:320,height:720},reducedMotion:"reduce"});
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(new URL("index.html", entry).href);
+    await page.goto(new URL("index.html#live", entry).href);
     await page.getByRole("link", {name:"Incident desk"}).press("Enter");
     await page.waitForURL(entry);
     assert.ok(await find(page,"work").isHidden());
@@ -96,7 +96,7 @@ async function main() {
         const displayed = await find(page,selector).locator("dl > div, :scope > div").evaluateAll(nodes =>
           nodes.map(node => [node.querySelector("dt").textContent, node.querySelector("dd").textContent]));
         assert.ok(displayed.length >= 3);
-        for (const [label,value] of displayed) assert.ok(report.includes(label + " â€” " + value));
+        for (const [label,value] of displayed) assert.ok(report.includes(label + " — " + value));
       }
       if (scenario === "partial") {
         assert.match(inspected["remaining-units"], /^1\b/);

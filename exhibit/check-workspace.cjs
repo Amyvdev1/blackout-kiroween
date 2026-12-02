@@ -118,7 +118,7 @@ async function main() {
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id),'server-workspace');
     assert.equal(await page.getByRole('heading',{level:1}).count(),1);
-    assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'âŒ˜\nServer recovery lab\nâ€º');
+    assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'⌘\nServer recovery lab\n›');
     for (const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:1000});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server overflow at '+width);

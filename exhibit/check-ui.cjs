@@ -70,7 +70,7 @@ async function main() {
     await page.reload();
     for (const [index, sample] of cases.entries()) {
       assert.equal(await radios.nth(index).isChecked(), true);
-      assert.equal(await page.locator("#progress").innerText(), "Plan " + (index+1) + " of 3 Â· " + index + " decided");
+      assert.equal(await page.locator("#progress").innerText(), "Plan " + (index+1) + " of 3 · " + index + " decided");
       await page.getByRole("button", {name:sample.action}).focus();
       await page.keyboard.press("Enter");
       await page.keyboard.press("Tab");
@@ -87,7 +87,7 @@ async function main() {
     await page.keyboard.press("Enter");
     assert.equal(await recap.isVisible(), false);
     assert.equal(await radios.first().isChecked(), true);
-    assert.equal(await page.locator("#progress").innerText(), "Plan 1 of 3 Â· 0 decided");
+    assert.equal(await page.locator("#progress").innerText(), "Plan 1 of 3 · 0 decided");
     await page.goto(url + "#predict");
     await page.reload();
     const mode = page.getByRole("combobox", {name:"Explore the evidence"});

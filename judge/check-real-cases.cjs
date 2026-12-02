@@ -41,7 +41,7 @@ async function main(){
     const replay=await page.locator("#incident-replay-link").getAttribute("href");
     await page.goto(replay);await page.waitForFunction(()=>document.querySelector("#incident-timeline").children.length===5);
     await page.goto(root+"index.html#live");await page.locator("#run-all-live").click();
-    await page.locator("#plan-decision").selectOption("later");
+    await page.locator('#plan-decision input[value="later"]').check();
     await page.locator("#reveal-outcomes").click();
     
     await page.locator("#download-handoff").waitFor();

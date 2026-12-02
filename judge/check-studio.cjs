@@ -11,7 +11,7 @@ async function test(){
   await page.goto(lab);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(1400);
   await page.screenshot({path:path.join(__dirname,'results/studio-desktop.jpg')});
   await page.locator('#guided-run').click();
-    await page.locator("#plan-decision").selectOption("later");
+    await page.locator('#plan-decision input[value="later"]').check();
     await page.locator("#reveal-outcomes").click();
     await page.locator('#live-all-result').waitFor();
   assert.equal(await page.locator('#live-all-rows tr').count(),3);

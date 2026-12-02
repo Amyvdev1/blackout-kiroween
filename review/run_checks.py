@@ -1,4 +1,5 @@
 """Run the independent review checks against this checkout, one command at a time."""
+import argparse
 import functools
 import os
 import re
@@ -29,10 +30,14 @@ class ReviewServer(ThreadingHTTPServer):
     request_queue_size = 128
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--retry', nargs='+', choices=EXHIBIT+PORTFOLIO,
+                        help='Append fresh results for named checks to the existing transcript')
+    retry = parser.parse_args().retry
     results = ROOT / 'review' / 'check-output.txt'
     with tempfile.TemporaryDirectory() as temp, ReviewServer(
         ('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT))
-    ) as server, results.open('w', encoding='utf8') as log:
+    ) as server, results.open('a' if retry else 'w', encoding='utf8') as log:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         scratch = Path(temp)
         (scratch / 'results').mkdir()
@@ -54,6 +59,8 @@ def main():
             entries.append(('node ' + script, args))
         bad = 0
         for label, args in entries:
+            if retry and Path(label.split()[-1]).stem not in retry:
+                continue
             print('RUN', label, flush=True)
             try:
                 proc = subprocess.run(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -70,7 +77,7 @@ def main():
             for path, labelpath in [(str(ROOT), '<checkout>'), (str(Path.home()), '<user-home>')]:
                 report = re.sub(re.escape(path), lambda _:labelpath, report, flags=re.I)
                 report = re.sub(re.escape(path.replace(chr(92), '/')), lambda _:labelpath, report, flags=re.I)
-            log.write('## ' + label + ' | ' + status + '\n' + report.rstrip() + '\n\n')
+            log.write(('## Retry: ' if retry else '## ') + label + ' | ' + status + '\n' + report.rstrip() + '\n\n')
             log.flush()
             print(status, label, flush=True)
             bad += status != 'PASS'

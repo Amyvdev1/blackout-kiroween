@@ -25,7 +25,7 @@ async function main(){
     await page.locator('.edition-rail a[href="index.html"]').click();assert.equal(new URL(page.url()).pathname.endsWith("/index.html"),true);
     await page.locator(".studio-nav a[href*=live]").click();
     await page.locator("#guided-run").click();
-    await page.locator("#plan-decision").selectOption("later");
+    await page.locator('#plan-decision input[value="later"]').check();
     await page.locator("#reveal-outcomes").click();
     await page.locator("#live-all-result").waitFor();await page.locator("#review-recovery").click();await page.locator("#report").waitFor();
     assert.deepEqual(await page.locator(".verdict").allTextContents(),["Number differs in passage","Wording found","Wording found"]);
