@@ -26,7 +26,9 @@ Kiro wrote steering guidance for missing or conflicting records. Its documented 
 
 The configured save hook checks the receiver and requirement trace. Its recorded command run was manual. An automatic IDE save event is still unverified. [Hook evidence](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)
 
-Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it brought all 14 requirements back into coverage. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
+Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it covered all 14 requirements in the original intake spec. The current trace covers 30 requirements across three specs. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
+
+Kiro also recorded why the March 6 program notice changed six household test expectations. [The March 6 correction](https://github.com/Amyvdev1/blackout-kiroween/blob/review/dec02-candidate/.kiro/evidence/kiro-story.md)
 
 ## Outside feedback and expert review
 
