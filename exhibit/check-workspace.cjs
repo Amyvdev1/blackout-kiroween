@@ -70,6 +70,11 @@ async function main() {
     assert.ok(await page.locator('#download-live').isHidden());
     assert.ok(await page.locator('#download-handoff').isHidden());
     await page.locator('#run-all-live').click();
+    // FV-4: the comparison is revealed only after a first decision.
+    await page.locator('#plan-decision').waitFor({state:'visible'});
+    await page.waitForFunction(() => document.getElementById('monitor-state').textContent === 'Awaiting your decision');
+    await page.check('#plan-decision input[value="later"]');
+    await page.click('#reveal-outcomes');
     await page.locator('#live-all-result').waitFor({state:'visible'});
     await page.waitForFunction(() => document.getElementById('monitor-state').textContent === 'Comparison complete');
     assert.ok(await idle.isHidden());

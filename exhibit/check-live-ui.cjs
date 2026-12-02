@@ -31,6 +31,10 @@ async function checkAllPlans(page) {
     await page.locator("#live-already").setChecked(alreadyDelivered);
     assert.equal(await page.locator("#download-handoff").getAttribute("href"), null);
     await page.locator("#run-all-live").press("Enter");
+    // FV-4: the comparison is revealed only after a first decision.
+    await page.locator("#plan-decision").waitFor({state:"visible"});
+    await page.check('#plan-decision input[value="none"]');
+    await page.click("#reveal-outcomes");
     await page.locator("#live-all-result").waitFor({state:"visible"});
     const rows = await page.locator("#live-all-rows tr").evaluateAll(rows =>
       rows.map(row => Array.from(row.cells, cell => cell.textContent)));
