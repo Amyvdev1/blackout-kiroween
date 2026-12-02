@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BLACKOUT — The False Recovery Challenge</title>
-  <script>location.replace("exhibit/index.html" + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0; url=exhibit/index.html"></noscript>
+  <script>
+    const entry = location.hash || location.search ? "exhibit/index.html" : "exhibit/verify.html";
+    location.replace(entry + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=exhibit/verify.html"></noscript>
 </head>
-<body><a href="exhibit/index.html">Open the BLACKOUT recovery challenge</a></body>
+<body><a href="exhibit/verify.html">Open the BLACKOUT evidence exercise</a></body>
 </html>

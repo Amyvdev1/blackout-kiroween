@@ -75,6 +75,22 @@
     if (focus) field("findings-title").focus();
   }
   field("check").addEventListener("click",() => show(true));
+  field("reset").addEventListener("click", () => {
+    for (const id of ["day","receipt","claim","packet"]) field(id).selectedIndex = 0;
+    field("claimed-text").textContent = displayDate(field("claim").value);
+    field("findings").hidden = true;
+    field("answer").querySelector("details").open = false;
+    previous = null;
+    field("check").focus();
+  });
+  const film = field("film");
+  const player = film.querySelector("video");
+  field("watch").addEventListener("click", () => {
+    film.showModal();
+    player.play().catch(() => {});
+  });
+  field("close-film").addEventListener("click", () => film.close());
+  film.addEventListener("close", () => player.pause());
   for (const id of ["receipt","day","packet","claim"]) field(id).addEventListener("change",() => {
     field("claimed-text").textContent = displayDate(field("claim").value);
     if (previous) show();
