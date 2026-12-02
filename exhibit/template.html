@@ -8,13 +8,14 @@
 <meta name="description" content="A restored ledger is not a recovered system. Inspect recorded synthetic receiver evidence and decide which BLACKOUT recovery plan you would reopen.">
 <title>BLACKOUT · The False Recovery Challenge</title>
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <a class="skip-link" href="#workspace">Skip to recovery challenge</a>
 <main class="app-main green-console" data-active-mode="inspect">
 <header>
-  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div>
-  <nav aria-label="Recovery labs"><a href="answers.html">Verify an AI answer</a><a href="server.html">Server recovery lab</a><a href="incident.html">Incident desk</a></nav>
+  <a class="brand" href="verify.html"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></a>
+  <nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a aria-current="page" href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a></nav>
 
 </header>
 <section class="hero" aria-labelledby="hero-title">
@@ -57,8 +58,15 @@
 
 </div>
 <section id="live" class="panel" aria-labelledby="live-title" hidden>
-  <div class="live-header"><div><span class="section-index">Your inputs / fresh execution</span><h2 id="live-title">Run a fresh recovery</h2></div><span class="live-scope">Browser SQLite<br>Local simulation, not a server restart</span></div>
-  <p class="live-description">Choose a transfer amount and restore plan. Your browser creates a new SQLite database, executes the plan, and reads back the receipts. All payments are simulated.</p>
+  <div class="receiver-frame">
+    <img class="receiver-image" src="assets/art/receipt-reader.webp" width="1800" height="753" alt="" decoding="async">
+    <div class="frame-copy"><p class="frame-label">Payment recovery lab</p>
+      <h2 id="live-title">What actually<br><em>arrived?</em></h2>
+      <p>One payment was canceled. One was approved. Restore the queue and see what reached the receiver.</p>
+      <div class="frame-actions"><button type="button" id="guided-run">Compare all three plans <span aria-hidden="true">↘</span></button><a href="#live-form">Set up a run ↓</a></div>
+    </div>
+  </div>
+  <div class="lab-caption"><span>Browser SQLite · Simulated payments</span><a href="server.html">Server restore ↗</a><a href="incident.html">Incident desk ↗</a></div>
   <div class="live-layout"><div class="scenario-card"><form id="live-form">
   <div class="setup-step"><span>01</span><h3>Configure the scenario</h3></div>
   <div class="case-fields"><label class="field">Case ID<input id="live-id" type="text" maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" value="CASE-01" required aria-describedby="id-hint"><small id="id-hint">Use letters, numbers, dashes or underscores.</small></label><label class="field">Amount per transfer (USD)<input id="live-amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="250.00" required></label></div>
@@ -70,7 +78,7 @@
   <label class="receiver-switch"><input id="live-already" type="checkbox"> Start with a receipt for the canceled transfer</label><div class="actions wide"><button type="submit" id="run-live">Run recovery</button><button type="submit" id="run-all-live" class="secondary">Run all three plans</button></div>
 </form></div><div class="run-monitor">
   <div class="monitor-top"><strong>Execution results</strong><span id="monitor-state" class="monitor-state" data-state="idle">Awaiting run</span></div>
-  <div id="live-idle" class="live-idle"><div class="idle-orbit" aria-hidden="true"><span>↗</span></div><h3>Your results will appear here.</h3><p>Run one recovery or compare all three. Receipts, decisions and retry evidence are shown only after the database run completes.</p><small>No execution results yet</small></div>
+  <div id="live-idle" class="live-idle"><img src="assets/art/blackout-receiver.webp" alt="" width="300" height="180"><h3>Waiting for receipts</h3><p>Run a plan to inspect the payments recorded by its receiver.</p></div>
 
   <div aria-live="polite" aria-atomic="true" id="live-status"></div>
   <section id="live-result" aria-labelledby="live-verdict" hidden>
@@ -86,7 +94,7 @@
     <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
     <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
   </section>
-  <div class="run-downloads"><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
+  <div class="run-downloads"><a id="review-recovery" hidden>Check these results in the evidence desk ↗</a><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
 </div></div>
   <details id="crash-evidence">
     <summary>Inspect recorded worker crash evidence</summary>
@@ -464,6 +472,9 @@ async function loadEngine() {
   if (typeof window.BlackoutLive?.run !== "function") throw new Error("Missing database engine");
 }
 function clearLive() {
+  const reviewLink = document.getElementById("review-recovery");
+  reviewLink.hidden = true;
+  reviewLink.removeAttribute("href");
   liveVersion++;
   liveResult.hidden = true;
   liveAllResult.hidden = true;
@@ -565,6 +576,10 @@ function prepareDownload(mode,inputs,observations) {
   downloadLive.download = "blackout-" + inputs.id + "-" + mode + ".json";
   downloadLive.href = URL.createObjectURL(file);
   downloadLive.hidden = false;
+  const replay = new URLSearchParams({case:inputs.id, cents:String(inputs.amountCents), prior:inputs.alreadyDelivered?"1":"0", plan:mode==="all"?"all":inputs.plan});
+  const reviewLink = document.getElementById("review-recovery");
+  reviewLink.href = "answers.html#recovery?" + replay.toString();
+  reviewLink.hidden = false;
   if (mode === "all") {
     const names = {earlier:"Earlier queue",paused:"Paused queue",later:"Later queue"};
     const accepted = observations.filter(plan => plan.status === "accepted").map(plan => names[plan.plan]);
@@ -596,6 +611,9 @@ function prepareDownload(mode,inputs,observations) {
   }
 }
 liveForm.addEventListener("input", clearLive);
+document.getElementById("guided-run").addEventListener("click", () => {
+  if (!runAllLive.disabled) liveForm.requestSubmit(runAllLive);
+});
 liveForm.addEventListener("submit", async event => {
   event.preventDefault();
   clearLive();

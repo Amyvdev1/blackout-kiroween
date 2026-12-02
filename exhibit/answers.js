@@ -161,4 +161,45 @@
   };
   const requested=new URLSearchParams(location.search).get("example");
   if(Array.from(document.querySelectorAll("[data-example]")).some(button=>button.dataset.example===requested))loadExample(requested);
+  if(location.hash.startsWith("#recovery?")) replayRecovery(location.hash.slice(10));
+
+  async function replayRecovery(query) {
+    const params=new URLSearchParams(query);
+    const id=params.get("case")||"", amount=params.get("cents")||"", prior=params.get("prior");
+    const plan=params.get("plan");
+    const labels={earlier:"Earlier queue",paused:"Paused queue",later:"Later queue"};
+    if(!/^[a-zA-Z0-9_-]{1,40}$/.test(id)||!/^\d{1,9}$/.test(amount)||+amount<1||+amount>100000000||
+      !["0","1"].includes(prior)||!(plan==="all"||Object.hasOwn(labels,plan))) {
+      say("This recovery link is incomplete. Open the recovery lab and run the case again.");return;
+    }
+    let interrupted=false;
+    const cancel=()=>{interrupted=true;};
+    const main=document.querySelector("main");
+    main.addEventListener("input",cancel,true);main.addEventListener("click",cancel,true);
+    const load=src=>new Promise((resolve,reject)=>{
+      const script=document.createElement("script");script.src=src;script.onload=resolve;script.onerror=reject;document.head.append(script);
+    });
+    say("Replaying the recovery in a fresh local database…");
+    try {
+      if(!window.initSqlJs)await load("vendor/sql-asm.js");
+      if(!window.BlackoutLive)await load("live-engine.js");
+      const passages=[],claims=[];
+      for(const choice of plan==="all"?Object.keys(labels):[plan]) {
+        if(interrupted)return;
+        const result=await window.BlackoutLive.run({id,plan:choice,amountCents:+amount,alreadyDelivered:prior==="1"});
+        const count=result.receipts.filter(row=>row.id===id+"-C").length;
+        const statement=n=>labels[choice]+" canceled payment receipt count is "+n+".";
+        claims.push(statement(0));
+        passages.push({id:"receiver-"+choice,name:labels[choice]+" · "+id+" · SQLite receiver",text:statement(count),
+          records:result.receipts,operation:id+"-C"});
+      }
+      if(interrupted)return;
+      clear();caseQuestion="Sample claim under review: each selected plan left the canceled payment unpaid. Evidence comes from a fresh SQLite replay of "+id+".";
+      $("answer-input").value=claims.join("\n");passages.forEach(addSource);$("review-form").requestSubmit();
+    } catch {
+      if(!interrupted)say("The receiver replay could not finish. Return to the lab to rerun the case.");
+    } finally {
+      main.removeEventListener("input",cancel,true);main.removeEventListener("click",cancel,true);
+    }
+  }
 })();
