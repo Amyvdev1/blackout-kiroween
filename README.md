@@ -1,30 +1,51 @@
-# BLACKOUT — The False Recovery Challenge
+# BLACKOUT
 
-Project lead: **Amy Villa**. Built with the **Kiro IDE**. [Kiro contributions and evidence](#how-kiro-contributed).
+BLACKOUT is a recovery drill for the person who has to decide whether it's safe to act after a timeout.
 
-**Try the judge challenge.** Open the [homepage](exhibit/index.html), select **Run the three recoveries**, and inspect the original payment receipts. Then select **Start with the canceled payment already delivered**. The same three plans now start with a different receiver record. Expand **How Kiro tested this decision** for the specification and regression, or send the run to the evidence desk to check the sample answer. Each browser run uses isolated SQLite databases and synthetic transfers.
+**A timeout doesn't tell you what happened. BLACKOUT shows what the system actually saved before you retry, restart, or trust an AI's answer.**
 
-Start with [Real cases](exhibit/cases.html) to choose a documented decision, read the original source, and open the corresponding BLACKOUT exercise. The historical events and published policies provide context. The recovery runs use synthetic data.
+[**Try it in 2 minutes**](https://amyvdev1.github.io/blackout-kiroween/)
 
-Open [Verify an AI answer](exhibit/answers.html) to compare a pasted answer with source passages, review conflicting numbers, check arithmetic, and export the evidence for each finding. Worked examples use Smithsonian and NASA sources. Free-text conclusions that require interpretation stay open for human review. The optional Wikipedia lookup sends only the topic entered in the search field. Run `node exhibit/check-answer-claims.cjs` to reproduce the deterministic checks.
+- **Deadline.** On March 6, 2025, North Carolina said March 8. On March 7 the state extended the deadline to April 7. Of the two counties in this exercise, the notice lists Buncombe. Wake’s household deadline stays unconfirmed.
+- **Intake.** A fictional family sees the same timeout in two runs. Interrupt before the save and the receiver has zero matching rows. Interrupt after it and one receipt survives.
+- **Award.** Change “received” to “approved.” The receipt still proves the application arrived. An award requires a decision on that application.
 
-Start at the [incident desk](https://amyvdev1.github.io/blackout-kiroween/exhibit/incident.html). An outage leaves three units in a restored dispatch queue. As the operator, reopen order lookup, inspect the payment and warehouse records, and decide how many units can ship. A second operator can open the replay link and independently recreate the run in a fresh browser database.
+## The same question when a payment system times out
+
+**Ghost transactions. The screen said timeout. The receipt was already there.** An old queue can also pay a transfer the customer canceled. Make a prediction, reveal which payments arrived, and decide whether to reopen. [Try the payment lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/index.html#predict)
+
+## How Kiro built this
+
+Kiro’s spec ties each claim to the record that could prove it. The browser receiver saves a local SQLite image, closes it, and reads the reopened database. The steering documents spell out how to handle missing evidence. The steering comparison used explicitly attached files. [Requirements](.kiro/specs/persisted-intake/requirements.md) · [Receiver](exhibit/verify-receiver.js) · [Steering](.kiro/steering/product.md) · [Steering experiment](.kiro/evidence/steering-check.md)
+
+Removing the assertion for `R-program` left the engine suite green but made the requirement trace fail. Restoring it covered all 14 IDs again. The save hook’s command ran manually. Automatic firing in the release workspace still awaits a capture. Kiro’s build account is linked below. The separate `.kiro/evidence/kiro-story.md` handoff is pending. [Trace check](exhibit/check-spec-trace.cjs) · [Failure and restoration](.kiro/evidence/spec-trace-demo.md) · [Hook configuration](.kiro/hooks/verify-intake.json) · [Hook observation](.kiro/evidence/hook-auto-run.md) · [Build account](.kiro/evidence/README.md)
+
+## What changed after outside feedback
+
+Three outside reviewers gave feedback. Two asked for more context for beginners. One wanted to decide before seeing the outcome. The first two tried the earlier public site without a walkthrough. The third read the repository and landing page source. Whether they ran the exercise is unknown.
+
+| What the testers found | What changed and how to check it |
+| --- | --- |
+| An AI product engineer understood the payment case and wanted a clear start and a chance to decide before seeing the answer. | The home page opens on the family’s case. The payment link above opens in blind prediction mode. The checks cover the first action and the reveal order (proposed `FV-START` and `FV-PREDICT`). [Entry check](exhibit/check-judge-path.cjs) · [Prediction check](exhibit/check-judge-prediction.cjs) |
+| A professional outside systems engineering wanted each section to explain the situation, the decision, and the evidence to inspect. | Each section now names the visitor’s role, the incident, the decision, the record to inspect and the skill to take away (proposed `FV-CONTEXT`). [Section check](exhibit/check-judge-path.cjs) |
+| The same tester wanted each rejected plan to name the inconsistent records, explain the failure, and say what to check before restarting. | `FV-1` calls for those three details under the rejected plan. The lab now generates the explanation from the engine reason and the records it read. The independent re-test is pending. [Acceptance case and receipt](judge/fv-1-check.md) |
+| A third reviewer found the scenario understandable and recognized the difference between an AI’s claim and the system record. They wanted beginners to know their role, what to investigate and what they would learn. | We added a role and a concrete learning outcome to each opening. [Phone layout check](exhibit/check-judge-path.cjs) |
+
+## Expert review
+
+The feedback covers two visits to the earlier public site and one review of repository and landing page source. A specialist review of the recovery guarantees and a timed navigator trial are still pending. The expert-review index is reserved at `.kiro/reviews/README.md`. For now, inspect what a direct SQL query can establish and what the synthetic exercise leaves open. [Independent SQL comparison](judge/sql-baseline.md) · [Engine contract](CONTRACT.md)
+
+## Development history
 
 On December 1, 2026, we used the Kiro IDE to build recovery exercises on an existing Python/SQLite prototype. Kiro wrote the already-delivered scenario and its requirements, the original lost-acknowledgement drill, regression tests for both scenarios, and a local rehearsal server. The recovery engine, original browser exhibit and SQL comparison predate October 30. [Build history and source evidence](#how-kiro-contributed)
 
-Two transfers appear in a restored ledger. One was canceled and the other was authorized. Before reopening the worker, predict which transfers will actually reach the receiver.
+## The engine behind it
 
-In the [server recovery lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/server.html), restore a synthetic application backup and inspect its version, recovery point and payment record. One healthy database has the right transfer ID and amount but the wrong payee. An acceptance is valid for the verified run and snapshot. After accepting a good restore, investigate a lost confirmation and inspect the receipt before retrying.
+- The [server lab](exhibit/server.html) tests the backup, recovery point and payee. The [incident desk](exhibit/incident.html) lets the next operator replay a shipping decision.
+- The [evidence desk](exhibit/answers.html) checks supplied passages, conflicting numbers and arithmetic. The [case library](exhibit/cases.html) links the exercises to historical sources.
+- The [blind navigator trial](judge/navigator-trial.html) saves a participant’s first answer locally with consent. The [notebook](recovery_lab.ipynb) runs the 16-candidate recovery search.
 
-To reproduce the service interruption with actual localhost HTTP processes, run `python -m scenarios.server_restore --backup current` from the repository root. Try `wrong-payee` or `older` to see the non-passing cases. The browser exercise uses local SQLite images. The CLI stops and restarts its own disposable service.
-
-The [HTTP recovery evidence](exhibit/server-http-evidence.json) contains all three restores. An [independent SQL preflight](comparison/server_preflight.sql) checks the same backups against the original contract. Run `python comparison/check_server_preflight.py` to compare decisions and observed rows.
-
-Run a [fresh SQLite rehearsal](https://amyvdev1.github.io/blackout-kiroween/#live) in your browser. Enter a synthetic transfer ID and amount, choose a queue, and inspect which receipts the worker wrote. For an accepted plan the browser reopens the serialized database and retries a new transfer. Each run starts from a new database. To see why the initial receipt matters, repeat with the canceled transfer already delivered.
-
-Select **Run all three plans** to compare isolated runs with the same starting conditions and download their receipts as JSON. The [guided challenge](https://amyvdev1.github.io/blackout-kiroween/), [blind prediction](https://amyvdev1.github.io/blackout-kiroween/#predict), and [recorded plan comparison](https://amyvdev1.github.io/blackout-kiroween/#compare) replay a Python run. [Download the recorded evidence](exhibit/evidence.json) · [Watch the demo](presentation/BLACKOUT-demo.mp4) · [English captions](presentation/BLACKOUT-demo.srt)
-
-To run the full 16-candidate search and restart the actual Python worker process, [open the Python lab in Colab](https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb). Run the cells in order, change the drill label, and inspect the receipt. The [notebook](recovery_lab.ipynb) also runs locally.
+To try the private candidate, run `python -m http.server 8824 --bind 127.0.0.1` from the repository root and open the local server in your browser.
 
 ## Reproduce a recovery
 
