@@ -43,24 +43,50 @@ const BlackoutAnswers = (() => {
     const correct=num*z===c*den;
     return {status:correct?"Calculation checks out":"Calculation disagrees",reason:"Exact arithmetic gives "+(num % den===0n ? String(num/den) : String(num)+"/"+String(den))+" for the left side."};
   }
+  // This equivalence is limited to affirmative count statements in the Mars exercise.
+  // A quote, qualification or extra clause must remain a separate claim.
+  const countWords = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+  function comparisonText(sentence) {
+    const text=normalized(sentence);
+    if (text===cases.mars.source.passages[0]) return "Mars has 2 moons.";
+    const count=/^Mars has (\d+|[a-z]+) (?:moons?|natural satellites?)\.?$/i.exec(text);
+    if (!count) return text;
+    const number=/^\d+$/.test(count[1]) ? count[1] : countWords.indexOf(count[1].toLowerCase());
+    return number===-1 ? text : "Mars has "+number+" moons.";
+  }
   function assess(claim,sources) {
     const math=calculation(claim);
     if (math) return {...math,claim,evidence:[]};
+    const target=comparisonText(claim);
+    const numberPattern=/\d+(?:[.,]\d+)*/g;
+    const oneNumber=target.match(numberPattern)?.length===1;
+    const frame=target.replace(numberPattern,"#");
+    const matches=[], differing=[];
+    for (const source of sources) {
+      const lines=(source.passages||splitClaims(source.text)).map(comparisonText);
+      if (lines.includes(target)) matches.push(source.id);
+      if (oneNumber && lines.some(line=>line!==target && line.replace(numberPattern,"#")===frame)) differing.push(source.id);
+    }
+    if (differing.length) {
+      return {claim,status:matches.length?"Sources disagree":"Number differs in passage",reason:"The attached evidence gives a different number for this claim. Compare the sources, their dates and their scope before deciding.",evidence:[...new Set([...matches,...differing])]};
+    }
     for (const packet of Object.values(cases)) {
-      const source=sources.find(s=>s.id===packet.source.id);
-      const known=packet.claims.find(([s])=>normalized(s)===normalized(claim));
-      if (source && known) return {claim,status:known[1],reason:known[2],evidence:known[1]==="Evidence needed"?[]:[source.id]};
+      const source=sources.find(s=>s.id===packet.source.id && s.text===packet.source.text);
+      const known=packet.claims.find(([s])=>comparisonText(s)===target);
+      if (!source || !known) continue;
+      if (known[1]==="Contradicted by source" && matches.length) {
+        return {claim,status:"Sources disagree",reason:"The worked example contradicts this claim, while another attached passage contains its wording. Review both in context.",evidence:[...new Set([source.id,...matches])]};
+      }
+      const other=sources.filter(s=>s!==source && !matches.includes(s.id));
+      const related=other.filter(s=>relevantPassages(claim,[s]).length);
+      if (related.length) {
+        return {claim,status:"Review sources",reason:"An additional passage discusses this claim. Compare its meaning with the worked example before recording your finding.",evidence:[...new Set([source.id,...matches,...related.map(s=>s.id)])]};
+      }
+      if (known[1]!=="Evidence needed" || !matches.length) {
+        return {claim,status:known[1],reason:known[2],evidence:known[1]==="Evidence needed"?[]:[...new Set([source.id,...matches])]};
+      }
     }
-    const matches=sources.filter(s=>(s.passages||splitClaims(s.text)).some(p=>normalized(p)===normalized(claim)));
-    const numberPattern = /\d+(?:[.,]\d+)*/g;
-    const numericFrame = text => normalized(text).replace(numberPattern,"#");
-    const numbers = normalized(claim).match(numberPattern);
-    if (numbers?.length===1) {
-      const differing = sources.filter(s=>(s.passages||splitClaims(s.text)).some(p=>
-        numericFrame(p)===numericFrame(claim) && normalized(p).match(numberPattern)?.[0]!==numbers[0]));
-      if (differing.length) return {claim,status:matches.length?"Sources disagree":"Number differs in passage",reason:"The same wording has a different number in the attached evidence. Check the date, units and which document applies.",evidence:[...new Set([...matches,...differing].map(s=>s.id))]};
-    }
-    if (matches.length) return {claim,status:"Wording found",reason:"This sentence appears in the attached text. Check its speaker, context, date and source before drawing a conclusion.",evidence:matches.map(s=>s.id)};
+    if (matches.length) return {claim,status:"Wording found",reason:"The attached text contains this wording or a matching moon count. Check its speaker, context, date and source before drawing a conclusion.",evidence:matches};
     return {claim,status:"Evidence needed",reason:sources.length?"Compare the attached passages. A reviewer must decide whether they establish this claim.":"Attach the relevant passage or record to assess this claim.",evidence:[]};
   }
   function relevantPassages(claim,sources) {

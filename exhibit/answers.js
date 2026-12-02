@@ -108,7 +108,7 @@
   $("answer-input").addEventListener("input",()=>{caseQuestion="";});
   for(const id of ["answer-input","passage","source-link"])$(id).addEventListener("input",()=>{invalidate();say("");});
   function totals() {
-    const open=results.filter(r=>r.review ? r.review.decision==="Still uncertain" : ["Evidence needed","Wording found","Number differs in passage","Sources disagree"].includes(r.status)).length;
+    const open=results.filter(r=>r.review ? r.review.decision==="Still uncertain" : ["Evidence needed","Wording found","Number differs in passage","Sources disagree","Review sources"].includes(r.status)).length;
     $("totals").textContent=results.length+" claim"+(results.length===1?"":"s")+" reviewed · "+open+" still need judgment or evidence";
   }
   function reviewCard(row) {

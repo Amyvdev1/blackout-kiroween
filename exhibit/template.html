@@ -24,8 +24,8 @@
   <div class="hero-copy">
     <div class="kicker">The system is back. Is it safe?</div>
     <h1 id="hero-title">The ledger survived.<em>What happens next?</em></h1>
-    <p class="intro">One payment was canceled. One was approved. <strong>Three plans restore the same ledger.</strong> Which one sends the right payment?</p>
-    <a class="challenge-start" href="#workspace">Choose a recovery plan <span aria-hidden="true">↓</span></a>
+    <p class="intro">You’re on call. One customer canceled a payment. Another approved theirs. <strong>Which restore can you reopen?</strong> Run all three on synthetic payments and inspect the receipts.</p>
+    <a class="challenge-start" id="start-fresh" href="#live">Run the three recoveries <span aria-hidden="true">↓</span></a>
     <a class="film-entry" href="verify.html">Explore the Helene case <span aria-hidden="true">↗</span></a>
   </div>
   <aside class="hero-aside" aria-label="Conceptual recovery artwork">
@@ -96,6 +96,11 @@
     <p id="live-all-retry"></p>
     <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
     <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
+    <button type="button" id="change-receiver">Start with the canceled payment already delivered</button>
+    <details id="kiro-trace"><summary>How Kiro tested this decision</summary>
+      <p>The December 1 Kiro specification requires every recovery to stay offline if the receiver already holds the canceled payment. The Python regression reads the persisted receipt. This browser control reproduces the same starting condition in a fresh SQLite run.</p>
+      <p><a href="https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/specs/already-delivered/requirements.md">Read the Kiro requirement ↗</a> · <a href="https://github.com/Amyvdev1/blackout-kiroween/blob/main/tests/test_already_delivered.py">Inspect the regression ↗</a></p>
+    </details>
   </section>
   <div class="run-downloads"><a id="review-recovery" hidden>Check these results in the evidence desk ↗</a><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
 </div></div>
@@ -578,6 +583,9 @@ function renderAllLive(results) {
   document.getElementById("live-all-retry").textContent = passed
     ? "Retry evidence for " + passed.probeId + " (before posting, after posting, after reopening SQLite, after retry): " + passed.restartCounts.join(" → ") + " receipts."
     : "No plan qualified for the reopen and retry check.";
+  document.getElementById("change-receiver").textContent = document.getElementById("live-already").checked
+    ? "Repeat from an empty receiver"
+    : "Start with the canceled payment already delivered";
   liveAllResult.hidden = false;
   document.getElementById("live-all-title").focus();
 }
@@ -622,6 +630,22 @@ function prepareDownload(mode,inputs,observations) {
   }
 }
 liveForm.addEventListener("input", clearLive);
+document.getElementById("start-fresh").addEventListener("click", event => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  mode.value = "live";
+  mode.dispatchEvent(new Event("change", {bubbles:true}));
+  if (location.hash !== "#live") history.pushState(null, "", "#live");
+  document.getElementById("live").scrollIntoView({block:"start"});
+  if (!runAllLive.disabled) liveForm.requestSubmit(runAllLive);
+});
+document.getElementById("change-receiver").addEventListener("click", () => {
+  if (runAllLive.disabled) return;
+  const prior = document.getElementById("live-already");
+  prior.checked = !prior.checked;
+  prior.dispatchEvent(new Event("input", {bubbles:true}));
+  liveForm.requestSubmit(runAllLive);
+});
 document.getElementById("guided-run").addEventListener("click", () => {
   if (!runAllLive.disabled) liveForm.requestSubmit(runAllLive);
 });

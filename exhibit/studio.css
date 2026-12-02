@@ -274,3 +274,7 @@ body:has(.studio-nav){background:radial-gradient(ellipse at 96% 0%,#28202d77,tra
   .answer-jump { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; margin-top: .45rem; color: var(--studio-acid) }
   .answer-jump + .case-menu { margin-top: .9rem }
 }
+#change-receiver { margin: .75rem 0; min-height: 44px; background: #d5e8ae; color: #132117 }
+#kiro-trace { margin-block: .75rem; border-top: 1px solid #405446; padding-block: .65rem }
+#kiro-trace summary { cursor: pointer; color: #dbc4eb }
+#kiro-trace p { max-width: 65ch; margin: .6rem 0 }

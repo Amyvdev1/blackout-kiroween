@@ -2,6 +2,8 @@
 
 Project lead: **Amy Villa**. Built with the **Kiro IDE**. [Kiro contributions and evidence](#how-kiro-contributed).
 
+**Try the judge challenge.** Open the [homepage](exhibit/index.html), select **Run the three recoveries**, and inspect the original payment receipts. Then select **Start with the canceled payment already delivered**. The same three plans now start with a different receiver record. Expand **How Kiro tested this decision** for the specification and regression, or send the run to the evidence desk to check the sample answer. Each browser run uses isolated SQLite databases and synthetic transfers.
+
 Start with [Real cases](exhibit/cases.html) to choose a documented decision, read the original source, and open the corresponding BLACKOUT exercise. The historical events and published policies provide context. The recovery runs use synthetic data.
 
 Open [Verify an AI answer](exhibit/answers.html) to compare a pasted answer with source passages, review conflicting numbers, check arithmetic, and export the evidence for each finding. Worked examples use Smithsonian and NASA sources. Free-text conclusions that require interpretation stay open for human review. The optional Wikipedia lookup sends only the topic entered in the search field. Run `node exhibit/check-answer-claims.cjs` to reproduce the deterministic checks.
