@@ -30,6 +30,7 @@
 <script defer src="incident-replay.js"></script>
 <script defer src="incident-ui.js"></script>
 <script src="navigation-motion.js"></script>
+<link rel="stylesheet" href="../judge/orientation.css">
 </head>
 <body class="lab-page">
 <a class="skip-link" href="#incident-form">Skip to incident controls</a>
@@ -37,7 +38,13 @@
 <main class="app-main incident">
 <header class="app-topbar"><div class="breadcrumb"><span>BLACKOUT</span><span>/</span><strong>Incident desk</strong></div><span class="topbar-tag">Local SQLite</span></header>
 <section class="hero"><div class="hero-copy"><h1>Should the warehouse <em>ship three again?</em></h1>
-<p class="intro">A customer ordered three units. After an outage, the restored queue still says “ship three.” You can reopen order lookup while you check the payment and ask the warehouse what already shipped.</p><a class="challenge-start" href="#incident-form">Open a case ↓</a></div><aside class="hero-aside" aria-label="Conceptual queue artwork"><figure class="hero-art"><img src="assets/art/blackout-queue.webp" width="960" height="640" alt="" decoding="async"><figcaption>Queue replay · conceptual illustration</figcaption></figure></aside></section>
+<div class="case-opening" aria-label="Case briefing">
+  <p><strong>Your role:</strong> You're the shipping lead.</p>
+  <p><strong>What happened:</strong> After an outage, the queue says to ship three units.</p>
+  <p><strong>What you're deciding:</strong> What can the team still send?</p>
+  <p><strong>What to look for:</strong> Check what was paid, shipped or canceled.</p>
+  <p><strong>What you'll learn:</strong> How to avoid sending an order twice.</p>
+</div><a class="challenge-start" href="#incident-form">Open a case ↓</a></div><aside class="hero-aside" aria-label="Conceptual queue artwork"><figure class="hero-art"><img src="assets/art/blackout-queue.webp" width="960" height="640" alt="" decoding="async"><figcaption>Queue replay · conceptual illustration</figcaption></figure></aside></section>
 <section class="workspace-shell" aria-label="Incident workspace">
 <h2>Open a case</h2>
 <p><a href="cases.html#ship">How LEGO tracks split shipments</a> · <a href="cases.html#handoff">GitHub’s staged recovery</a></p>

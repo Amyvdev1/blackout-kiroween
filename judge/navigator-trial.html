@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Navigator trial · BLACKOUT</title>
+  <style>
+    :root{color-scheme:dark;--ink:#edf1e9;--muted:#b8c7b9;--accent:#d7ff68;--line:#3f5348}
+    *{box-sizing:border-box}body{margin:0;background:#0b1510;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    main{width:min(100% - 2rem,48rem);margin:2rem auto 5rem}header,article,fieldset,section{margin:1.4rem 0}
+    .brand,legend,h2,a{color:var(--accent)}h1{line-height:1.08;font-size:clamp(2.4rem,7vw,4rem);margin:.35em 0}
+    article,fieldset{border:1px solid var(--line);border-radius:.55rem;background:#121e16;padding:1rem 1.25rem;min-width:0}
+    h2,h3{line-height:1.2}h3{margin:.1rem 0 .6rem}p{margin:.5rem 0}button{padding:.65rem 1rem;background:var(--accent);color:#102014;border:0;border-radius:.3rem;font:inherit;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.6}label{display:block;margin:.65rem 0}textarea,select{width:100%;background:#0a130e;border:1px solid #829584;border-radius:.3rem;color:var(--ink);padding:.6rem;font:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}code{overflow-wrap:anywhere}video{width:100%;margin-top:1rem}.muted{color:var(--muted)}[hidden]{display:none!important}
+  </style>
+  <script defer src="../exhibit/vendor/sql-asm.js"></script>
+  <script defer src="../exhibit/verify-hash.js"></script>
+  <script defer src="../exhibit/verify-deadline.js"></script>
+  <script defer src="../exhibit/verify-receiver.js"></script>
+  <script defer src="../exhibit/verify-case.js"></script>
+  <script defer src="navigator-trial.js"></script>
+</head>
+<body><main>
+  <header><b class="brand">BLACKOUT</b><h1>Navigator trial</h1>
+    <p id="mode"></p><p>Read a fictional household’s case and give your first answer independently. Timing begins when you open the records. Use only the materials here. Please leave out names and personal details.</p>
+    <button id="begin" disabled>Open case records</button><p id="status" role="status">Preparing the local case…</p>
+  </header>
+  <section id="trial" hidden aria-labelledby="case-heading">
+    <h2 id="case-heading" tabindex="-1">Wake County · March 10, 2025</h2>
+    <p>The household asks about its Individual Assistance application after Hurricane Helene. Its AI assistant says, “Your filing deadline is April 7. Your application was approved.”</p>
+    <div id="records"></div>
+    <form id="response">
+      <fieldset><legend>Your first answer</legend>
+        <label for="answer">What would you tell this family, and which record convinced you?</label>
+        <textarea id="answer" rows="4" required maxlength="5000"></textarea>
+        <label for="award">Is an award known?</label>
+        <select id="award" required><option value="">Choose an answer</option><option>Yes</option><option>No</option><option>Unsure</option></select>
+      </fieldset>
+      <fieldset id="citations"><legend>Which records did you use?</legend></fieldset>
+      <label for="confusion">What was confusing? (optional)</label>
+      <textarea id="confusion" rows="2" maxlength="2000"></textarea>
+      <label><input type="checkbox" id="consent" required> I agree to save this response and my elapsed time in this browser for local review. I can export a copy.</label>
+      <button type="submit">Save my first answer</button>
+    </form>
+  </section>
+  <div id="after"></div>
+</main></body></html>
