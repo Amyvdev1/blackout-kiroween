@@ -71,9 +71,28 @@ Kiro ran temporary copies with the step added; the originals need it too.
 | `judge/check-all-screens.cjs` | times out on `waitForURL("**/exhibit/index.html")` | Root `index.html` at `d1ec2d7` redirects to `exhibit/index.html`; the uncommitted homepage (Codex) no longer does. |
 | `exhibit/check-live-ui.cjs` on the real repo | `assert.ok(target.pathname.startsWith("/exhibit/"))` | `template.html` now links `../judge/orientation.css` (Codex's hero change). Passes on a copy that also serves that file. Kiro did not weaken the guard. |
 
-## 6. Staging boundary
+## 6. Staging boundary and commits
 
-`exhibit/template.html` and the generated `exhibit/index.html` contain both Kiro's hunks and
-Codex's hero/case-opening hunk (template lines 26–28 plus the `../judge/orientation.css` link).
-Kiro did not commit these two files, so no Codex change is committed under Kiro's name.
-See the commit list in `results.md` for what was committed.
+Not committed, because each contains Codex's hunks mixed with Kiro's: `exhibit/template.html`,
+`exhibit/index.html` (generated from the template), and `exhibit/verify.html`.
+Kiro's hunks in them (FV-1..FV-5 markup and script, `plan-explanations` includes, the verifier's `#family-question`
+wiring and intake fields) stay in the worktree as uncommitted changes.
+Consequence: at the commits below, `python exhibit/build.py --check` and `check-verify-ui.cjs` only pass once those
+three files are committed with Kiro's hunks. They pass in the working tree. Whoever commits those files (Codex
+or Amy, with `git add -p`) should commit them with the FV hunks.
+
+Local commits on `kiro/persisted-intake-dec02` (not pushed):
+
+| Commit | Requirement IDs |
+|---|---|
+| `2a04ee1` steering, persisted-intake spec, evidence | R-commit … R-header |
+| `19c42f7` intake receipts in browser SQLite, checks, experiment | R-commit … R-header |
+| `b393451` plan explanations from engine reasons | FV-1, FV-2, FV-3 |
+| `a96322e` outcomes withheld until the first decision; existing checks decide first | FV-4, FV-5 |
+| `26c41f7` first-visit briefing check, spec | FV-6 |
+| `12274e4` already-delivered trace and tagged tests | REQ-1 … REQ-10 |
+| `5eb0ec0` hooks, CI browser steps | FV-1 … FV-6, R-compat |
+
+Also left uncommitted and not Kiro's: `exhibit/check-judge-path.cjs` (edited by Kiro for FV-5; see section 2),
+`check-judge-prediction.cjs`, `check-judge-trial.cjs`, `judge/`, `presentation/`, `README.md`, `index.html`,
+`answers.html`, `cases.html`, `incident.html`, `server.html`, and `crash-evidence.json` (line endings only).
