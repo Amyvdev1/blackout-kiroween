@@ -6,7 +6,7 @@ To reproduce, use Python, Node, Playwright, Chromium and @axe-core/playwright. I
 
 ## Check results
 
-All 34 distinct commands passed on their latest run for the previous candidate. A new sequential run is underway for this revision. The Python suite ran 78 tests. The offline live-UI suite is invoked by `exhibit/check-ui.cjs`. The all-screens check exercised iPhone, Pixel, landscape and desktop browser profiles. A physical phone trial remains outstanding.
+All 34 distinct commands passed locally on their latest run. The transcript preserves the initial navigator failure and successful retry. GitHub's first Ubuntu run also found the obsolete 140-second expectation. The navigator now checks 125 seconds and compares the presentation MP4 and captions byte for byte with the approved review files. Windows passed on the first run. The Python suite ran 78 tests. The offline live-UI suite is invoked by `exhibit/check-ui.cjs`. The all-screens check exercised iPhone, Pixel, landscape and desktop browser profiles. A physical phone trial remains outstanding.
 
 ## Kiro’s final order
 
@@ -57,3 +57,5 @@ Kiro commit `e1a26e5` added engine and browser regression checks for all four fl
 Claude's advisory review of `eb38445` scored impact 7, Kiro implementation 7.5, design 8, innovation 7 and presentation 8 (37.5/50). The subsequent phone fix brings the deadline, intake receipt and missing approval into one results screen. The keyboard walkthrough checks all three at 390 pixels. This revision has no new advisory score.
 
 The README and Devpost source links target main. The interactive links target the Pages site. New files become available at their main links after merge. The draft PR runs the complete browser suite on Ubuntu and the engine checks on Windows. GitHub records the results on the PR. The two manually configured hooks still await automatic IDE evidence. The film contains no hook shot.
+
+The first [PR workflow run](https://github.com/Amyvdev1/blackout-kiroween/actions/runs/46996454943) archived the initial Linux failure. [Draft PR #3](https://github.com/Amyvdev1/blackout-kiroween/pull/3) displays checks for the current head.

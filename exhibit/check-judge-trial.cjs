@@ -56,7 +56,7 @@ async function run(browser, width) {
     assert.match(await film.getAttribute("src"), /BLACKOUT-recovery-drill\.mp4$/);
     await film.evaluate(video => { video.preload = "auto"; video.load(); });
     await page.waitForFunction(() => document.querySelector("#film").readyState >= 2);
-    assert.equal(await film.evaluate(video => Math.round(video.duration)), 140);
+    assert.equal(await film.evaluate(video => Math.round(video.duration)), 125);
     const [entry] = await saved();
     assert.equal(entry.answer, testAnswer);
     assert.equal(entry.award, "No");
@@ -84,6 +84,12 @@ async function run(browser, width) {
 }
 
 (async () => {
+  for (const suffix of ["mp4", "vtt"]) {
+    const name = "BLACKOUT-recovery-drill." + suffix;
+    const approved = await fs.readFile(path.resolve(__dirname, "../review", name));
+    const published = await fs.readFile(path.resolve(__dirname, "../presentation", name));
+    assert.ok(approved.equals(published), name + " must match the approved review copy");
+  }
   const browser = await chromium.launch({executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     await run(browser, 1280);
