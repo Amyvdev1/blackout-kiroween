@@ -38,3 +38,16 @@ If it does not fire, record that instead and leave the claim out.
   `PostTaskExec`. Its command (`python exhibit/build.py --check`) exited 0 in the latest validation run.
 
 `hook-invocation.txt` is the dated record of an earlier manual run, using the earlier test names.
+
+## Attempt in the correct workspace, 2026-12-02 (Codex, branch `review/dec02-candidate`)
+Codex opened this intake workspace (`release/blackout-kiro-intake`) as the Kiro workspace and observed:
+- Both Agent Hooks were listed in the hooks panel, each with a crossed-eye icon.
+- The status bar showed Restricted Mode.
+- Codex added a blank line to `.kiro/specs/persisted-intake/requirements.md` and saved, then removed it and saved again.
+  That file matches the `.kiro/specs/**` pattern of `verify-intake.json`.
+- No automatic output appeared after either save.
+
+Status: automatic execution is still **unverified**. No run was seen, no screenshot was taken, and there is no
+`hook-auto-run.png`. This note does not show that the hook fired, and it does not show why it did not. The crossed-eye
+icons and Restricted Mode were observed alongside the missing output. No link between them was tested. Trust settings
+were not changed.
