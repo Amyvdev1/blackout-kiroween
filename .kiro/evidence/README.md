@@ -29,6 +29,8 @@ adding `exhibit/check-judge-*.cjs` and `judge/` in the same worktree. None of th
 | `hook-validation.txt` | Hook files parse, triggers are documented names, the matcher fires on the intended paths, commands run | script run (manual, not IDE-fired) |
 | `hook-auto-run.md` | Automatic IDE firing was **not observed** (including a save attempt at 21:39 UTC), why, and how to observe it | — |
 | `HANDOFF.md` | The changed 24-combination row and its requirement (R-nocounties), checks edited for FV-4/FV-5, judge scripts Codex must update, re-recorded evidence, pre-existing failures, staging boundary | written by Kiro, later pass, 2026-12-02 |
+| `kiro-story.md` | The March 6 R-nocounties correction: program date vs household coverage, 6 of 24 combinations, with requirement, commits and regression tests | written by Kiro, 2026-12-02 |
+| `pi-id-map.md` | Nine original PI-* IDs mapped to spec requirements and test assertions, with gaps marked | manual reading of the tests, 2026-12-02 |
 | `reason-coverage-fail-pass.md` | The reason-coverage check (FV-3) fails on an engine copy that emits an unmapped code and passes on the real engines | script run, 2026-12-02 |
 | `trace-fail-pass.md` | The trace fails when a tagged `[REQ-2]` assertion is removed from a copy and passes on the repository | script run, 2026-12-02 |
 
