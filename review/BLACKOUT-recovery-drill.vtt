@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:03.972
+BLACKOUT is a recovery drill. Is it safe to
+act after a timeout?
+
+00:00:05.140 --> 00:00:07.726
+The screen said timeout. The receipt was
+already there.
+
+00:00:08.140 --> 00:00:10.474
+March sixth: a March eighth deadline.
+
+00:00:10.474 --> 00:00:13.238
+The next day, an extension to April seventh.
+
+00:00:14.140 --> 00:00:16.565
+That extension lists Buncombe. For Wake,
+
+00:00:16.565 --> 00:00:18.989
+the family's deadline stays unconfirmed.
+
+00:00:20.140 --> 00:00:23.152
+The second claim is personal. Did their
+application
+
+00:00:23.152 --> 00:00:26.280
+arrive? Both times, the family sees the same
+timeout.
+
+00:00:27.140 --> 00:00:29.980
+Cut the connection before the save. Reopen the
+
+00:00:29.980 --> 00:00:32.639
+receiver. Zero rows match this application.
+
+00:00:34.140 --> 00:00:38.355
+Cut it after the save. Now one row survives,
+with this exact receipt.
+
+00:00:40.140 --> 00:00:42.772
+Retry the same application. Still one row.
+
+00:00:45.140 --> 00:00:48.348
+Now change one word in the answer: received to
+approved.
+
+00:00:50.140 --> 00:00:53.226
+The receipt survives. An award decision is
+still missing.
+
+00:00:55.140 --> 00:00:58.024
+What about a payment outage? This earlier
+queue paid
+
+00:00:58.024 --> 00:01:00.854
+a canceled transfer: two hundred and fifty
+dollars.
+
+00:01:02.140 --> 00:01:04.831
+Keep the queue offline. Match the cancellation
+to
+
+00:01:04.831 --> 00:01:07.683
+the receiver's receipt before restarting the
+worker.
+
+00:01:10.140 --> 00:01:12.982
+Kiro's program rule asks a harder question.
+
+00:01:12.982 --> 00:01:16.275
+Does the notice cover households or
+organizations?
+
+00:01:18.140 --> 00:01:20.668
+Remove the assertion that checks that rule.
+
+00:01:20.668 --> 00:01:23.483
+Kiro's captured trace reports the missing
+check.
+
+00:01:26.140 --> 00:01:29.242
+The configured save hook has a manual command
+log.
+
+00:01:29.242 --> 00:01:31.980
+Automatic execution still needs a recording.
+
+00:01:33.140 --> 00:01:35.626
+Restore the assertion. Kiro's trace finds a
+
+00:01:35.626 --> 00:01:38.112
+tagged check for all fourteen requirements.
+
+00:01:40.140 --> 00:01:43.062
+Three outside reviews. Two wanted more
+context.
+
+00:01:43.062 --> 00:01:45.984
+One wanted to decide before seeing the
+outcome.
+
+00:01:47.140 --> 00:01:50.902
+We now open with the decision. The third
+reviewer read the
+
+00:01:50.902 --> 00:01:54.473
+repository and code. Their exercise run is
+unconfirmed.
+
+00:01:55.140 --> 00:01:58.302
+Download this run. Open the evidence file. A
+fresh
+
+00:01:58.302 --> 00:02:01.401
+database reproduces the receipt and the
+findings.
+
+00:02:02.140 --> 00:02:05.356
+Change one field in a copy: the receipt
+reference.
+
+00:02:05.356 --> 00:02:08.445
+Replay reports exactly where the copy
+disagrees.
+
+00:02:10.140 --> 00:02:12.774
+Open BLACKOUT. Change the evidence yourself.
