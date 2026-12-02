@@ -211,3 +211,66 @@ body:has(.studio-nav){background:radial-gradient(ellipse at 96% 0%,#28202d77,tra
 @media (max-height: 580px) and (orientation: landscape) {
   .mast:has(.studio-nav), .green-console>header:has(.studio-nav) { position: static }
 }
+
+/* Editorial case selector and the shared directory. */
+.case-menu { margin: 1.75rem 0 .85rem }
+.case-menu h2 { color: #e4ebdf; font-size: 1.02rem; margin: 0 0 .65rem; letter-spacing: -.015em }
+.case-menu button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .72rem .85rem; text-align: left;
+  border: 0; border-top: 1px solid #455048; border-radius: 0;
+  background: linear-gradient(110deg, #1b2b21, #101c15 75%); color: #eef2e8;
+}
+.case-menu button:last-child { border-bottom: 1px solid #455048 }
+.case-menu small { display: block; color: #cfb6dd; font: .69rem/1.5 var(--mono); letter-spacing: .035em }
+.case-menu strong { display: block; font-size: clamp(.98rem, 1.3vw, 1.16rem); font-weight: 550; line-height: 1.45 }
+.case-menu i { font: 1.2rem/1 var(--mono); color: var(--studio-acid) }
+.case-menu button:is(:hover,:focus-visible) { background: #23352a }
+.case-routes { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem }
+.case-routes a, .tool-actions a, .tools-resources a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; color: #daedcb; font-size: .9rem; text-underline-offset: .25em }
+.case-routes a:last-child { color: var(--studio-amethyst) }
+.tools-directory { margin-block: clamp(2.5rem, 6vw, 6rem); scroll-margin-top: 6rem }
+.tools-directory h2 { color: #eff3e9; font-size: clamp(2.25rem, 4.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.065em; font-weight: 550; margin: 0 0 1.7rem }
+.tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(.95rem, 2.5vw, 2.15rem) }
+.tools-grid article { min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #5d4e63 }
+.tools-grid img { width: 100%; height: auto; aspect-ratio: 2.65; object-fit: cover }
+.tools-directory h3 { margin: .9rem 0 .3rem; color: #e7ede3; font-size: clamp(1.18rem, 1.8vw, 1.7rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 550 }
+.tools-directory p { color: #bccabd; font-size: .96rem; line-height: 1.52; margin: 0 0 .4rem }
+.tool-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem }
+.tools-resources { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; padding: 1rem 0 0; margin-top: 1.25rem; border-top: 1px solid #47564a }
+.tools-resources a + a { margin-left: .65rem }
+.green-console .nav-button[id] { scroll-margin-top: 5.5rem }
+@media(max-width: 940px) { .tools-grid { grid-template-columns: repeat(2, minmax(0,1fr)) } }
+@media(max-width: 600px) {
+  .tools-grid, .tools-resources { grid-template-columns: 1fr }
+  .tools-grid { gap: 1.5rem }
+  .tools-grid img { max-height: 135px }
+  .tools-directory { scroll-margin-top: 7.5rem }
+  .tools-directory h2 { margin-bottom: 1.15rem }
+  .mast .studio-nav, .green-console>header .studio-nav { flex-wrap: wrap; gap: .15rem .7rem }
+}
+
+/* Navigation and state changes keep native navigation, focus and history. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  ::view-transition-old(root) { animation: blackout-depart .16s ease-in both }
+  ::view-transition-new(root) { animation: blackout-arrive .31s cubic-bezier(.2,.7,.2,1) both }
+  @keyframes blackout-depart { to { opacity: 0 } }
+  @keyframes blackout-arrive { from { opacity: 0; transform: translateY(8px) } }
+  .case-menu i { transition: transform .2s ease }
+  .case-menu button:is(:hover,:focus-visible) i { transform: translateX(4px) }
+  #report:not([hidden]) .claim, #findings:not([hidden]), #live-result:not([hidden]), #live-all-result:not([hidden]),
+  #incident-work:not([hidden]), #server-evidence:not([hidden]), #compare:not([hidden]), dialog[open] {
+    animation: blackout-arrive .32s cubic-bezier(.2,.7,.2,1) both
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+.answer-jump { display: none }
+#answer-input { scroll-margin-block-start: 7rem }
+@media (max-width: 760px) {
+  .answer-jump { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; margin-top: .45rem; color: var(--studio-acid) }
+  .answer-jump + .case-menu { margin-top: .9rem }
+}

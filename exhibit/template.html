@@ -9,13 +9,15 @@
 <title>BLACKOUT · The False Recovery Challenge</title>
 <link rel="stylesheet" href="workspace.css">
 <link rel="stylesheet" href="studio.css">
+<script defer src="tools-directory.js"></script>
+<script src="navigation-motion.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#workspace">Skip to recovery challenge</a>
 <main class="app-main green-console" data-active-mode="inspect">
 <header>
   <a class="brand" href="index.html" aria-label="BLACKOUT home"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></a>
-  <nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a aria-current="page" href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a></nav>
+  <nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a aria-current="page" href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a><a href="#tools">All tools</a></nav>
 
 </header>
 <section class="hero" aria-labelledby="hero-title">
@@ -40,8 +42,8 @@
 <p>The earlier queue sent both $250 transfers, including the canceled one. Pausing the queue sent neither. Only the later queue sent the approved transfer alone.</p>
 <p><a href="evidence.json">Read the recorded receipts</a> or enable JavaScript to run your own case.</p></section></noscript>
 <nav class="app-nav" aria-label="Recovery modes">
-    <button type="button" class="nav-button" data-mode="inspect" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
-    <button type="button" class="nav-button" data-mode="predict" aria-pressed="false"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="nav-button" id="inspect" data-mode="inspect" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="nav-button" id="predict" data-mode="predict" aria-pressed="false"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></button>
     <button type="button" class="nav-button" data-mode="compare" aria-pressed="false"><span class="nav-icon" aria-hidden="true">⇄</span><span>Compare plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
     <button type="button" class="nav-button" data-mode="live" aria-pressed="false"><span class="nav-icon" aria-hidden="true">↗</span><span>Fresh recovery</span><span class="nav-chevron" aria-hidden="true">›</span></button>
   </nav>
@@ -150,11 +152,14 @@
   <table id="comparison" aria-label="Receiver receipts by plan"><thead><tr><th scope="col">Transfer</th><th scope="col" id="head-left"></th><th scope="col" id="head-right"></th></tr></thead><tbody></tbody></table>
 </section>
 </section>
-<nav class="edition-rail home-rail" aria-label="Explore the other BLACKOUT workspaces">
-  <a href="answers.html"><img loading="lazy" src="assets/art/evidence-optics.webp" width="1440" height="600" alt=""><span>Verify an AI answer <i aria-hidden="true">↗</i></span></a>
-  <a href="server.html"><img loading="lazy" src="assets/art/blackout-obsidian-core.webp" width="832" height="1040" alt=""><span>Restore a server <i aria-hidden="true">↗</i></span></a>
-  <a href="incident.html"><img loading="lazy" src="assets/art/blackout-queue.webp" width="960" height="640" alt=""><span>Investigate a shipment <i aria-hidden="true">↗</i></span></a>
-</nav>
+<section class="tools-directory" id="tools" aria-labelledby="tools-heading">
+  <h2 id="tools-heading" tabindex="-1">What can BLACKOUT do?</h2>
+  <div class="tools-resources">
+    <div><h3>Real-world cases</h3><p>Read the original sources behind ten decisions and try the matching exercise.</p><a href="cases.html">Browse the cases ↗</a></div>
+    <div><h3>Reproduce a recovery</h3><p>Run the 16-candidate search in Python, restart the worker, compare saved runs and export a recovery brief.</p><a href="../recovery_lab.ipynb" download>Download the notebook ↓</a> <a href="https://github.com/Amyvdev1/blackout-kiroween#inspect-your-own-run">Read the CLI instructions ↗</a></div>
+  </div>
+  <noscript><p><a href="answers.html">Evidence desk</a> · <a href="verify.html">Historical exercise</a> · <a href="index.html">Payment recovery</a> · <a href="server.html">Server restore</a> · <a href="incident.html">Shipment incidents</a></p></noscript>
+</section>
 <section class="story" aria-labelledby="story-title">
   <div class="story-heading"><div><span class="section-index">01—03 / Follow the effect</span><h2 id="story-title">Restoration is only the beginning.</h2></div><p>A recovery has three parts. The last one is where intentions become observable effects.</p></div>
   <div class="story-cards">
@@ -702,6 +707,7 @@ window.addEventListener("hashchange", () => {
   if (["inspect","predict","compare","live"].includes(target) && mode.value !== target) {
     mode.value = target;
     mode.dispatchEvent(new Event("change", {bubbles:true}));
+    document.getElementById(target)?.scrollIntoView({block:"start"});
   }
 });
 showMode();
