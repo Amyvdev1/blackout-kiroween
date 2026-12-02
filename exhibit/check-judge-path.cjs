@@ -55,7 +55,10 @@ async function sweep(page, base, checkExternal) {
     let url = new URL(href, base);
     if (!["http:", "https:"].includes(url.protocol)) continue;
     const pagesPrefix = "/blackout-kiroween/";
-    if (url.hostname === "amyvdev1.github.io" && url.pathname.startsWith(pagesPrefix)) {
+    const sourcePrefix = "/Amyvdev1/blackout-kiroween/blob/main/";
+    if (url.hostname === "github.com" && url.pathname.startsWith(sourcePrefix)) {
+      url = new URL(url.pathname.slice(sourcePrefix.length), root);
+    } else if (url.hostname === "amyvdev1.github.io" && url.pathname.startsWith(pagesPrefix)) {
       url = new URL(url.pathname.slice(pagesPrefix.length) + url.search, root);
     } else if (["localhost", "127.0.0.1"].includes(url.hostname)) {
       url = new URL(url.pathname + url.search, root);
@@ -113,6 +116,17 @@ async function check(browser, address, width) {
     assert.match(await page.locator("#decision-why").innerText(), /Missing evidence: a decision on application DEMO-017/);
     assert.equal(await page.locator("#wording").inputValue(), "approved");
     assert.match(await page.locator("#records").innerText(), /SIM-[0-9A-F]+/);
+    if (width === 390) {
+      await page.evaluate(() => document.fonts.ready);
+      const visible = await page.locator("#correction li").evaluateAll(items => {
+        const headerBottom = document.querySelector(".mast").getBoundingClientRect().bottom;
+        return items.map(item => {
+          const bounds = item.getBoundingClientRect();
+          return bounds.top >= Math.max(0, headerBottom) && bounds.bottom <= innerHeight;
+        });
+      });
+      assert.deepEqual(visible, [true, true, true], "All three findings and their evidence links fit after the decision");
+    }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.deepEqual(errors, []);
     console.log(width + "px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.");

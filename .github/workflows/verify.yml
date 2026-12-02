@@ -10,9 +10,9 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    name: ${{ matrix.os }} Â· Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -52,20 +52,20 @@ jobs:
         run: python comparison/check_server_preflight.py
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
-      # Browser checks (FV-1..FV-6, R-…): Linux only. Playwright is a development-only
+      # Browser checks (FV-1..FV-6, R-â€¦): Linux only. Playwright is a development-only
       # dependency, installed outside the repository so nothing is added to the project.
       - name: Install Playwright with Chromium
         if: runner.os == 'Linux'
         run: |
-          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.65.2
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.65.2 @axe-core/playwright@4.14.1
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Show the case briefing before the first control on every exercise
+      - name: Run the complete independent review including browser and accessibility checks
         if: runner.os == 'Linux'
-        run: node exhibit/check-first-visit.cjs
-      - name: Verify the Helene verifier in a browser
-        if: runner.os == 'Linux'
-        run: node exhibit/check-verify-ui.cjs
-      - name: Explain every rejected and incomplete plan from engine reasons
-        if: runner.os == 'Linux'
-        run: node exhibit/check-plan-explanations.cjs
+        run: python review/run_checks.py
+      - name: Save the review transcript
+        if: always() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-check-output
+          path: review/check-output.txt

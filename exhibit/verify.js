@@ -125,7 +125,13 @@
     field("findings").setAttribute("aria-busy", "false");
     field("findings").hidden = false;
     field("replay").textContent = result.intake.status === "received" ? "Replay without a receipt →" : "Replay with a matching receipt →";
-    if (focus) field("findings-title").focus();
+    if (focus) {
+      const heading = field("findings-title");
+      heading.focus();
+      if (window.matchMedia("(max-width: 680px)").matches) {
+        heading.scrollIntoView({block: "start", behavior: "instant"});
+      }
+    }
   }
 
   async function run(focus = false) {

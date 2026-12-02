@@ -44,15 +44,27 @@ async function verify(){
     await page.locator("#answer-input").fill("A different answer.");assert.equal(await page.locator("#report").isVisible(),false);
     await page.getByRole("button",{name:"Reset"}).click();await page.locator("#sources>summary").click();
     await page.getByText("Find a public reference",{exact:true}).click();
+    const endpoint = "https://en.wikipedia.org/w/api.php?**";
+    const live = process.argv.includes("--live-wikipedia");
+    if (!live) {
+      await page.route(endpoint, route => {
+        const query = new URL(route.request().url()).searchParams;
+        assert.equal(query.get("gsrsearch"), "moons of Mars");
+        return route.fulfill({json:{query:{pages:[{title:"Test reference", index:1,
+          extract:"Fixture excerpt for the reference attachment test.", revisions:[{revid:12345}]}]}}});
+      });
+    }
     await page.locator("#topic").fill("moons of Mars");await page.locator("#lookup").click();
     await page.locator("#references summary").first().waitFor({timeout:20000});
     await page.locator("#references summary").first().click();
     await page.getByRole("button",{name:"Attach this reference"}).first().click();
-    assert.match(await page.locator("#attached a").first().getAttribute("href"),/oldid=\d+/);
-    await page.route("**/w/api.php?**",route=>route.abort());await page.locator("#lookup").click();
+    const attached = await page.locator("#attached a").first().getAttribute("href");
+    assert.match(attached,/oldid=\d+/);
+    if (!live) assert.equal(attached, "https://en.wikipedia.org/w/index.php?oldid=12345");
+    await page.route(endpoint,route=>route.abort());await page.locator("#lookup").click();
     await page.getByText("Search unavailable.",{exact:false}).waitFor();
     assert.equal(await page.locator("#source-count").innerText(),"(1)");
-    assert.deepEqual(errors,[]);console.log("Local browser review passed including links, 4 widths, stale results, both worked examples, original source removal, custom inputs, human decision, export, live Wikipedia revision and offline failure.");
+    assert.deepEqual(errors,[]);console.log("Browser review passed including reference attachment (" + (live ? "live Wikipedia" : "fixture revision") + "), offline failure and preservation of the attached source.");
   }finally{await browser.close();}
 }
 verify().catch(e=>{console.error(e);process.exitCode=1;});
