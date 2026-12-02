@@ -34,33 +34,20 @@
 @media(max-width:900px){.server-workspace .layout{display:block}.server-workspace #server-form{margin-bottom:18px}}
 @media(max-width:440px){.server-workspace .history{padding:18px 14px}.server-workspace .hero h1{font-size:2rem}}
 </style>
+<link rel="stylesheet" href="studio.css">
 <script defer src="vendor/sql-asm.js"></script>
 <script defer src="server-engine.js"></script>
 <script defer src="server-ui.js"></script>
 <script src="cinematic.js" defer></script>
 </head>
-<body>
+<body class="lab-page">
 <a class="skip-link" href="#server-workspace">Skip to server recovery workspace</a>
-<aside class="app-sidebar" aria-label="BLACKOUT workspace navigation">
-  <div><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div><p class="sidebar-subtitle">Recovery decision workspace</p></div>
-  <p class="nav-label">Workspace</p>
-  <nav class="app-nav" aria-label="Recovery modes">
-    <a class="nav-button" href="answers.html">Evidence desk ↗</a><a class="nav-button" href="cases.html">Real cases ↗</a>
-    <a class="nav-button" href="index.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-    <a class="nav-button" href="index.html#predict"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-    <a class="nav-button" href="index.html#compare"><span class="nav-icon" aria-hidden="true">⇄</span><span>Compare plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-    <a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span><span>Fresh recovery</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-    <a class="nav-button" href="server.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span><span>Server recovery lab</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-    <a class="nav-button" href="incident.html"><span class="nav-icon" aria-hidden="true">◎</span><span>Incident desk</span><span class="nav-chevron" aria-hidden="true">›</span></a>
-  </nav>
-  <p class="nav-label">Resources</p>
-  <div class="resource-links"><a href="evidence.json"><span aria-hidden="true">↓</span> Recorded JSON</a><a href="crash-evidence.json"><span aria-hidden="true">↓</span> Crash evidence</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb"><span aria-hidden="true">↗</span> Python recovery lab</a><a href="index.html#evidence-heading"><span aria-hidden="true">?</span> Evidence guide</a></div>
-  <div class="sidebar-foot"><strong>Synthetic lab</strong>Local simulations only.<br>No real payments or infrastructure.</div>
-</aside>
+<header class="mast"><div class="bar"><a class="brand" href="index.html" aria-label="BLACKOUT home"><span class="mark" aria-hidden="true"></span>BLACKOUT</a><nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a></nav></div></header>
 <main class="app-main server-workspace">
 <header class="app-topbar"><div class="breadcrumb"><span>BLACKOUT</span><span>/</span><strong>Server recovery lab</strong></div><span class="topbar-tag">Synthetic recovery lab</span></header>
 <div class="hero"><div class="hero-copy"><div class="kicker">Verify the image. Bind the approval.</div><h1>Can this server <span>reopen?</span></h1>
 <p class="intro">Transfer T-47 authorized $93.17 for Harbor Studio. Restore a backup into a fresh SQLite database and check who actually received the payment.</p>
+<a class="challenge-start" href="#server-workspace">Choose a backup ↓</a>
 </div><aside class="hero-aside" aria-label="Conceptual recovery artwork"><figure class="hero-art"><img src="assets/art/blackout-obsidian-core.webp" alt="" width="832" height="1040"><figcaption>Concept art, not evidence</figcaption></figure></aside></div>
 <div class="provenance" aria-label="Evidence scope"><span class="record-label">Fresh browser execution</span><span>Browser SQLite · Synthetic server data</span><span class="boundary">Local simulation · Not production infrastructure</span></div>
 <noscript><p>Enable JavaScript to use this lab, or run <code>python -m scenarios.server_restore</code> in the repository.</p></noscript>
@@ -96,4 +83,13 @@
 <p class="controls"><a href="server-http-evidence.json">Read the HTTP server run (JSON)</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb#scrollTo=server-restore">Run the server drill in Colab</a></p>
 </section>
 <footer><span>BLACKOUT / LOCAL RECOVERY SIMULATION</span><a href="index.html#live">Back to payment recovery</a></footer>
+<footer class="lab-links"><nav class="app-nav" aria-label="Recovery modes">
+    <a class="nav-button" href="answers.html">Evidence desk ↗</a><a class="nav-button" href="cases.html">Real cases ↗</a>
+    <a class="nav-button" href="index.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#predict"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#compare"><span class="nav-icon" aria-hidden="true">⇄</span><span>Compare plans</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span><span>Fresh recovery</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="server.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span><span>Server recovery lab</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+    <a class="nav-button" href="incident.html"><span class="nav-icon" aria-hidden="true">◎</span><span>Incident desk</span><span class="nav-chevron" aria-hidden="true">›</span></a>
+  </nav><div class="resource-links"><a href="evidence.json"><span aria-hidden="true">↓</span> Recorded JSON</a><a href="crash-evidence.json"><span aria-hidden="true">↓</span> Crash evidence</a><a href="https://colab.research.google.com/github/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb"><span aria-hidden="true">↗</span> Python recovery lab</a><a href="index.html#evidence-heading"><span aria-hidden="true">?</span> Evidence guide</a></div></footer>
 </main></body></html>

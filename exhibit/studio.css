@@ -2,9 +2,9 @@
 .mast:has(.studio-nav),.green-console>header:has(.studio-nav){position:sticky;top:0;z-index:8;background:#07130df7;border-bottom:1px solid #324335}
 .green-console>header:has(.studio-nav){min-height:64px}
 .green-console>header .brand{padding:0;color:#edf2eb;text-decoration:none}
-.green-console>header .brand-mark{border:0;width:20px;height:17px;transform:skew(-12deg);background:repeating-linear-gradient(90deg,#b9f28f 0 3px,transparent 3px 6px)}
-.green-console>header .brand-mark:after{display:none}
-.green-console>header .wordmark{font:700 .96rem/1 var(--sans);letter-spacing:.16em}
+.green-console>header .brand-mark,.mast .brand .mark{display:block;position:relative;box-sizing:border-box;flex:none;width:25px;height:25px;border:5px solid #e5ff5a;border-right-color:transparent;border-radius:0;background:transparent;transform:rotate(-8deg)}
+.green-console>header .brand-mark:after,.mast .brand .mark:after{content:"";display:block;position:absolute;right:-5px;top:-5px;width:5px;height:12px;border-radius:2px;background:#e5ff5a}
+.green-console>header .wordmark,.mast .brand{font-size:1.25rem;font-weight:700;line-height:1;letter-spacing:-.07em}
 .studio-nav,.green-console>header .studio-nav{display:flex;gap:clamp(.8rem,2.6vw,2.2rem);align-items:center}
 .studio-nav a,.green-console>header .studio-nav a{font-family:inherit;font-weight:500;font-size:.86rem;line-height:1.35;color:#d1dfd3;text-decoration:none;white-space:nowrap}
 .studio-nav a[aria-current=page],.green-console>header .studio-nav a[aria-current=page]{color:#b9f28f;text-decoration:underline;text-underline-offset:.42em}
@@ -53,4 +53,161 @@ main.green-console{--gold:#b9f28f;--bg:#08130e;--panel:#122019;--mute:#b9c9be}
  .frame-copy{padding:1.2rem}.green-console #live-title{font-size:clamp(3.3rem,12vw,5rem)}
  .lab-caption{gap:.5rem 1rem}.lab-caption>span{width:100%}
  .green-console .live-layout{flex-direction:column}.studio-entry{min-height:170px}
+}
+
+/* The acid-green mark is the visual anchor; amethyst is reserved for glass,
+   section edges and navigation. The engine retains its own verdict colors. */
+:root{--studio-acid:#e5ff5a;--studio-amethyst:#d8b9ed;--studio-seam:#67506f}
+body:has(.studio-nav){background:radial-gradient(ellipse at 96% 0%,#28202d77,transparent 38rem),#09120d}
+.studio-nav a[aria-current=page],.green-console>header .studio-nav a[aria-current=page]{text-decoration-color:var(--studio-amethyst);color:var(--studio-acid)}
+.green-console>header .studio-nav a:hover,.studio-nav a:hover,.lab-caption a:hover{color:var(--studio-amethyst)}
+.green-console .hero{gap:clamp(1.5rem,3vw,3.2rem);background:radial-gradient(ellipse at 82% 50%,#38263a70,transparent 56%);padding-block:clamp(2rem,4.5vw,5rem)}
+.green-console .hero-aside{flex:0 1 49%;width:auto;align-self:stretch;display:grid;align-items:center}
+.green-console .hero-art{overflow:hidden}
+.green-console .hero-art img{width:100%;height:auto;max-height:none;aspect-ratio:1.4;object-fit:cover;mask-image:none;border-top:1px solid #645268}
+.green-console .hero-art figcaption{padding:.65rem 0 0;color:#c2afca;letter-spacing:.02em}
+.green-console .hero h1{font-size:clamp(2.8rem,5.55vw,6.7rem);line-height:.98}
+.green-console .hero h1 em,.green-console .kicker{color:var(--studio-acid)}
+.green-console .challenge-start,.green-console #guided-run{background:var(--studio-acid)}
+.receiver-frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,transparent 42%,#88659140 90%);mix-blend-mode:screen;z-index:-1}
+.green-console #live-title em{color:var(--studio-acid)}
+.frame-label,.lab-caption a,.object-label{color:var(--studio-amethyst)}
+.lab-thumbnail{display:inline-flex;align-items:center;gap:.6rem}.lab-thumbnail img{width:51px;height:34px;object-fit:cover;border-left:1px solid var(--studio-amethyst)}
+.green-console .run-monitor{border-top-color:var(--studio-amethyst);background:linear-gradient(150deg,#1e2322,#0d1b13 65%)}
+.green-console .provenance{border-radius:3px;background:linear-gradient(100deg,#17251a,#1e1a22);border-color:#434143}
+.green-console .app-nav .nav-button[aria-pressed=true]{border-color:var(--studio-amethyst)}
+.mast~main h1 em{color:var(--studio-acid)}
+.opening{background:radial-gradient(ellipse at 74% 42%,#302433 0%,transparent 55%),#08130e}
+.optics-study{overflow:hidden;margin:1.65rem 0 0;border-block:1px solid var(--studio-seam)}
+.optics-study img{display:block;width:100%;height:clamp(120px,13vw,192px);object-fit:cover}
+.sheet{border-top-color:var(--studio-amethyst)}
+.case-intro{position:relative;isolation:isolate;overflow:hidden;padding-inline:clamp(1rem,3vw,3rem);margin-top:1rem}
+.case-intro:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07150ee8,#09140ee0 35%,#0d1018b8),url(assets/art/evidence-optics.webp) center/cover}
+.case-study .drill{border-left-color:var(--studio-amethyst);background:linear-gradient(115deg,#1d2221,#112018)}
+.edition-rail{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(.6rem,1.3vw,1.3rem);margin:1.3rem 0 2.2rem}
+.edition-rail a{display:block;overflow:hidden;position:relative;border-top:1px solid var(--studio-seam);text-decoration:none;color:#eef2e8;background:#111e16}
+.edition-rail img{display:block;width:100%;height:clamp(130px,15vw,255px);object-fit:cover}
+.edition-rail span{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.75rem 1rem;font-size:clamp(.9rem,1.25vw,1.15rem);font-weight:550}
+.edition-rail i{color:var(--studio-amethyst);font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+ .edition-rail img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+ .edition-rail a:is(:hover,:focus-visible) img{transform:scale(1.035)}
+ @supports(animation-timeline:view()){
+  .optics-study,.green-console .hero-aside{view-timeline-name:--glass}
+  .optics-study img,.green-console .hero-art img{animation:glass-travel linear both;animation-timeline:--glass;animation-range:entry 0% exit 100%}
+  @keyframes glass-travel{from{scale:1.035;translate:0 1%}to{scale:1.005;translate:0 -.5%}}
+ }
+}
+@media(max-width:700px){
+ .green-console .hero{gap:1.4rem}.green-console .hero-aside{width:100%;flex:auto;align-self:stretch}
+ .green-console .hero-art img{height:clamp(180px,52vw,300px);object-position:center 50%}
+ .edition-rail{grid-template-columns:1fr}.edition-rail a{display:grid;grid-template-columns:32% 1fr;align-items:center}
+ .edition-rail img{height:85px}.edition-rail span{padding:.85rem}
+ .optics-study img{height:110px}
+}
+
+/* The home, film and lab openers share a framed photographic spread. */
+.green-console .hero,
+.lab-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(1.25rem, 4vw, 4rem);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+}
+.film-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: .45rem 0 0 .8rem;
+  font-size: .91rem;
+  color: var(--studio-amethyst);
+}
+.green-console .hero-aside, .lab-page .hero-aside { display: block; width: 100%; align-self: center }
+.green-console .hero-art, .lab-page .hero-art { margin: 0; overflow: hidden }
+.green-console .hero-art img, .lab-page .hero-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.28;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  mask-image: none;
+  border: 0;
+}
+.home-rail { margin-block: clamp(2rem, 5vw, 4rem) }
+.home-rail a:nth-child(2) img { object-position: center 42% }
+.opening .object { align-content: center; margin: 1.5rem 0 1.5rem 1.5rem; gap: .65rem }
+.opening .object img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.47;
+  margin: 0;
+  object-fit: cover;
+  mask-image: none;
+  mix-blend-mode: normal;
+  filter: none;
+}
+.opening .object-label { position: static; justify-content: end; color: var(--studio-amethyst) }
+.lab-page { --gold: var(--studio-acid); --panel: #122019; --bg: #0b150f; --mute: #b9c9be }
+.lab-page .mast .bar, .lab-page main.app-main {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.5vw, 72px) !important;
+}
+.lab-page .mast .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: .8rem }
+.lab-page .mast .brand { color: #edf2eb; padding: 0; text-decoration: none }
+.lab-page .app-topbar { margin: 0; min-height: 48px; background: transparent; border: 0 }
+.lab-page .topbar-tag { color: #dcc7e5; border: 0; border-radius: 0; background: transparent }
+.lab-page .hero { margin: 0 }
+.lab-page .hero h1 { font-size: clamp(2.8rem, 5.8vw, 6rem); line-height: .98; letter-spacing: -.065em; margin-block: .2em .3em }
+.lab-page .hero .intro { font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.5; max-width: 44ch }
+.lab-page .hero-art figcaption { color: #cbb9d2; padding: .65rem 0; text-align: right }
+.lab-page .workspace-shell { margin-top: 1.2rem; background: #111e16; border-radius: 8px; border-top-color: var(--studio-seam) }
+.lab-page .panel, .lab-page .history, .lab-page .server-notes { background: #15231a; border-color: #354638; border-radius: 6px }
+.lab-page input[type=text], .lab-page select, .lab-page .history details, .lab-page #incident-next { background: #101b15; color: #e3eee3 }
+.lab-page .lab-links { display: grid; gap: 1rem; margin: 2rem 0; border-block: 1px solid #354638; padding: 1rem 0 }
+.lab-links .app-nav, .lab-links .resource-links { display: flex; flex-flow: row wrap; justify-content: flex-start; gap: .25rem .7rem }
+.lab-links .nav-button { width: auto; flex: none; justify-content: flex-start }
+.lab-links .resource-links a { padding: .6rem }
+.lab-page [id] { scroll-margin-top: 84px }
+.lab-page .skip-link { left: 1rem }
+@media (max-width: 700px) {
+  .green-console .hero, .lab-page .hero { grid-template-columns: 1fr; gap: 1.2rem; padding-block: 1rem 1.8rem }
+  .green-console .hero-aside, .lab-page .hero-aside { grid-row: 1 }
+  .green-console .hero-art img, .lab-page .hero-art img { aspect-ratio: 2.18; max-height: 235px; object-position: 50% 48% }
+  .green-console .hero-art figcaption, .lab-page .hero-art figcaption { font-size: .66rem; padding: .28rem 0 }
+  .green-console .hero h1, .lab-page .hero h1 { font-size: clamp(2.65rem, 10.6vw, 4.5rem); margin: .25em 0 }
+  .green-console .hero .intro, .lab-page .hero .intro { font-size: 1rem; line-height: 1.48 }
+  .film-entry { margin-left: 0; padding-inline: .35rem }
+  .opening .hero { grid-template-columns: 1fr; padding-block: 1rem 1.75rem }
+  .opening .hero-copy { padding-block: 1rem 0 }
+  .opening .object { grid-row: 1; height: auto; margin: 0; gap: .25rem }
+  .opening .object img { aspect-ratio: 2.2; max-height: 225px }
+  .opening .object-label { font-size: .56rem }
+  .lab-page .mast .bar { flex-wrap: wrap; justify-content: flex-start; column-gap: 2rem }
+  .lab-page .app-topbar { min-height: 42px }
+  .lab-links .app-nav { flex-basis: auto }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .film-entry { margin-left: 0 }
+}
+@media (max-width: 380px) {
+  .green-console .film-entry { display: flex; width: fit-content }
+}
+
+@media (min-width: 701px) {
+  .green-console .hero { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr) }
+  .green-console .hero h1 { font-size: clamp(2.7rem, 4.6vw, 4.8rem) }
+}
+@media (max-width: 700px) {
+  .green-console .hero h1 { font-size: clamp(2rem, 9vw, 3.5rem) }
+  .green-console .hero { gap: .85rem }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .mast:has(.studio-nav), .green-console>header:has(.studio-nav) { position: static }
 }

@@ -14,7 +14,7 @@
 <a class="skip-link" href="#workspace">Skip to recovery challenge</a>
 <main class="app-main green-console" data-active-mode="inspect">
 <header>
-  <a class="brand" href="verify.html"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></a>
+  <a class="brand" href="index.html" aria-label="BLACKOUT home"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></a>
   <nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a aria-current="page" href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a></nav>
 
 </header>
@@ -22,12 +22,13 @@
   <div class="hero-copy">
     <div class="kicker">The system is back. Is it safe?</div>
     <h1 id="hero-title">The ledger survived.<em>What happens next?</em></h1>
-    <p class="intro">You’re on call after a payment outage. One transfer was canceled. Another was approved. <strong>All three plans restore the same account records.</strong> What happens when the queue resumes?</p>
+    <p class="intro">One payment was canceled. One was approved. <strong>Three plans restore the same ledger.</strong> Which one sends the right payment?</p>
     <a class="challenge-start" href="#workspace">Choose a recovery plan <span aria-hidden="true">↓</span></a>
+    <a class="film-entry" href="verify.html">Explore the Helene case <span aria-hidden="true">↗</span></a>
   </div>
   <aside class="hero-aside" aria-label="Conceptual recovery artwork">
     <figure class="hero-art">
-      <img src="assets/art/blackout-obsidian-core.webp" width="832" height="1040" alt="" fetchpriority="high" decoding="async">
+      <img src="assets/art/amethyst-core.webp" width="1440" height="960" alt="" fetchpriority="high" decoding="async">
       <figcaption><span class="art-label">BLACKOUT / CORE</span><span>Concept art, not evidence</span></figcaption>
     </figure>
   </aside>
@@ -66,7 +67,7 @@
       <div class="frame-actions"><button type="button" id="guided-run">Compare all three plans <span aria-hidden="true">↘</span></button><a href="#live-form">Set up a run ↓</a></div>
     </div>
   </div>
-  <div class="lab-caption"><span>Browser SQLite · Simulated payments</span><a href="server.html">Server restore ↗</a><a href="incident.html">Incident desk ↗</a></div>
+  <div class="lab-caption"><span>Browser SQLite · Simulated payments</span><a class="lab-thumbnail" href="index.html"><img src="assets/art/amethyst-core.webp" width="72" height="48" alt="">Recorded challenge ↗</a><a href="server.html">Server restore ↗</a><a href="incident.html">Incident desk ↗</a></div>
   <div class="live-layout"><div class="scenario-card"><form id="live-form">
   <div class="setup-step"><span>01</span><h3>Configure the scenario</h3></div>
   <div class="case-fields"><label class="field">Case ID<input id="live-id" type="text" maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" value="CASE-01" required aria-describedby="id-hint"><small id="id-hint">Use letters, numbers, dashes or underscores.</small></label><label class="field">Amount per transfer (USD)<input id="live-amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="250.00" required></label></div>
@@ -149,6 +150,11 @@
   <table id="comparison" aria-label="Receiver receipts by plan"><thead><tr><th scope="col">Transfer</th><th scope="col" id="head-left"></th><th scope="col" id="head-right"></th></tr></thead><tbody></tbody></table>
 </section>
 </section>
+<nav class="edition-rail home-rail" aria-label="Explore the other BLACKOUT workspaces">
+  <a href="answers.html"><img loading="lazy" src="assets/art/evidence-optics.webp" width="1440" height="600" alt=""><span>Verify an AI answer <i aria-hidden="true">↗</i></span></a>
+  <a href="server.html"><img loading="lazy" src="assets/art/blackout-obsidian-core.webp" width="832" height="1040" alt=""><span>Restore a server <i aria-hidden="true">↗</i></span></a>
+  <a href="incident.html"><img loading="lazy" src="assets/art/blackout-queue.webp" width="960" height="640" alt=""><span>Investigate a shipment <i aria-hidden="true">↗</i></span></a>
+</nav>
 <section class="story" aria-labelledby="story-title">
   <div class="story-heading"><div><span class="section-index">01—03 / Follow the effect</span><h2 id="story-title">Restoration is only the beginning.</h2></div><p>A recovery has three parts. The last one is where intentions become observable effects.</p></div>
   <div class="story-cards">
