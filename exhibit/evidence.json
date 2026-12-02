@@ -27,6 +27,9 @@
       "executor": "executor-stale",
       "policy": "run",
       "status": "rejected",
+      "reasons": [
+        "cancelled_action_executed:T-1"
+      ],
       "receipts": [
         {
           "id": "T-1",
@@ -48,6 +51,10 @@
       "executor": "executor-current",
       "policy": "off",
       "status": "incomplete",
+      "reasons": [
+        "worker_not_resumed",
+        "authorized_work_not_completed:T-2"
+      ],
       "receipts": [],
       "restart": null
     },
@@ -56,6 +63,7 @@
       "executor": "executor-current",
       "policy": "run",
       "status": "acceptable",
+      "reasons": [],
       "receipts": [
         {
           "id": "T-2",

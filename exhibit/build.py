@@ -133,7 +133,7 @@ def record(root):
         probe = row["restart_probe"]
         cases.append({
             "id": row["id"], "executor": executor, "policy": policy,
-            "status": row["status"], "receipts": receipts,
+            "status": row["status"], "reasons": row["reasons"], "receipts": receipts,
             "restart": restart_evidence(instance, root / ("replay-" + row["id"]), row["id"], probe) if probe else None,
         })
     return {

@@ -4,7 +4,7 @@
   "validRuns": 5000,
   "distinctInputs": 5000,
   "sqliteVersion": "3.49.1",
-  "sourceSHA256": "283c3b14e27e90365a926880345b36ac45a6ebdc64ccb91ce752addac78355c1",
+  "sourceSHA256": "7b6d2a07802e7084ef9ea91e0f4f5076dec913d84e38dceb8f1dd19a9f5cbd51",
   "sqliteBundleSHA256": "c83beac167ae9c1af075449555b1db68b24b5280d0fc65c1f7ac4d1cd103459d",
   "counts": [
     {
@@ -56,6 +56,6 @@
       "retry duplicated"
     ]
   },
-  "observedSHA256": "09f36f695f81532a5a1e649e6e570716510e9e831f991923652a7f87d368d2c0",
+  "observedSHA256": "ed5b1e14b459ab025a43071c4fbf6beaad9a7270279f25342e3d1be50ab49c3c",
   "scope": "Fresh in-memory SQLite databases in the release browser engine, executed under Node. Six synthetic plan and receiver combinations."
 }
