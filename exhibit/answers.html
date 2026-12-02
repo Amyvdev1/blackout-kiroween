@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BLACKOUT — Verify an AI answer</title>
+  <meta name="description" content="Review an AI answer one claim at a time. Compare sources, check calculations, and record what the evidence supports.">
+  <link rel="stylesheet" href="verify.css"><link rel="stylesheet" href="answers.css">
+  <script defer src="answer-checks.js"></script><script defer src="answers.js"></script>
+</head>
+<body>
+<a class="skip" href="#answer-input">Skip to answer</a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="verify.html"><span class="mark" aria-hidden="true"></span>BLACKOUT</a><nav aria-label="Main"><a href="verify.html">Helene case film</a><a href="index.html">Recovery labs ↗</a></nav></div></header>
+<main class="wrap">
+  <section class="studio" aria-labelledby="heading">
+    <div class="intro"><p class="kicker"><span></span> Verify an AI answer</p>
+      <h1 id="heading">Can I<br><em>trust this?</em></h1>
+      <p class="deck">One answer can get the price right and the entry rules wrong. Check each claim before you act.</p>
+      <div class="examples"><p>Try a worked example</p><button type="button" data-example="zoo">A day at the zoo ↗</button><button type="button" data-example="mars">Moons of Mars ↗</button></div>
+    </div>
+    <form id="review-form" class="sheet">
+      <label for="answer-input">The AI answer</label>
+      <textarea id="answer-input" rows="5" maxlength="10000" required placeholder="Paste an answer here. Put separate claims on separate lines if you like."></textarea>
+      <details id="sources"><summary>Attach sources <span id="source-count">(0)</span></summary>
+        <div id="attached"></div>
+        <label for="passage">Source passage</label><textarea id="passage" rows="3" maxlength="8000" placeholder="Paste the paragraph in context"></textarea>
+        <label for="source-link">Source URL or document name</label><input id="source-link" maxlength="1000" placeholder="Publisher link, document title or receipt ID">
+        <button type="button" id="attach" class="quiet">Attach passage</button>
+        <details><summary>Find a public reference</summary><label for="topic">Topic to send to English Wikipedia</label><input id="topic" maxlength="180" placeholder="e.g. Moons of Mars">
+          <button type="button" class="quiet" id="lookup">Search Wikipedia</button><p id="lookup-status" role="status"></p><div id="references"></div>
+        </details>
+      </details>
+      <p id="message" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Review claims ↓</button><button class="quiet" type="button" id="clear">Reset</button></div>
+      <p class="privacy">Your answer stays in this browser tab. An optional Wikipedia search sends only the topic you enter.</p>
+    </form>
+  </section>
+  <noscript>This verifier requires JavaScript.</noscript>
+  <section id="report" hidden aria-labelledby="report-heading">
+    <div class="section-head"><h2 id="report-heading" tabindex="-1">What holds up?</h2><button class="quiet" type="button" id="export">Download review ↓</button></div>
+    <p id="totals" aria-live="polite"></p><div id="claims"></div>
+  </section>
+  <footer><p>BLACKOUT · Evidence desk</p><a href="verify.html">Replay the historical Helene case ↗</a></footer>
+</main>
+</body></html>
