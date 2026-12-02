@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const context = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     const page = await context.newPage();
@@ -118,7 +118,7 @@ async function main() {
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id),'server-workspace');
     assert.equal(await page.getByRole('heading',{level:1}).count(),1);
-    assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'⌘\nServer recovery lab\n›');
+    assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'âŒ˜\nServer recovery lab\nâ€º');
     for (const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:1000});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server overflow at '+width);

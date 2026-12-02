@@ -89,6 +89,9 @@ async function offlinePage(browser, blocked = new Set()) {
   await page.route("**/*", async route => {
     const target = new URL(route.request().url());
     assert.equal(target.origin, new URL(entry).origin);
+    if (target.pathname === "/judge/orientation.css") {
+      return route.fulfill({path: path.join(__dirname, "../judge/orientation.css"), contentType: "text/css"});
+    }
     assert.ok(target.pathname.startsWith("/exhibit/"));
     const filename = target.pathname.slice("/exhibit/".length);
     const fullPath = path.resolve(__dirname, filename);

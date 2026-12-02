@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const context = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     const page = await context.newPage();
@@ -36,7 +36,7 @@ async function main() {
     assert.equal(await page.locator('#verification-state').innerText(),'Not verified');
     assert.ok(await page.locator('#observed').isHidden());
     assert.ok(await page.locator('#restart-proof').isHidden());
-    assert.equal(await page.locator('#queue-caption').innerText(),'Later snapshot · worker on');
+    assert.equal(await page.locator('#queue-caption').innerText(),'Later snapshot Â· worker on');
     let scanCount = 0;
     let layoutCount = 0;
     for (const mode of ['inspect','predict','compare','live']) {
@@ -63,7 +63,7 @@ async function main() {
     await page.locator('#run-live').click();
     await page.locator('#live-result').waitFor({state:'visible'});
     assert.equal(await page.locator('#live-result').getAttribute('data-verdict'),'accepted');
-    assert.match(await page.locator('#live-proof').innerText(), /0 → 1 → 1 → 1/);
+    assert.match(await page.locator('#live-proof').innerText(), /0 â†’ 1 â†’ 1 â†’ 1/);
     const acceptedScan = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
     assert.deepEqual(acceptedScan.violations.map(v=>v.id),[],'fresh accepted accessibility violations');
     scanCount++;

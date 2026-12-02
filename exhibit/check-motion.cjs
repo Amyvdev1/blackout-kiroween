@@ -4,7 +4,7 @@ const {chromium} = require('playwright');
 const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 (async()=>{
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
     const page=await context.newPage();

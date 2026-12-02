@@ -9,7 +9,7 @@
 .studio-nav a,.green-console>header .studio-nav a{font-family:inherit;font-weight:500;font-size:.86rem;line-height:1.35;color:#d1dfd3;text-decoration:none;white-space:nowrap}
 .studio-nav a[aria-current=page],.green-console>header .studio-nav a[aria-current=page]{color:#b9f28f;text-decoration:underline;text-underline-offset:.42em}
 main.green-console{--gold:#b9f28f;--bg:#08130e;--panel:#122019;--mute:#b9c9be}
-.green-console .workspace-shell{border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+.green-console .workspace-shell{border:0;border-radius:26px;background:none;box-shadow:none;padding:0}
 .green-console .workspace-shell>p:first-child{font-size:.79rem;margin:.8rem 0}
 .green-console .workspace-heading{padding:1rem 0;border-top:1px solid #304437}
 #live,#live-form,.green-console [tabindex="-1"],.studio-entry{scroll-margin-top:78px}
@@ -26,11 +26,11 @@ main.green-console{--gold:#b9f28f;--bg:#08130e;--panel:#122019;--mute:#b9c9be}
 .green-console #guided-run{background:#baef90;color:#102114;border:0;border-radius:3px;font:650 .95rem/1.2 var(--sans);padding:.92rem 1.1rem}
 #guided-run span{margin-left:.7rem}
 .lab-caption{padding:.95rem 0;margin-bottom:1.4rem;border-bottom:1px solid #304437}.lab-caption>span{margin-right:auto;color:#a9beb0}.lab-caption a{font-size:.85rem}
-.green-console .scenario-card,.green-console .run-monitor{border:0;border-top:2px solid #718e74;border-radius:0;background:#102219;padding:clamp(1rem,2.4vw,2rem);box-shadow:none}
+.green-console .scenario-card,.green-console .run-monitor{border:0;border-top:2px solid #718e74;border-radius:16px;background:#102219;padding:clamp(1rem,2.4vw,2rem);box-shadow:none}
 .green-console .run-monitor{background:#0c1c14;border-top-color:#b9f28f}
 .green-console .monitor-top strong{font-size:1.2rem}.green-console .monitor-state{border-radius:3px}
 .green-console .setup-step span{border:0;background:transparent;color:#a4c49f;font-size:.82rem}.green-console .setup-step h3{font-size:1.08rem}
-.green-console #live-form :is(select,input:not([type=checkbox])),.green-console #live-form button,.green-console .receiver-switch,.green-console .run-downloads a{border-radius:3px}
+.green-console #live-form :is(select,input:not([type=checkbox])),.green-console #live-form button,.green-console .receiver-switch,.green-console .run-downloads a{border-radius:12px}
 .green-console .live-idle{min-height:240px}.live-idle img{width:min(210px,75%);height:125px;object-fit:contain;mix-blend-mode:lighten}
 .green-console #review-recovery{background:#bbec94;color:#102114}
 .green-console .story,.green-console .details-rail{background:#0e1c14;border-radius:0}

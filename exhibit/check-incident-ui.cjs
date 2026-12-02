@@ -49,7 +49,7 @@ async function start(page, index, seed) {
 }
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   const errors = [];
   try {
     const page = await browser.newPage({viewport:{width:320,height:720},reducedMotion:"reduce"});
@@ -96,7 +96,7 @@ async function main() {
         const displayed = await find(page,selector).locator("dl > div, :scope > div").evaluateAll(nodes =>
           nodes.map(node => [node.querySelector("dt").textContent, node.querySelector("dd").textContent]));
         assert.ok(displayed.length >= 3);
-        for (const [label,value] of displayed) assert.ok(report.includes(label + " — " + value));
+        for (const [label,value] of displayed) assert.ok(report.includes(label + " â€” " + value));
       }
       if (scenario === "partial") {
         assert.match(inspected["remaining-units"], /^1\b/);
