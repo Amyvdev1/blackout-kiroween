@@ -32,6 +32,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Reproduce the published exhibit
         run: python exhibit/build.py --check
+      - name: Verify household deadlines, intake receipts and evidence replay
+        run: node exhibit/check-intake.cjs
+      - name: Reproduce the intake commit boundary and read it back with an independent SQLite
+        run: node exhibit/experiment-intake-boundary.cjs
+      - name: Trace every persisted-intake requirement to a tagged assertion
+        run: node exhibit/check-spec-trace.cjs
       - name: Compare live browser SQLite decisions with the regenerated Python evidence
         run: node exhibit/check-live-parity.cjs
       - name: Reproduce 5000 input variations in the browser SQLite engine
@@ -46,3 +52,20 @@ jobs:
         run: python comparison/check_server_preflight.py
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
+      # Browser checks (FV-1..FV-6, R-…): Linux only. Playwright is a development-only
+      # dependency, installed outside the repository so nothing is added to the project.
+      - name: Install Playwright with Chromium
+        if: runner.os == 'Linux'
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.65.2
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Show the case briefing before the first control on every exercise
+        if: runner.os == 'Linux'
+        run: node exhibit/check-first-visit.cjs
+      - name: Verify the Helene verifier in a browser
+        if: runner.os == 'Linux'
+        run: node exhibit/check-verify-ui.cjs
+      - name: Explain every rejected and incomplete plan from engine reasons
+        if: runner.os == 'Linux'
+        run: node exhibit/check-plan-explanations.cjs

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify intake evidence and plan explanations",
+      "description": "When a spec, a check script, a verifier or intake file, the browser engine or the Python engine is saved, re-run the requirement trace, the intake regressions and the reason-code coverage.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])\\.kiro[\\\\/]specs[\\\\/].+$|(^|[\\\\/])exhibit[\\\\/](check-[^\\\\/]*\\.cjs|live-engine\\.js|verify[^\\\\/]*\\.js|[^\\\\/]*intake[^\\\\/]*)$|(^|[\\\\/])blackout[\\\\/]engine\\.py$",
+      "action": {"type": "command", "command": "node exhibit/check-spec-trace.cjs && node exhibit/check-intake.cjs && node exhibit/check-plan-explanations.cjs --no-browser"},
+      "timeout": 180
+    }
+  ]
+}

@@ -4,7 +4,7 @@
     {
       "name": "Verify BLACKOUT evidence",
       "description": "Reproduce the published exercise after a Kiro spec task completes.",
-      "trigger": "PostTaskExecution",
+      "trigger": "PostTaskExec",
       "action": {"type": "command", "command": "python exhibit/build.py --check"},
       "timeout": 180
     }
