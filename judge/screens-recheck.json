@@ -1,0 +1,7 @@
+[
+  {
+    "command": "node check-all-screens.cjs",
+    "exit": 0,
+    "output": "iphone: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\npixel: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\nlandscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\ndesktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed"
+  }
+]
