@@ -44,3 +44,15 @@ Fresh recovery settings are grouped into three steps beside an execution monitor
 Keep `workspace.css`, `software-ui.js`, `cinematic.js`, the existing vendor/assets, and all server-lab files alongside the pages. `node exhibit/check-workspace.cjs` adds shell synchronization, same-mode result preservation, genuine handler-error invalidation, monitor states, mobile navigation, responsive and rounded-style checks. `node exhibit/check-server-ui.cjs` covers the unchanged server workflow. All Node browser checks are optional development checks requiring Playwright/Chromium; none introduce a runtime package dependency.
 
 The workspace check additionally requires `@axe-core/playwright` for the server page's initial and completed-trace scans. It checks 20 unique mode/page-width combinations, including the new server page at 320, 390, 768 and 1440 pixels. Automated axe scans are not a claim of complete accessibility compliance.
+
+## Did it arrive? (verify.html)
+
+The historical Helene exercise reads its receiver from a real SQLite database that runs in the browser. Submit, interrupt before or after the COMMIT, serialize, close, reopen and query: the intake verdict comes only from that fresh read. The deadline comes from a separate, dated notice packet and never sees the receiver. A downloaded evidence file can be replayed from a fresh database, and a changed receipt reference, packet fingerprint or checksum is reported by name. All applicants and receipts are fictional.
+
+Keep the erify-*.js modules and endor/sql-asm.js beside the page. Reproduce from the project root:
+
+    node exhibit/check-intake.cjs              # engine regressions, Node only (also uses Python for an independent SQLite read)
+    node exhibit/check-verify-ui.cjs           # browser regressions; needs Playwright and Chrome or Edge (BLACKOUT_TEST_CHROME)
+    node exhibit/experiment-intake-boundary.cjs  # the commit-boundary experiment, read back by CPython's SQLite
+
+The requirements, design, recorded baseline and results are in .kiro/specs/persisted-intake/.
