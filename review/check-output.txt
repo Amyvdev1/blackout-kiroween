@@ -689,3 +689,213 @@ desktop: six pages, four recovery modes, film, findings, server trace, incident 
 ## Retry: node exhibit/check-motion.cjs | PASS
 Passed 13 loaded local images, the four hero/story images and nine lazy images, accessible kinetic headline, letter entrance and hover wave, bounded pointer parallax, three scroll reveals, four animated viewport widths and reduced-motion shutdown.
 
+
+# Four-gap independent verification: tests at e1a26e5 on runtime at 8f7a329
+
+## node exhibit/check-intake.cjs | PASS
+PASS  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the same timeout
+PASS  R-commit the verdict follows the stored bytes, not the control label
+PASS  R-match a receipt must match: other applicant, other draft, unreadable receiver
+PASS  R-retry retries, repeated checks and replays never create a second intake row
+PASS  R-approval received is not approved; wording alone changes neither deadline nor receipt
+PASS  R-program deadline acceptance matrix from the dated packet, including the March 12 wrong-program notice
+PASS  R-compat the 24 original preview combinations: 18 unchanged, 6 deliberately changed (March 6, household notice)
+PASS  R-nocounties a notice that names no counties establishes none, for any county; the program date stays visible
+PASS  R-county Buncombe stays supported after the March 7 extension, Wake stays unverified, wrong-program checks hold
+PASS  R-county coverage comes from dated notice data, never from a county name
+PASS  R-agree verdict, correction, export and replay agree on every coverage outcome
+PASS  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+PASS  R-stale only the newest run may render; an older run finishing late is discarded
+PASS  R-replay replay recomputes from fresh storage and exposes every tampered field
+PASS  R-retry replaying a saved file again and again always finds the same single persisted row
+PASS  R-program both official notice fixtures state April 7, yet the Public Assistance notice cannot establish the household deadline
+PASS  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are recomputed, never reused
+PASS  R-scope the dropdown fixture is gone and the scope labels are present
+PASS  validation: unsupported options and applications are refused
+PASS  hash: pure SHA-256 matches Node crypto on edge lengths and Unicode
+
+20 passed, 0 failed, 20 total
+
+## node exhibit/check-verify-ui.cjs | PASS
+PASS  R-commit the persisted row, not a dropdown, drives intake; the applicant sees the same timeout
+PASS  R-match a receipt for another applicant, or an unreachable receiver, leaves intake unconfirmed
+PASS  R-approval changing only received to approved leaves the deadline and the receipt alone
+PASS  R-program March 12: the Public Assistance notice cannot establish the household deadline; restoring the household notice does
+PASS  R-county a county absent from the governing notice makes coverage unverified without touching intake
+PASS  R-nocounties March 6: the notice names no counties, so the household deadline is unconfirmed for every county and the program date stays separate
+PASS  R-header the case header follows the selected county immediately, switches back, and resets
+PASS  R-replay download carries a checksum, and replay from a saved file matches or exposes each tampered field
+PASS  R-stale a superseded run that finishes late cannot render or re-enable the download
+PASS  R-stale reset works from the keyboard and discards a run still in flight
+PASS  R-stale every supported input invalidates the verdict and download, and a late older response cannot bring them back
+PASS  R-retry replaying again and again leaves the same single persisted row on the page
+PASS  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values, and the page keeps its own verdict
+PASS  if SQLite cannot start, intake stays unconfirmed and no receipt is invented
+PASS  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+PASS  R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible
+
+16 passed, 0 failed, 16 total
+
+## node exhibit/check-spec-trace.cjs | PASS
+tests: exhibit/check-intake.cjs, exhibit/check-verify-ui.cjs, exhibit/check-first-visit.cjs, exhibit/check-plan-explanations.cjs, tests/test_already_delivered.py
+
+.kiro/specs/already-delivered/requirements.md (10 IDs)
+COVERED REQ-1             2 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:47  test_zero_acceptable_candidates
+           tests/test_already_delivered.py:116  test_all_candidates_rejected_due_to_cancelled_receipt
+COVERED REQ-2             1 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:123  test_all_candidates_rejected_due_to_cancelled_receipt
+COVERED REQ-3             1 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:79  test_receipt_count_derived_from_persisted_candidate
+COVERED REQ-4             2 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:238  test_hash_is_refreshed_honestly
+           tests/test_already_delivered.py:257  test_hash_is_refreshed_honestly
+COVERED REQ-5             2 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:173  test_original_fixture_snapshots_unmodified
+           tests/test_already_delivered.py:179  test_original_fixture_snapshots_unmodified
+COVERED REQ-6             1 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:214  test_report_persisted_to_disk
+COVERED REQ-7             1 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:276  test_standard_library_only
+COVERED REQ-8             3 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:284  test_writes_only_inside_the_given_directory
+           tests/test_already_delivered.py:285  test_writes_only_inside_the_given_directory
+           tests/test_already_delivered.py:291  test_writes_only_inside_the_given_directory
+COVERED REQ-9             5 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:53  test_verdict_is_pass
+           tests/test_already_delivered.py:65  test_unrelated_rejections_do_not_pass_the_scenario
+           tests/test_already_delivered.py:70  test_cancelled_id_reported
+           tests/test_already_delivered.py:299  test_prints_one_compact_line
+           tests/test_already_delivered.py:300  test_prints_one_compact_line
+COVERED REQ-10            1 tagged assertion(s),  0 test name(s)
+           tests/test_already_delivered.py:313  test_core_engine_files_unchanged
+
+.kiro/specs/first-visit-clarity/requirements.md (6 IDs)
+COVERED FV-1              8 tagged assertion(s),  1 test name(s)
+           exhibit/check-plan-explanations.cjs:185  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:186  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:190  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:192  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:194  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:201  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:207  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:224  FV-1 the recorded challenge explains a rejected plan after the visitor decides
+COVERED FV-2              8 tagged assertion(s),  2 test name(s)
+           exhibit/check-plan-explanations.cjs:69  FV-2 explanations come from the engine's reasons and rows, so IDs, amounts and the prior r
+           exhibit/check-plan-explanations.cjs:71  FV-2 explanations come from the engine's reasons and rows, so IDs, amounts and the prior r
+           exhibit/check-plan-explanations.cjs:72  FV-2 explanations come from the engine's reasons and rows, so IDs, amounts and the prior r
+           exhibit/check-plan-explanations.cjs:78  FV-2 explanations come from the engine's reasons and rows, so IDs, amounts and the prior r
+           exhibit/check-plan-explanations.cjs:96  FV-2 recorded plans are explained from the Python engine's reasons and recorded rows
+           exhibit/check-plan-explanations.cjs:193  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:196  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+           exhibit/check-plan-explanations.cjs:202  FV-1/FV-2 each rejected or incomplete plan shows the disagreeing records, why, and what to
+COVERED FV-3              3 tagged assertion(s),  1 test name(s)
+           exhibit/check-plan-explanations.cjs:49  FV-3 every reason code either engine can emit maps to an explanation
+           exhibit/check-plan-explanations.cjs:52  FV-3 every reason code either engine can emit maps to an explanation
+           exhibit/check-plan-explanations.cjs:54  FV-3 every reason code either engine can emit maps to an explanation
+COVERED FV-4              8 tagged assertion(s),  1 test name(s)
+           exhibit/check-plan-explanations.cjs:150  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:151  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:152  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:154  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:157  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:160  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:164  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+           exhibit/check-plan-explanations.cjs:168  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
+COVERED FV-5              8 tagged assertion(s),  1 test name(s)
+           exhibit/check-verify-ui.cjs:419  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:420  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:421  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:423  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:427  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:428  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:433  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:437  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+COVERED FV-6              5 tagged assertion(s),  0 test name(s)
+           exhibit/check-first-visit.cjs:82  (outside a test() block)
+           exhibit/check-first-visit.cjs:85  (outside a test() block)
+           exhibit/check-first-visit.cjs:86  (outside a test() block)
+           exhibit/check-first-visit.cjs:89  (outside a test() block)
+           exhibit/check-first-visit.cjs:91  (outside a test() block)
+
+.kiro/specs/persisted-intake/requirements.md (14 IDs)
+COVERED R-commit          4 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
+           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
+           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
+           exhibit/check-intake.cjs:79  R-commit the verdict follows the stored bytes, not the control label
+COVERED R-match           2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:94  R-match a receipt must match: other applicant, other draft, unreadable receiver
+           exhibit/check-intake.cjs:108  R-match a receipt must match: other applicant, other draft, unreadable receiver
+COVERED R-retry          10 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:129  R-retry retries, repeated checks and replays never create a second intake row
+           exhibit/check-intake.cjs:460  R-retry replaying a saved file again and again always finds the same single persisted row
+           exhibit/check-intake.cjs:461  R-retry replaying a saved file again and again always finds the same single persisted row
+           exhibit/check-intake.cjs:462  R-retry replaying a saved file again and again always finds the same single persisted row
+           exhibit/check-intake.cjs:466  R-retry replaying a saved file again and again always finds the same single persisted row
+           exhibit/check-intake.cjs:474  R-retry replaying a saved file again and again always finds the same single persisted row
+           exhibit/check-verify-ui.cjs:368  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:372  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:373  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:374  R-retry replaying again and again leaves the same single persisted row on the page
+COVERED R-approval        2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:150  R-approval received is not approved; wording alone changes neither deadline nor receipt
+           exhibit/check-intake.cjs:154  R-approval received is not approved; wording alone changes neither deadline nor receipt
+COVERED R-program         5 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:187  R-program deadline acceptance matrix from the dated packet, including the March 12 wrong-p
+           exhibit/check-intake.cjs:484  R-program both official notice fixtures state April 7, yet the Public Assistance notice ca
+           exhibit/check-intake.cjs:485  R-program both official notice fixtures state April 7, yet the Public Assistance notice ca
+           exhibit/check-intake.cjs:490  R-program both official notice fixtures state April 7, yet the Public Assistance notice ca
+           exhibit/check-intake.cjs:497  R-program both official notice fixtures state April 7, yet the Public Assistance notice ca
+COVERED R-nocounties      2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:252  R-nocounties a notice that names no counties establishes none, for any county; the program
+           exhibit/check-intake.cjs:255  R-nocounties a notice that names no counties establishes none, for any county; the program
+COVERED R-county          3 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:275  R-county Buncombe stays supported after the March 7 extension, Wake stays unverified, wron
+           exhibit/check-intake.cjs:280  R-county Buncombe stays supported after the March 7 extension, Wake stays unverified, wron
+           exhibit/check-intake.cjs:302  R-county coverage comes from dated notice data, never from a county name
+COVERED R-agree           2 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:327  R-agree verdict, correction, export and replay agree on every coverage outcome
+           exhibit/check-intake.cjs:356  R-agree verdict, correction, export and replay agree on every coverage outcome
+COVERED R-independence    3 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:368  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+           exhibit/check-intake.cjs:381  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+           exhibit/check-intake.cjs:382  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+COVERED R-replay         15 tagged assertion(s),  4 test name(s)
+           exhibit/check-intake.cjs:412  R-replay replay recomputes from fresh storage and exposes every tampered field
+           exhibit/check-intake.cjs:422  R-replay replay recomputes from fresh storage and exposes every tampered field
+           exhibit/check-intake.cjs:513  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:514  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:516  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:517  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:518  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:522  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-intake.cjs:529  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
+           exhibit/check-verify-ui.cjs:250  R-replay download carries a checksum, and replay from a saved file matches or exposes each
+           exhibit/check-verify-ui.cjs:392  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:393  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:395  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:397  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:398  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+COVERED R-stale          10 tagged assertion(s),  4 test name(s)
+           exhibit/check-intake.cjs:399  R-stale only the newest run may render; an older run finishing late is discarded
+           exhibit/check-verify-ui.cjs:273  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:326  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:340  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:341  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:342  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:346  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:348  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:349  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:355  R-stale every supported input invalidates the verdict and download, and a late older respo
+COVERED R-header          3 tagged assertion(s),  1 test name(s)
+           exhibit/check-verify-ui.cjs:201  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:202  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:228  R-header the case header follows the selected county immediately, switches back, and reset
+COVERED R-scope           1 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:536  R-scope the dropdown fixture is gone and the scope labels are present
+COVERED R-compat          2 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:241  R-compat the 24 original preview combinations: 18 unchanged, 6 deliberately changed (March
+           exhibit/check-intake.cjs:538  R-scope the dropdown fixture is gone and the scope labels are present
+
+SPEC TRACE PASS: all 30 requirement IDs in 3 spec(s) are carried by tagged assertions; no unknown IDs.

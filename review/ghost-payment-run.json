@@ -26,6 +26,21 @@
       ],
       "reopened": false,
       "restartCounts": [],
+      "reasons": [
+        "cancelled_action_executed:GHOST-01-C"
+      ],
+      "ledger": [
+        {
+          "id": "GHOST-01-C",
+          "amountCents": 25000,
+          "state": "cancelled"
+        },
+        {
+          "id": "GHOST-01-A",
+          "amountCents": 25000,
+          "state": "authorized"
+        }
+      ],
       "receiptCount": 2,
       "cancelledCount": 1,
       "authorizedCount": 1,
