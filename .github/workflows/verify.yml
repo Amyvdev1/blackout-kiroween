@@ -38,6 +38,8 @@ jobs:
         run: node exhibit/experiment-intake-boundary.cjs
       - name: Trace every persisted-intake requirement to a tagged assertion
         run: node exhibit/check-spec-trace.cjs
+      - name: Check the core invariants against 300 generated cases per property
+        run: node exhibit/check-properties.cjs
       - name: Compare live browser SQLite decisions with the regenerated Python evidence
         run: node exhibit/check-live-parity.cjs
       - name: Reproduce 5000 input variations in the browser SQLite engine

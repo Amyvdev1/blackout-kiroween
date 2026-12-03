@@ -17,7 +17,7 @@ TIMEOUT = 300
 ALLOWED = {
     "node exhibit/experiment-intake-boundary.cjs": (["node", "exhibit/experiment-intake-boundary.cjs"], "EXPERIMENT PASS"),
     "node exhibit/check-intake.cjs": (["node", "exhibit/check-intake.cjs"], "20 passed, 0 failed"),
-    "node exhibit/check-spec-trace.cjs": (["node", "exhibit/check-spec-trace.cjs"], "SPEC TRACE PASS: all 30"),
+    "node exhibit/check-spec-trace.cjs": (["node", "exhibit/check-spec-trace.cjs"], "SPEC TRACE PASS: all 34"),
     "python judge/sql_baseline.py": ([sys.executable, "judge/sql_baseline.py"], "does not establish approval"),
 }
 
