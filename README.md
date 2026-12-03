@@ -35,6 +35,8 @@ Removing the assertion for `R-program` left the engine suite green but made the 
 
 ## What changed after outside feedback
 
+After saving your first answer, you can [leave a reviewer note on GitHub](https://github.com/Amyvdev1/blackout-kiroween/issues/4). Comments are public. The [feedback log](judge/feedback-log.md) records which changes followed earlier reviews.
+
 Three outside reviewers gave feedback. Two asked for more context for beginners. One wanted to decide before seeing the outcome. The first two tried the earlier public site without a walkthrough. The third read the repository and landing page source. Whether they ran the exercise is unknown.
 
 | What the testers found | What changed and how to check it |

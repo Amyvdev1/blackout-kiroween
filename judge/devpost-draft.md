@@ -26,7 +26,9 @@ Kiro wrote steering guidance for missing or conflicting records. Its documented 
 
 The configured save hook checks the receiver and requirement trace. Its recorded command run was manual. An automatic IDE save event is still unverified. [Hook evidence](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)
 
-Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it covered all 14 requirements in the original intake spec. The current trace covers 30 requirements across three specs. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
+Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it covered all 14 requirements in the original intake spec. The archived run shown in the film covered 30 requirements across three specs. The current trace covers **34 requirements across four specs**. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
+
+Kiro’s dated session records include the file writes for the fourth spec and its property checker. The checker passed 300 generated cases for each of four properties. In disposable copies, it caught three deliberate errors: accepting a saved verdict during replay, inserting a duplicate row on retry, and letting the household’s county change its intake status. Each failure includes a seed and a smaller case that reproduces it. [Kiro session records](../.kiro/evidence/sessions/README.md) · [Failure and recovery results](../.kiro/evidence/pbt-fail-pass.md)
 
 Kiro also recorded why the March 6 program notice changed six household test expectations. [The March 6 correction](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/kiro-story.md)
 
