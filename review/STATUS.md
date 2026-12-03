@@ -10,6 +10,8 @@ The [draft review](https://github.com/Amyvdev1/blackout-kiroween/pull/6) adds tw
 
 The approved 125-second film has SHA-256 `da05c569785ae9a431a4ca08318867b1c982032b364b08b7fae1dbda16c3f594`. Its [trace replay](../judge/trace-replay/index.html) includes the complete recorded outputs and a local reproduction command. The two GitHub jobs passed on [the approved film revision](https://github.com/Amyvdev1/blackout-kiroween/actions/runs/47145115065). Each subsequent PR run uploads its own full check transcript. The automatic IDE save hook still awaits a capture.
 
+On the [scored revision af62ea4](https://github.com/Amyvdev1/blackout-kiroween/commit/af62ea4443644f46c0e8c6bb1143327f1465b46d), all 41 review commands passed in GitHub’s Linux job and the Windows job passed. The verifier's 19 browser tests include the two evidence downloads and replays, the family note, and an opposite intake finding behind the same caller-visible timeout. The offline trace player also passed at 390 px and 1280 px. [GitHub Actions jobs and transcript artifact](https://github.com/Amyvdev1/blackout-kiroween/actions/runs/47147533471) · [Full transcript](check-output.txt)
+
 ## Earlier check results
 
 All 36 commands passed locally on the December 3 candidate. The December 2 suite had 34 commands. GitHub's first Ubuntu run also found the obsolete 140-second expectation. The navigator now checks 125 seconds and compares the presentation MP4 and captions byte for byte with the approved review files. Windows passed on the first run. The Python suite ran 78 tests. The offline live-UI suite is invoked by `exhibit/check-ui.cjs`. The all-screens check exercised iPhone, Pixel, landscape and desktop browser profiles. A physical phone trial remains outstanding.

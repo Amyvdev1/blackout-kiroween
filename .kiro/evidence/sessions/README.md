@@ -1,8 +1,6 @@
 # Session evidence
 
-Kiro keeps a local session log for each chat. It has no one-click export that produces a clean transcript. The two
-files here are **indexes derived from those logs**, made on 2026-12-03 by a script that reads each session's
-`messages.jsonl`. They are not transcripts, and nothing was reconstructed from memory.
+Kiro stores each chat locally. Its native session export can include the full conversation and tool activity. The two public indexes below were generated on December 3 from each session’s `messages.jsonl`; they omit private prompts and machine paths. An independent observer with access to the original store can run the content-receipt check below. [Kiro's session export documentation](https://kiro.dev/docs/whats-new-1-0/#export-sessions)
 
 | File | Session | What it lists |
 |---|---|---|
