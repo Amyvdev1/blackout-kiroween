@@ -66,3 +66,4 @@ body[data-edition=incident] #incident-form :is(input,select){background:#101a13;
 body[data-edition=incident] #incident-seed{width:10ch}
 body[data-edition=incident] #incident-start{background:#d5f78e;color:#213220;border-radius:5px;padding:10px 13px}
 @media(max-width:700px){body[data-edition=incident] #incident-form{display:grid;grid-template-columns:minmax(65px,.6fr) minmax(0,1.4fr)}body[data-edition=incident] #incident-start{grid-column:1/-1}body[data-edition=server] .backup-picker button{padding:8px 10px;font-size:13px}}
+.verify-brief>button{font:600 15px/1.4 Edition,sans-serif;background:transparent;color:var(--lime);border:0;padding:6px 0;cursor:pointer}.verify-brief>button::before{content:'▸';padding-right:6px}.verify-brief>button[aria-expanded=true]::before{content:'▾'}

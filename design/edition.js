@@ -30,9 +30,14 @@
   if(key==='verify'){
     const opening=q('.opening'),head=q('#case-heading'),brief=q('.case-opening'),frame=make('div','verify-heading');
     const intro=make('div','verify-intro');intro.append(make('p','file-label','Application verifier / Historical exercise'),head);
-    const more=make('details','verify-brief');more.open=matchMedia('(max-width:760px)').matches;more.append(make('summary','','Case briefing'),brief);
-    for(const text of opening.querySelectorAll('.drill-purpose,.blackout-position'))more.append(text);
-    frame.append(intro,more,q('#watch'));opening.replaceChildren(frame);
+    const more=make('div','verify-brief'),notes=make('div','verify-notes');
+    notes.id='case-briefing';notes.append(brief);
+    for(const text of opening.querySelectorAll('.drill-purpose,.blackout-position'))notes.append(text);
+    const toggle=button('Case briefing',()=>setBriefing(notes.hidden));
+    toggle.setAttribute('aria-controls',notes.id);
+    function setBriefing(open){notes.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+    setBriefing(matchMedia('(max-width:760px)').matches);more.append(notes,toggle);
+    frame.append(intro,more,opening.querySelector('a.source'),q('#watch'));opening.replaceChildren(frame);
     const line=q('.case-line');q('.paper').prepend(line);
     q('#findings .correction').before(q('#findings .cards'));
   }

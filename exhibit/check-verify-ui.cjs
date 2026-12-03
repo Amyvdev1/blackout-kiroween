@@ -42,7 +42,7 @@ async function open(options = {}) {
   // Every page script is `defer`, so it has run by DOMContentLoaded. Waiting for "load" also waited for the
   // large hero images and timed out once on a busy machine (1 run in 4, before any assertion).
   await page.goto(base + "/verify.html", {waitUntil: "domcontentloaded"});
-  await page.locator("summary").click();      // "Challenge the checker" holds the claim, packet and county controls
+  await page.locator("#answer summary").click();      // "Challenge the checker" holds the claim, packet and county controls
   return page;
 }
 // FV-5: the verifier asks its question before showing verdicts. These tests take the explicit skip.
@@ -449,8 +449,8 @@ test("R-scope controls are labelled, there is exactly one <summary>, and scope l
 });
 
 (async () => {
-  server = await serve(__dirname);
-  base = "http://127.0.0.1:" + server.address().port;
+  server = await serve(path.resolve(__dirname,".."));
+  base = "http://127.0.0.1:" + server.address().port + "/exhibit";
   browser = await chromium.launch({executablePath: process.env.BLACKOUT_TEST_CHROME || undefined});
   let failed = 0;
   try {

@@ -17,7 +17,7 @@ async function run(browser, name, options) {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(address);
-    await page.locator("summary").click();
+    await page.locator("#answer summary").click();
     const label = () => page.locator(".case-line span").first().textContent();
     const text = id => page.locator("#" + id).innerText();
     const select = (id, value) => page.locator("#" + id).selectOption(value);

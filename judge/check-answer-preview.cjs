@@ -28,7 +28,7 @@ async function main() {
     await page.goto(pageUrl);
     await page.locator("#check").click();
     await page.locator("#answer-skip").click();
-    await page.locator("summary").click();
+    await page.locator("#answer summary").click();
     let runs = 0;
     for (const [day,packet,expected] of deadlineTrials) {
       await page.locator("#day").selectOption(day);
