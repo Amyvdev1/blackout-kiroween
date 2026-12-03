@@ -1,140 +1,140 @@
 ## python -m unittest discover -s tests | PASS
-..............................................................................
-----------------------------------------------------------------------
-Ran 78 tests in 207.441s
-
+..............................................................................
+----------------------------------------------------------------------
+Ran 78 tests in 303.833s
+
 OK
 
 ## python exhibit/build.py --check | PASS
 Verified {'acceptable': 1, 'incomplete': 6, 'rejected': 9}
 
 ## python comparison/run_comparison.py | PASS
-{
-  "candidate_cases": [
-    {
-      "case": "Stale executor resumes",
-      "expected": "rejected",
-      "sql_prediction": "rejected",
-      "blackout": "rejected",
-      "observed_receiver_ids": [
-        "T-1",
-        "T-2"
-      ],
-      "restart_probe_passed": null
-    },
-    {
-      "case": "Current executor disabled",
-      "expected": "incomplete",
-      "sql_prediction": "incomplete",
-      "blackout": "incomplete",
-      "observed_receiver_ids": [],
-      "restart_probe_passed": null
-    },
-    {
-      "case": "Current executor resumes",
-      "expected": "acceptable",
-      "sql_prediction": "acceptable",
-      "blackout": "acceptable",
-      "observed_receiver_ids": [
-        "T-2"
-      ],
-      "restart_probe_passed": true
-    },
-    {
-      "case": "Canceled receipt already present, executor disabled",
-      "expected": "rejected",
-      "sql_prediction": "rejected",
-      "blackout": "rejected",
-      "observed_receiver_ids": [
-        "T-1"
-      ],
-      "restart_probe_passed": null
-    }
-  ],
-  "inventory_case": {
-    "case": "Current executor absent from inventory",
-    "available_choices": 2,
-    "expected": "no_acceptable_candidate",
-    "sql_prediction": "no_acceptable_candidate",
-    "blackout": "no_acceptable_candidate"
-  },
-  "counts": {
-    "sql_prediction": {
-      "correct_candidate_decisions": 4,
-      "candidate_decisions": 4,
-      "correct_inventory_decisions": 1,
-      "inventory_decisions": 1
-    },
-    "blackout": {
-      "correct_candidate_decisions": 4,
-      "candidate_decisions": 4,
-      "correct_inventory_decisions": 1,
-      "inventory_decisions": 1
-    }
-  }
+{
+  "candidate_cases": [
+    {
+      "case": "Stale executor resumes",
+      "expected": "rejected",
+      "sql_prediction": "rejected",
+      "blackout": "rejected",
+      "observed_receiver_ids": [
+        "T-1",
+        "T-2"
+      ],
+      "restart_probe_passed": null
+    },
+    {
+      "case": "Current executor disabled",
+      "expected": "incomplete",
+      "sql_prediction": "incomplete",
+      "blackout": "incomplete",
+      "observed_receiver_ids": [],
+      "restart_probe_passed": null
+    },
+    {
+      "case": "Current executor resumes",
+      "expected": "acceptable",
+      "sql_prediction": "acceptable",
+      "blackout": "acceptable",
+      "observed_receiver_ids": [
+        "T-2"
+      ],
+      "restart_probe_passed": true
+    },
+    {
+      "case": "Canceled receipt already present, executor disabled",
+      "expected": "rejected",
+      "sql_prediction": "rejected",
+      "blackout": "rejected",
+      "observed_receiver_ids": [
+        "T-1"
+      ],
+      "restart_probe_passed": null
+    }
+  ],
+  "inventory_case": {
+    "case": "Current executor absent from inventory",
+    "available_choices": 2,
+    "expected": "no_acceptable_candidate",
+    "sql_prediction": "no_acceptable_candidate",
+    "blackout": "no_acceptable_candidate"
+  },
+  "counts": {
+    "sql_prediction": {
+      "correct_candidate_decisions": 4,
+      "candidate_decisions": 4,
+      "correct_inventory_decisions": 1,
+      "inventory_decisions": 1
+    },
+    "blackout": {
+      "correct_candidate_decisions": 4,
+      "candidate_decisions": 4,
+      "correct_inventory_decisions": 1,
+      "inventory_decisions": 1
+    }
+  }
 }
 
 ## python comparison/check_server_preflight.py | PASS
-[
-  {
-    "backup": "current",
-    "sql": "accepted",
-    "python": "accepted",
-    "source_unchanged": true,
-    "discrepancies": []
-  },
-  {
-    "backup": "wrong-payee",
-    "sql": "rejected",
-    "python": "rejected",
-    "source_unchanged": true,
-    "discrepancies": [
-      {
-        "verdict": "rejected",
-        "section": "receipt",
-        "item": "T-47",
-        "expected": {
-          "amount_cents": 9317,
-          "payee": "Harbor Studio",
-          "currency": "USD"
-        },
-        "observed": {
-          "amount_cents": 9317,
-          "payee": "Harbor Supply",
-          "currency": "USD"
-        },
-        "finding": "mismatched"
-      }
-    ]
-  },
-  {
-    "backup": "older",
-    "sql": "incomplete",
-    "python": "incomplete",
-    "source_unchanged": true,
-    "discrepancies": [
-      {
-        "verdict": "incomplete",
-        "section": "checkpoint",
-        "item": "recovery.sequence",
-        "expected": 100,
-        "observed": 90,
-        "finding": "behind_cutoff"
-      },
-      {
-        "verdict": "incomplete",
-        "section": "receipt",
-        "item": "T-47",
-        "expected": {
-          "amount_cents": 9317,
-          "payee": "Harbor Studio",
-          "currency": "USD"
-        },
-        "observed": null,
-        "finding": "missing"
-      }
-    ]
-  }
+[
+  {
+    "backup": "current",
+    "sql": "accepted",
+    "python": "accepted",
+    "source_unchanged": true,
+    "discrepancies": []
+  },
+  {
+    "backup": "wrong-payee",
+    "sql": "rejected",
+    "python": "rejected",
+    "source_unchanged": true,
+    "discrepancies": [
+      {
+        "verdict": "rejected",
+        "section": "receipt",
+        "item": "T-47",
+        "expected": {
+          "amount_cents": 9317,
+          "payee": "Harbor Studio",
+          "currency": "USD"
+        },
+        "observed": {
+          "amount_cents": 9317,
+          "payee": "Harbor Supply",
+          "currency": "USD"
+        },
+        "finding": "mismatched"
+      }
+    ]
+  },
+  {
+    "backup": "older",
+    "sql": "incomplete",
+    "python": "incomplete",
+    "source_unchanged": true,
+    "discrepancies": [
+      {
+        "verdict": "incomplete",
+        "section": "checkpoint",
+        "item": "recovery.sequence",
+        "expected": 100,
+        "observed": 90,
+        "finding": "behind_cutoff"
+      },
+      {
+        "verdict": "incomplete",
+        "section": "receipt",
+        "item": "T-47",
+        "expected": {
+          "amount_cents": 9317,
+          "payee": "Harbor Studio",
+          "currency": "USD"
+        },
+        "observed": null,
+        "finding": "missing"
+      }
+    ]
+  }
 ]
 
 ## python judge/build_entry.py --check | PASS
@@ -142,6 +142,12 @@ Root judge entry matches verifier source
 
 ## python exhibit/record-server-http.py --check | PASS
 Verified all three fresh HTTP restores against server-http-evidence.json
+
+## python review/check_readme_reproduce.py | PASS
+PASS node exhibit/experiment-intake-boundary.cjs (found 'EXPERIMENT PASS')
+PASS node exhibit/check-intake.cjs (found '20 passed, 0 failed')
+PASS node exhibit/check-spec-trace.cjs (found 'SPEC TRACE PASS: all 34')
+PASS python judge/sql_baseline.py (found 'does not establish approval')
 
 ## node exhibit/check-live-parity.cjs | PASS
 Verified three plans with clean and preseeded receivers against the Python fixtures.
@@ -245,7 +251,7 @@ PASS  after COMMIT: exactly the expected row (independent python reader)
 PASS  both serialized files pass python integrity_check
 PASS  the two serialized databases genuinely differ
 
-artifacts kept in: <user-home>\AppData\Local\Temp\blackout-intake-experiment-iti2mH
+artifacts kept in: <user-home>\AppData\Local\Temp\blackout-intake-experiment-ysBxcu
 EXPERIMENT PASS
 
 ## node exhibit/check-intake.cjs | PASS
@@ -273,7 +279,7 @@ PASS  hash: pure SHA-256 matches Node crypto on edge lengths and Unicode
 20 passed, 0 failed, 20 total
 
 ## node exhibit/check-spec-trace.cjs | PASS
-tests: exhibit/check-intake.cjs, exhibit/check-verify-ui.cjs, exhibit/check-first-visit.cjs, exhibit/check-plan-explanations.cjs, tests/test_already_delivered.py
+tests: exhibit/check-intake.cjs, exhibit/check-verify-ui.cjs, exhibit/check-first-visit.cjs, exhibit/check-plan-explanations.cjs, tests/test_already_delivered.py, exhibit/check-properties.cjs
 
 .kiro/specs/already-delivered/requirements.md (10 IDs)
 COVERED REQ-1             2 tagged assertion(s),  0 test name(s)
@@ -354,11 +360,40 @@ COVERED FV-6              5 tagged assertion(s),  0 test name(s)
            exhibit/check-first-visit.cjs:89  (outside a test() block)
            exhibit/check-first-visit.cjs:91  (outside a test() block)
 
+.kiro/specs/invariant-properties/requirements.md (4 IDs)
+COVERED PBT-independence  4 tagged assertion(s),  0 test name(s)
+           exhibit/check-properties.cjs:79  (outside a test() block)
+           exhibit/check-properties.cjs:81  (outside a test() block)
+           exhibit/check-properties.cjs:84  (outside a test() block)
+           exhibit/check-properties.cjs:86  (outside a test() block)
+COVERED PBT-retry         8 tagged assertion(s),  0 test name(s)
+           exhibit/check-properties.cjs:109  (outside a test() block)
+           exhibit/check-properties.cjs:110  (outside a test() block)
+           exhibit/check-properties.cjs:118  (outside a test() block)
+           exhibit/check-properties.cjs:120  (outside a test() block)
+           exhibit/check-properties.cjs:121  (outside a test() block)
+           exhibit/check-properties.cjs:126  (outside a test() block)
+           exhibit/check-properties.cjs:127  (outside a test() block)
+           exhibit/check-properties.cjs:128  (outside a test() block)
+COVERED PBT-replay        7 tagged assertion(s),  0 test name(s)
+           exhibit/check-properties.cjs:142  (outside a test() block)
+           exhibit/check-properties.cjs:153  (outside a test() block)
+           exhibit/check-properties.cjs:155  (outside a test() block)
+           exhibit/check-properties.cjs:156  (outside a test() block)
+           exhibit/check-properties.cjs:158  (outside a test() block)
+           exhibit/check-properties.cjs:161  (outside a test() block)
+           exhibit/check-properties.cjs:163  (outside a test() block)
+COVERED PBT-approval      4 tagged assertion(s),  0 test name(s)
+           exhibit/check-properties.cjs:175  (outside a test() block)
+           exhibit/check-properties.cjs:176  (outside a test() block)
+           exhibit/check-properties.cjs:177  (outside a test() block)
+           exhibit/check-properties.cjs:178  (outside a test() block)
+
 .kiro/specs/persisted-intake/requirements.md (14 IDs)
 COVERED R-commit          4 tagged assertion(s),  3 test name(s)
-           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
-           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
-           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
+           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
            exhibit/check-intake.cjs:79  R-commit the verdict follows the stored bytes, not the control label
 COVERED R-match           2 tagged assertion(s),  2 test name(s)
            exhibit/check-intake.cjs:94  R-match a receipt must match: other applicant, other draft, unreadable receiver
@@ -434,7 +469,15 @@ COVERED R-compat          2 tagged assertion(s),  1 test name(s)
            exhibit/check-intake.cjs:241  R-compat the 24 original preview combinations: 18 unchanged, 6 deliberately changed (March
            exhibit/check-intake.cjs:538  R-scope the dropdown fixture is gone and the scope labels are present
 
-SPEC TRACE PASS: all 30 requirement IDs in 3 spec(s) are carried by tagged assertions; no unknown IDs.
+SPEC TRACE PASS: all 34 requirement IDs in 4 spec(s) are carried by tagged assertions; no unknown IDs.
+
+## node exhibit/check-properties.cjs | PASS
+PASS  PBT-independence: 300 cases (seed 20261203)
+PASS  PBT-retry: 300 cases (seed 20261203)
+PASS  PBT-replay: 300 cases (seed 20261203)
+PASS  PBT-approval: 300 cases (seed 20261203)
+
+PROPERTIES PASS: 4 properties, 300 cases each, seed 20261203
 
 ## node exhibit/check-plan-explanations.cjs | PASS
       codes: engine.py authorized_work_not_completed, cancelled_action_executed, duplicate_effect_ids, duplicate_operation_ids, effect_payload_mismatch, missing_operation, operation_mismatch, restart_persistence_or_idempotency_failed, schema_or_integrity, unaccounted_effect, worker_not_resumed, <exception> | live-engine.js authorized_work_not_completed, cancelled_action_executed, effect_payload_mismatch, restart_persistence_or_idempotency_failed, unaccounted_effect, worker_not_resumed
@@ -492,18 +535,64 @@ exhibit/incident.html final prompt ends at 711px, control starts at 750px
 exhibit/answers.html final prompt ends at 440px, control starts at 465px
 390px PASS: opening precedes first exercise control on exhibit/answers.html
 1280px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
-32 distinct README and landing-page destinations returned HTTP 200 on localhost.
+33 distinct README and landing-page destinations returned HTTP 200 on localhost.
 5 off-site destinations require --external for live HTTP checks.
 
-## node exhibit/check-workspace.cjs | PASS
-Passed sidebar/native/hash/open-live sync, three native setup groups, real idle/complete/error monitor, focus, same-mode result/download preservation, invalidation, four visible mobile modes, 20 unique mode/page-width combinations, global rounded controls, server skip link and two server axe scans.
+## node exhibit/check-workspace.cjs | FAIL (exit 1)
+node:internal/modules/cjs/loader:1520
+  throw err;
+  ^
+
+Error: Cannot find module '@axe-core/playwright'
+Require stack:
+- <checkout>\exhibit\check-workspace.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (<checkout>\exhibit\check-workspace.cjs:4:33)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    "C:\\Users\\marys\\OneDrive\\Documents\\ChatGPT\\Amy's Carrers\\kiroween-2026\\release\\blackout-kiro-intake\\exhibit\\check-workspace.cjs"
+  ]
+}
+
+Node.js v24.19.0
 
 ## node exhibit/check-ui.cjs | PASS
 Passed the three-plan keyboard walkthrough, first-decision recap and reset, six decisions, four retry checkpoints, the counterfactual, four blind predictions, all six comparison pairs and 320px layout.
 Passed six live SQLite plan/receipt combinations, clean and preseeded three-plan comparisons, three JSON downloads, custom and maximum inputs, repeat and change, four inconsistent evidence responses, runtime failure and retry, lazy offline replay, keyboard and 320px layout.
 
-## node exhibit/check-design.cjs | PASS
-Passed mode-aware provenance, three recorded verdict labels, hidden blind answers, skip link, reduced motion, self-hosted fonts, 16 responsive mode/width combinations, 5 axe scans, fresh accepted retry and three-plan colors.
+## node exhibit/check-design.cjs | FAIL (exit 1)
+node:internal/modules/cjs/loader:1520
+  throw err;
+  ^
+
+Error: Cannot find module '@axe-core/playwright'
+Require stack:
+- <checkout>\exhibit\check-design.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (<checkout>\exhibit\check-design.cjs:4:33)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    "C:\\Users\\marys\\OneDrive\\Documents\\ChatGPT\\Amy's Carrers\\kiroween-2026\\release\\blackout-kiro-intake\\exhibit\\check-design.cjs"
+  ]
+}
+
+Node.js v24.19.0
 
 ## node exhibit/check-motion.cjs | PASS
 Passed 13 loaded local images, the four hero/story images and nine lazy images, accessible kinetic headline, letter entrance and hover wave, bounded pointer parallax, three scroll reveals, four animated viewport widths and reduced-motion shutdown.
@@ -521,20 +610,9 @@ Worked cases, missing sources, exact decimals, division by zero, scoped numbers,
 PASS FV-PREDICT at 390px: decision first, receipt reveal second
 PASS FV-PREDICT at 1280px: decision first, receipt reveal second
 
-## node exhibit/check-judge-trial.cjs | FAIL (exit 1)
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-
-125 !== 140
-
-    at run (<checkout>\exhibit\check-judge-trial.cjs:59:12)
-    at async <checkout>\exhibit\check-judge-trial.cjs:89:5 {
-  generatedMessage: true,
-  code: 'ERR_ASSERTION',
-  actual: 125,
-  expected: 140,
-  operator: 'strictEqual',
-  diff: 'simple'
-}
+## node exhibit/check-judge-trial.cjs | PASS
+PASS agent test 1280px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
+PASS agent test 390px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
 
 ## node judge/check-answer-preview.cjs | PASS
 24 combinations passed across the two supported claims. Receiver evidence is simulated.
@@ -564,6 +642,27 @@ pixel: six pages, four recovery modes, film, findings, server trace, incident ca
 landscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed
 desktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed
 
-## Retry: node exhibit/check-judge-trial.cjs | PASS
-PASS agent test 1280px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
-PASS agent test 390px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
+## Retry: node exhibit/check-judge-path.cjs | PASS
+390px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
+index.html final prompt ends at 721px, control starts at 739px
+390px PASS: opening precedes first exercise control on index.html
+exhibit/verify.html final prompt ends at 721px, control starts at 739px
+390px PASS: opening precedes first exercise control on exhibit/verify.html
+exhibit/index.html final prompt ends at 705px, control starts at 743px
+390px PASS: opening precedes first exercise control on exhibit/index.html
+exhibit/server.html final prompt ends at 689px, control starts at 727px
+390px PASS: opening precedes first exercise control on exhibit/server.html
+exhibit/incident.html final prompt ends at 711px, control starts at 750px
+390px PASS: opening precedes first exercise control on exhibit/incident.html
+exhibit/answers.html final prompt ends at 440px, control starts at 465px
+390px PASS: opening precedes first exercise control on exhibit/answers.html
+1280px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
+34 distinct README and landing-page destinations returned HTTP 200 on localhost.
+6 off-site destinations require --external for live HTTP checks.
+
+## Retry: node exhibit/check-workspace.cjs | PASS
+Passed sidebar/native/hash/open-live sync, three native setup groups, real idle/complete/error monitor, focus, same-mode result/download preservation, invalidation, four visible mobile modes, 20 unique mode/page-width combinations, global rounded controls, server skip link and two server axe scans.
+
+## Retry: node exhibit/check-design.cjs | PASS
+Passed mode-aware provenance, three recorded verdict labels, hidden blind answers, skip link, reduced motion, self-hosted fonts, 16 responsive mode/width combinations, 5 axe scans, fresh accepted retry and three-plan colors.
+
