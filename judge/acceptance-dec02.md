@@ -23,11 +23,9 @@ Run from the release repository root. The browser checks need Node.js with Playw
 
 ## Film review
 
-The [two-minute film](../presentation/BLACKOUT-judge-evidence.mp4) uses English narration, Amy’s music and burned-in captions. [Caption file](../presentation/BLACKOUT-judge-evidence.vtt) · [17-shot frame sheet](../presentation/BLACKOUT-judge-evidence-frames.jpg)
+The [selected film](../presentation/BLACKOUT-recovery-drill.mp4) runs 2:05 at 1920 × 1080. It shows the product for 92 seconds, including the receiver recording zero or one matching row and the replay identifying an altered receipt. The original narration and music are preserved. [English captions](../presentation/BLACKOUT-recovery-drill.vtt) · [Frames at five-second intervals](../review/frame-sheet-5s.jpg)
 
-FFprobe reported H.264 at 1920 × 1080 and an AAC audio stream, duration 120.000 seconds. Each shot lasts at least five seconds. At a 390-pixel picture width, Wake’s finding is readable at 0:14, the row counts at 0:27 and 0:34, the missing award decision at 0:50, and `R-program` at 0:55. Both pre-existing MP4s match Git HEAD.
-
-**Missing shot, 1:11–1:18.** The cut identifies a manual hook invocation. Kiro recorded that the IDE had the prototype folder open, so the save event for this release was never observed. Amy can open the release worktree in Kiro and capture a save of a watched file with the automatic hook name and its actual result visible. The film can then use that recording. [Kiro’s observation and exact reproduction steps](../.kiro/evidence/hook-auto-run.md)
+The filmed trace at 1:26 is the archived run of 30 requirements across three specs. The [December 3 handoff](../.kiro/evidence/HANDOFF-dec03.md) records 34 across four. Automatic hook execution still awaits a capture. [Hook observations](../.kiro/evidence/hook-auto-run.md)
 
 ## Internal judging estimate
 

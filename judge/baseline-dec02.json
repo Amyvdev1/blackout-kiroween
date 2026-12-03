@@ -11,7 +11,7 @@
     {
       "command": "node check-general-review.cjs",
       "exit": 1,
-      "output": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"file:///C:/Users/marys/OneDrive/Documents/ChatGPT/Amy's%20Carrers/kiroween-2026/release/blackout-kiro-intake/exhibit/verify.html\", waiting until \"load\"\u001b[22m\n\n    at verify (<baseline-copy>\\check-general-review.cjs:12:16) {\n  log: [\n    `  - navigating to \"file:///C:/Users/marys/OneDrive/Documents/ChatGPT/Amy's%20Carrers/kiroween-2026/release/blackout-kiro-intake/exhibit/verify.html\", waiting until \"load\"`\n  ],\n  name: 'TimeoutError'\n}"
+      "output": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"<repo>/exhibit/verify.html\", waiting until \"load\"\u001b[22m\n\n    at verify (<baseline-copy>\\check-general-review.cjs:12:16) {\n  log: [\n    `  - navigating to \"<repo>/exhibit/verify.html\", waiting until \"load\"`\n  ],\n  name: 'TimeoutError'\n}"
     },
     {
       "command": "node check-real-cases.cjs",

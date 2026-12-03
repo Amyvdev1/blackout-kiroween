@@ -8,14 +8,13 @@ Three outside reviewers responded. Two asked for more context and one wanted to 
 | Initial review 2 | Reported December 2, 2026. Reply date unknown. Reviewer outside systems engineering. | No positive reaction was recorded in Amy’s summary. | The sections lacked initial context. The purpose was unclear. A rejected plan did not explain the inconsistency or next check. | Add the three-line opening, state who makes the decision, and give rejected plans a record-level explanation. Amy offered a re-test. | paraphrase only · Amy supplied this anonymous summary. Direct quotation and attribution are unverified. |
 | Review 3 | Reported Dec 2, 2026. Reply date and role unconfirmed. Read the repository and landing page source. Exercise run **unknown**. | The scenario made sense. They understood why an AI claim and a verifiable system record can differ. | Asked for an introduction for beginners explaining their role, what to investigate and what they should learn. No observed in-exercise sticking point was reported. | Extended the section briefings with a role and a skill the visitor can practice. | **paraphrase only** pending Amy’s confirmation. |
 
-## Findings for Amy to pass to Kiro
+## How the feedback maps to the first-visit requirements
 
-- Unclear starting point → proposed FV-START. Give the first-time visitor one primary entry and test the keyboard path.
-- Outcomes visible before a prediction → proposed FV-PREDICT. In the blind payment path reveal the verdict after the visitor records a decision. Test the state before and after.
-- Missing context and unclear purpose → proposed FV-CONTEXT. Name the visitor’s role, what happened, the decision, the evidence and the learning outcome. Check their positions relative to the first exercise control. Test at phone width.
-- Rejected plan lacks a next step → FV-1. Show the two records that disagree, why reopening is unsafe, and the specific check to make before restarting. Test each rejected plan against its own records.
+- **FV-6, orientation.** The opening explains the visitor’s role, the decision and the learning goal before the first exercise control. The phone check verifies their order and position. The judge path separately checks keyboard access to the primary entry.
+- **FV-4 and FV-5, decide first.** The three-plan payment comparison waits for a decision before revealing outcomes and evidence (FV-4). The Helene verifier waits for an answer or an explicit skip, and asks again after a reset (FV-5).
+- **FV-1, rejected plans.** The explanation identifies the conflicting records, why reopening is unsafe and the check to make before restarting.
 
-FV-1 is named in Amy’s order. The other three labels are proposals for Kiro to reconcile with its specification. The change descriptions record what the feedback prompted. A code check or an agent run cannot establish that a participant understood the change. See the [re-test draft](retest.md).
+The [first-visit specification](../.kiro/specs/first-visit-clarity/requirements.md) defines these behaviors. The [re-test](retest.md) asks whether a participant understands them.
 
 ## Next response
 

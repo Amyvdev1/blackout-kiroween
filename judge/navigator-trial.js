@@ -92,9 +92,6 @@
     film.controls = true;
     film.preload = "none";
     film.src = "../presentation/BLACKOUT-recovery-drill.mp4";
-    const captions = element("track");
-    Object.assign(captions, {kind:"captions", srclang:"en", label:"English", src:"../presentation/BLACKOUT-recovery-drill.vtt", default:true});
-    film.append(captions);
     section.append(element("h3", "Watch the evidence replay"), film);
     byId("after").append(section);
     heading.focus();
