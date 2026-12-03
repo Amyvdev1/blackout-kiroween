@@ -1,0 +1,7 @@
+[
+  {
+    "command": "node check-general-review.cjs",
+    "exit": 0,
+    "output": "Local browser review passed including links, 4 widths, stale results, both worked examples, original source removal, custom inputs, human decision, export, live Wikipedia revision and offline failure."
+  }
+]

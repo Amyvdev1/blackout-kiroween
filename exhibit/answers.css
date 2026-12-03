@@ -1,0 +1,21 @@
+.studio{display:grid;grid-template-columns:.92fr 1.08fr;align-items:start;gap:clamp(2rem,7vw,7rem);padding:clamp(2.5rem,7vw,7rem) 0}
+.intro h1{font-size:clamp(4.5rem,7.8vw,8.1rem);margin:.28em 0}
+.intro .deck{max-width:28ch}
+.sheet{background:linear-gradient(145deg,#172c20,#0c1b13 76%);border-top:2px solid #91b77e;padding:clamp(1.25rem,2.6vw,2.7rem);min-width:0}
+.sheet>label:first-child{font-size:1.35rem;font-weight:600;color:var(--ink);margin:0 0 .75rem}
+textarea,input{width:100%;background:#091710;color:var(--ink);border:1px solid #57745f;border-radius:3px;font:inherit;padding:.75rem;display:block}
+textarea{resize:vertical;min-height:4rem}input::placeholder,textarea::placeholder{color:#a7b8aa}
+.examples{margin-top:2rem}.examples p,.privacy,#totals,.source-meta{font-size:.85rem;color:var(--muted)}
+.examples button,.text-action{background:none;color:var(--mint);border:0;border-bottom:1px solid var(--line);padding:.5rem .12rem;margin-right:1rem;font:inherit}
+.privacy{margin-top:1rem}.sheet .quiet{margin-top:.65rem}.sheet .actions .quiet{margin-top:0}
+#message,#lookup-status{color:var(--mint);font-size:.88rem;margin-top:.75rem}
+#report{border-top:1px solid var(--line);padding:2rem 0 3rem}
+#totals{margin:1rem 0 1.5rem}
+.claim{display:grid;grid-template-columns:1fr 1.05fr;gap:1.5rem;border-top:1px solid var(--line);padding:1.65rem 0;overflow-wrap:anywhere}
+.claim h3{font-size:clamp(1.3rem,2.25vw,2rem);font-weight:500;line-height:1.2;margin-top:.55rem}
+.claim p,.citation{margin:.45rem 0}.claim label{margin-bottom:.3rem}
+blockquote{border-left:2px solid #86a57d;margin:.7rem 0;padding:.4rem .9rem;background:#13251a;white-space:pre-wrap}
+.verdict{font:500 .75rem var(--mono);color:var(--mint)}
+.citation,.ref{overflow-wrap:anywhere;padding:.55rem 0}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){.studio,.claim{grid-template-columns:1fr}.studio{gap:1.6rem}.intro h1 br{display:none}.intro h1 em:before{content:" "}.intro h1{font-size:clamp(3rem,11vw,5rem)}.intro .deck{max-width:40ch}.examples{margin-top:1rem}.claim{gap:.6rem}.bar{gap:.4rem}nav{gap:.55rem}}

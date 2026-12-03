@@ -1,0 +1,7 @@
+[
+  {
+    "command": "node check-county-release-dec02.cjs",
+    "exit": 0,
+    "output": "desktop 1280 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}\nphone 390 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}"
+  }
+]

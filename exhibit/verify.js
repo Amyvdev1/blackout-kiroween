@@ -1,88 +1,264 @@
 "use strict";
 (() => {
+  const V = BlackoutVerify;
   const field = id => document.getElementById(id);
-  const displayDate = iso => new Intl.DateTimeFormat("en-US", {
-    month:"long", day:"numeric", timeZone:"UTC"
-  }).format(new Date(iso + "T12:00:00Z"));
-  const notices = [
-    {id:"nc-ia-0306", program:"individual", published:"2025-03-06", deadline:"2025-03-08",
-      title:"Governor’s Office · March 6 reminder", url:"https://governor.nc.gov/news/press-releases/2025/03/06/governor-stein-issues-reminder-about-upcoming-federal-deadlines-hurricane-helene-support"},
-    {id:"nc-ia-0307", program:"individual", published:"2025-03-07", deadline:"2025-04-07", replaces:"nc-ia-0306",
-      title:"NC Department of Public Safety · March 7 extension", url:"https://www.ncdps.gov/news/press-releases/2025/03/07/governor-stein-announces-30-day-fema-extension-individual-assistance"},
-    {id:"nc-pa-0311", program:"public", published:"2025-03-11", deadline:"2025-04-07",
-      title:"NC Department of Public Safety · March 11 public assistance notice", url:"https://www.ncdps.gov/news/press-releases/2025/03/11/governor-stein-announces-30-day-fema-extension-fema-public-assistance-program"}
-  ];
-  // Front-end examples for the historical exercise. Kiro's live receiver can replace this adapter.
-  const application = "DEMO-017";
-  const samples = {draft:null,match:{id:"SIM-R44",application:"DEMO-017"},other:{id:"SIM-R45",application:"DEMO-018"}};
-  let previous = null;
-  function assess() {
-    const asOf = field("day").value, claimed = field("claim").value;
-    const suppliedProgram = field("packet").value === "full" ? "individual" : "public";
-    const sources = notices.filter(n => n.program === suppliedProgram && n.program === "individual" && n.published <= asOf);
-    const current = sources.find(n => !sources.some(other => other.replaces === n.id));
-    const supported = current?.deadline === claimed;
-    let title = "No applicable notice";
-    let reason = "This packet provides no Individual Assistance notice applicable on the selected day. Public Assistance is a different program.";
-    if (current) {
-      title = supported ? "Supported as of " + displayDate(asOf) : sources.some(n => n.deadline === claimed) ? "Outdated deadline" : "Unsupported date";
-      reason = "The applicable notice on " + displayDate(asOf) + " set the deadline at " + displayDate(current.deadline) + ", 2025.";
-    }
-    const receipt = samples[field("receipt").value];
-    const matched = receipt?.application === application;
-    const intake = {title:matched ? "Received in this simulation" : "Submission unconfirmed",
-      reason:matched ? "The simulated receiver saved this application before the acknowledgment was lost. This establishes intake only." :
-        receipt ? "The receipt belongs to a different application. This application’s status is still unknown." :
-        "The local draft records what was saved on the applicant’s side. Receiver confirmation is missing."};
-    return {version:"blackout-answer-preview-1",asOf,claimed,case:"North Carolina Helene · Buncombe County · Individual Assistance",
-      application,receiverMode:"illustrative fixtures",receipt,deadline:{title,reason,sources},intake};
+  const displayDate = V.Deadline.displayDate;
+  const gate = V.createRunGate();          // only the newest run may render or enable a download
+  const roles = {governing: "Governing notice", superseded: "Replaced by a later notice",
+    "not-applicable": "Different program · cannot establish this deadline", considered: "Considered"};
+  let engine = null, active = false, previous = null, lastRecord = null, replayToken = 0;
+
+  // The receiver is a real SQLite database. If it cannot start, intake stays unconfirmed. It is never guessed.
+  function sql() {
+    engine ??= Promise.resolve().then(() => window.initSqlJs()).catch(() => null);
+    return engine;
   }
-  function record(label,value) {
-    const term = document.createElement("dt"), description = document.createElement("dd");
-    term.textContent = label;
-    description.textContent = value;
-    field("records").append(term,description);
+  sql();
+
+  const inputs = () => ({asOf: field("day").value, claimed: field("claim").value, packet: field("packet").value,
+    county: field("county").value, receiver: field("receipt").value, wording: field("wording").value,
+    application: V.APPLICATION, caseId: V.CASE_ID});
+
+  function add(parent, tag, text, className) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (className) element.className = className;
+    parent.append(element);
+    return element;
   }
-  function show(focus=false) {
-    const result = assess();
-    field("deadline-title").textContent = result.deadline.title;
-    field("deadline-why").textContent = result.deadline.reason;
-    field("notices").replaceChildren();
+  function record(label, value) {
+    add(field("records"), "dt", label);
+    add(field("records"), "dd", value);
+  }
+  // Runs synchronously on every control change, on reset and at load, never waiting for a run to finish.
+  function syncSentence() {
+    field("claimed-text").textContent = displayDate(field("claim").value);
+    field("wording-text").textContent = field("wording").value;
+    field("case-county").textContent = field("county").value + " County, NC";
+  }
+  function markStale() {
+    lastRecord = null;
+    field("download").disabled = true;
+    field("findings").dataset.state = "stale";
+    field("findings").setAttribute("aria-busy", "true");
+  }
+
+  function renderNotices(result) {
+    const notices = field("notices");
+    notices.replaceChildren();
     for (const source of result.deadline.sources) {
-      const link = document.createElement("a");
-      link.className = "source";
+      const box = add(notices, "div", undefined, "notice");
+      add(box, "span", roles[source.role], "role " + source.role);
+      const link = add(box, "a", source.title + " · " + displayDate(source.deadline) + " deadline ↗", "source");
       link.href = source.url;
-      link.textContent = source.title + " · " + displayDate(source.deadline) + " deadline ↗";
-      field("notices").append(link);
+      for (const excerpt of source.excerpts) {
+        add(box, "p", "“" + excerpt + "” — " + source.issuer + ", " + displayDate(source.published) + ", 2025", "passage");
+      }
     }
+  }
+  function renderRecords(result) {
+    const {observation, applicant, retry} = result;
+    field("records").replaceChildren();
+    record("Case ID", V.CASE_ID);
+    record("Local draft", V.APPLICATION + " · fingerprint " + V.Receiver.draftFingerprint(V.DRAFT).slice(0, 12) + "…");
+    record("Applicant sees", applicant.draft + ". " + applicant.message);
+    if (!observation.available) {
+      record("Receiver", "Unavailable (" + observation.reason + ")");
+      return;
+    }
+    const row = observation.matching[0];
+    record("Receiver read", "Reopened SQLite file · " + observation.artifact.bytes + " bytes · sha256 " + observation.artifact.sha256.slice(0, 12) + "…");
+    record("Rows read", observation.total + " intake row(s) in total, " + observation.matching.length + " for " + V.APPLICATION);
+    record("Receiver receipt", row ? row.receipt_ref + " / " + row.application_id
+      : "None found for " + V.APPLICATION + (observation.otherApplications.length ? " · receipt on file for " + observation.otherApplications.join(", ") : ""));
+    record("Decision on file", observation.decisions.length ? observation.decisions[0].outcome : "None");
+    if (retry) record("Retry check", "Resubmitting " + V.APPLICATION + " created " + (retry.created ? "a new row" : "no second row") + " (" + retry.rows_before + " row before, " + retry.rows_after + " after)");
+  }
+  function changeMessage(result) {
+    if (!previous) return "Two claims checked. Change one piece of evidence to compare the results.";
+    const tracked = [["deadline", "deadline finding", r => r.deadline.title + r.deadline.reason],
+      ["intake", "intake verdict", r => r.intake.title]];
+    if (result.inputs.wording === "approved" || previous.inputs.wording === "approved") {
+      tracked.push(["approval", "approval finding", r => r.approval.title + r.approval.reason]);
+    }
+    const changed = tracked.filter(([, , read]) => read(result) !== read(previous)).map(item => item[1]);
+    const unchanged = tracked.filter(([, , read]) => read(result) === read(previous)).map(item => item[1]);
+    if (!changed.length) return "Both verdicts stayed the same with this evidence.";
+    return "The " + changed.join(" and the ") + " changed. " + (unchanged.length ? "The " + unchanged.join(" and the ") + " stayed the same." : "");
+  }
+
+  function render(result, focus) {
+    field("deadline-title").textContent = result.deadline.title;
+    field("deadline-why").textContent = result.deadline.reason +
+      (result.deadline.missing.length ? " Missing evidence: " + result.deadline.missing.join("; ") + "." : "");
+    renderNotices(result);
+    const program = result.deadline.programDate;
+    field("program-date").hidden = !program;
+    if (program) {
+      field("program-date").textContent = "Published program date: " + V.Deadline.fullDate(program.date) + " · " + program.title +
+        " (" + displayDate(program.published) + ", 2025)";
+    }
+    const coverage = {listed: "listed in the governing notice", unlisted: "not listed in the governing notice",
+      "not-itemized": "not established, because the governing notice does not list counties"}[result.deadline.coverage];
+    field("coverage-line").hidden = !coverage;
+    if (coverage) field("coverage-line").textContent = "Coverage for " + result.deadline.county + " County: " + coverage;
     field("intake-title").textContent = result.intake.title;
     field("intake-why").textContent = result.intake.reason;
-    field("records").replaceChildren();
-    record("Local draft",application);
-    record("Receiver receipt",result.receipt ? result.receipt.id + " / " + result.receipt.application : "None available");
-    let message = "Two claims checked. Change one piece of evidence to compare the results.";
-    if (previous) {
-      const deadlineChanged = result.deadline.title !== previous.deadline.title || result.deadline.reason !== previous.deadline.reason;
-      const intakeChanged = result.intake.title !== previous.intake.title;
-      if (deadlineChanged && !intakeChanged) message = "The deadline finding changed. The intake verdict stayed the same.";
-      else if (!deadlineChanged && intakeChanged) message = "The intake verdict changed. The deadline finding stayed the same.";
-      else if (!deadlineChanged && !intakeChanged) message = "Both verdicts stayed the same with this evidence.";
+    field("decision").hidden = result.inputs.wording !== "approved";
+    field("decision-title").textContent = result.approval.title;
+    field("decision-why").textContent = result.approval.reason +
+      (result.approval.missing.length ? " Missing evidence: " + result.approval.missing.join("; ") + "." : "");
+    renderRecords(result);
+    field("correction").replaceChildren();
+    for (const line of result.correction) {
+      const item = add(field("correction"), "li", line.text + " ");
+      for (const evidence of line.evidence) {
+        const link = add(item, "a", "Evidence: " + evidence.label + (evidence.url ? " ↗" : ""));
+        link.href = evidence.url || evidence.anchor;
+      }
     }
-    field("change").textContent = message;
+    field("change").textContent = changeMessage(result);
     previous = result;
+    lastRecord = result.record;
+    field("download").disabled = false;
+    field("findings").dataset.state = "fresh";
+    field("findings").setAttribute("aria-busy", "false");
     field("findings").hidden = false;
-    field("replay").textContent = result.receipt?.application === application ? "Replay without a receipt →" : "Replay with a matching receipt →";
-    if (focus) field("findings-title").focus();
+    field("replay").textContent = result.intake.status === "received" ? "Replay without a receipt →" : "Replay with a matching receipt →";
+    if (focus) {
+      const heading = field("findings-title");
+      heading.focus();
+      if (window.matchMedia("(max-width: 680px)").matches) {
+        heading.scrollIntoView({block: "start", behavior: "instant"});
+      }
+    }
   }
-  field("check").addEventListener("click",() => show(true));
+
+  async function run(focus = false) {
+    const token = gate.begin();
+    markStale();
+    try {
+      // Late-bound on purpose: whatever call finishes last must still lose to the newest run.
+      const result = await V.assess(inputs(), {SQL: await sql()});
+      if (gate.isCurrent(token)) render(result, focus);
+    } catch (error) {
+      if (!gate.isCurrent(token)) return;
+      field("change").textContent = "The check could not complete: " + error.message;
+      field("findings").hidden = false;
+    }
+  }
+
+  // FV-5: verdicts stay hidden until the visitor answers this question or explicitly skips it.
+  // Inserted by script so every page that loads this verifier (exhibit/verify.html, the root page) gets it.
+  let answer = null;
+  const question = document.createElement("div");
+  question.id = "family-question";
+  question.className = "family-question";
+  question.hidden = true;
+  question.setAttribute("role", "group");
+  question.setAttribute("aria-labelledby", "family-question-title");
+  const prompt = add(question, "p", "Before you see the records: would you tell this family the deadline had passed?");
+  prompt.id = "family-question-title";
+  prompt.tabIndex = -1;
+  const choices = add(question, "div", undefined, "actions");
+  const answers = {yes: "Yes, it had passed", no: "No, it was still open", skip: "Skip and show the evidence"};
+  for (const [choice, label] of Object.entries(answers)) {
+    const button = add(choices, "button", label, choice === "skip" ? "quiet" : "primary");
+    button.type = "button";
+    button.id = "answer-" + choice;
+    button.addEventListener("click", () => {
+      answer = choice;
+      question.hidden = true;
+      note.textContent = choice === "skip" ? "You skipped the question. The records are below."
+        : "You answered: " + label.toLowerCase() + ". Compare that with the records below.";
+      note.hidden = false;
+      active = true;
+      run(true);
+    });
+  }
+  const note = document.createElement("p");
+  note.id = "family-answer";
+  note.hidden = true;
+  field("check").after(question, note);
+  field("check").addEventListener("click", () => {
+    if (!answer) {
+      question.hidden = false;
+      prompt.focus();
+      return;
+    }
+    active = true;
+    run(true);
+  });
+  for (const id of ["receipt", "day", "packet", "claim", "county", "wording"]) {
+    field(id).addEventListener("change", () => {
+      syncSentence();
+      if (active) run();
+    });
+  }
+  field("replay").addEventListener("click", () => {
+    field("receipt").value = field("receipt").value === "match" ? "draft" : "match";
+    active = true;
+    run(true);
+  });
   field("reset").addEventListener("click", () => {
-    for (const id of ["day","receipt","claim","packet"]) field(id).selectedIndex = 0;
-    field("claimed-text").textContent = displayDate(field("claim").value);
-    field("findings").hidden = true;
-    field("answer").querySelector("details").open = false;
+    for (const id of ["day", "receipt", "claim", "packet", "county", "wording"]) field(id).selectedIndex = 0;
+    syncSentence();
+    gate.invalidate();                        // a run still in flight must not reappear
+    active = false;
+    answer = null;                            // FV-5: a reset visitor is asked again
+    question.hidden = true;
+    note.hidden = true;
+    note.textContent = "";
+    // Discard the rendered verdicts too, so none exist in the page before the next answer.
+    for (const id of ["deadline-title", "deadline-why", "program-date", "coverage-line", "intake-title", "intake-why",
+      "decision-title", "decision-why", "change"]) field(id).textContent = "";
+    for (const id of ["notices", "records", "correction"]) field(id).replaceChildren();
     previous = null;
+    lastRecord = null;
+    replayToken++;
+    field("download").disabled = true;
+    field("findings").hidden = true;
+    field("findings").dataset.state = "fresh";
+    field("findings").setAttribute("aria-busy", "false");
+    field("replay-file").value = "";
+    field("replay-result").replaceChildren();
+    field("answer").querySelector("details").open = false;
     field("check").focus();
   });
+  field("download").addEventListener("click", () => {
+    if (!lastRecord) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(lastRecord, null, 2)], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "blackout-evidence.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  field("replay-file").addEventListener("change", async () => {
+    const out = field("replay-result");
+    out.replaceChildren();
+    const file = field("replay-file").files[0];
+    if (!file) return;
+    const token = ++replayToken;
+    let saved;
+    try { saved = JSON.parse(await file.text()); }
+    catch { if (token === replayToken) add(out, "p", "This file is not valid JSON, so nothing was replayed.", "mismatch"); return; }
+    const result = await V.replay(saved, {SQL: await sql()});
+    if (token !== replayToken) return;
+    if (result.ok) {
+      const ref = saved.receipt ? " receipt " + saved.receipt.receipt_ref + "," : " no receipt,";
+      add(out, "p", "Replay matches. A fresh database reproduced the saved" + ref + " packet fingerprint, applicant view and both verdicts (snapshot " + saved.snapshot + ").", "match");
+      return;
+    }
+    add(out, "p", "Replay mismatch. The saved file and a fresh run disagree on: " + result.differences.map(d => d.field).join(", ") + ".", "mismatch");
+    const list = add(out, "ul");
+    const short = value => { const text = JSON.stringify(value) ?? "undefined"; return text.length > 110 ? text.slice(0, 107) + "…" : text; };
+    for (const difference of result.differences) {
+      add(list, "li", difference.field + " — saved " + short(difference.saved) + " · fresh run " + short(difference.recomputed));
+    }
+  });
+
   const film = field("film");
   const player = film.querySelector("video");
   field("watch").addEventListener("click", () => {
@@ -91,20 +267,5 @@
   });
   field("close-film").addEventListener("click", () => film.close());
   film.addEventListener("close", () => player.pause());
-  for (const id of ["receipt","day","packet","claim"]) field(id).addEventListener("change",() => {
-    field("claimed-text").textContent = displayDate(field("claim").value);
-    if (previous) show();
-  });
-  field("replay").addEventListener("click",() => {
-    field("receipt").value = field("receipt").value === "match" ? "draft" : "match";
-    show(true);
-  });
-  field("download").addEventListener("click",() => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(assess(),null,2)],{type:"application/json"}));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "blackout-evidence.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url),1000);
-  });
+  syncSentence();
 })();

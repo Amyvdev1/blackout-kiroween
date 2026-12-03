@@ -1,0 +1,7 @@
+[
+  {
+    "command": "node check-real-cases.cjs",
+    "exit": 0,
+    "output": "10 sourced cases; 17 exercise links; postage, restore gates, retry, partial dispatch, replay, payment handoff and mobile navigation passed."
+  }
+]

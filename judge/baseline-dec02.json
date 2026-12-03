@@ -1,0 +1,32 @@
+{
+  "branch": "kiro/persisted-intake-dec02",
+  "base": "d1ec2d7b6bb4405febc4c2b6f5277859227446fb",
+  "setup": "Temporary judge script copies with only the exhibit paths and localhost port pointed at this worktree. Assertions unchanged. Edge; synthetic cases.",
+  "checks": [
+    {
+      "command": "node check-county-release-dec02.cjs",
+      "exit": 0,
+      "output": "desktop 1280 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}\nphone 390 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}"
+    },
+    {
+      "command": "node check-general-review.cjs",
+      "exit": 1,
+      "output": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"<repo>/exhibit/verify.html\", waiting until \"load\"\u001b[22m\n\n    at verify (<baseline-copy>\\check-general-review.cjs:12:16) {\n  log: [\n    `  - navigating to \"<repo>/exhibit/verify.html\", waiting until \"load\"`\n  ],\n  name: 'TimeoutError'\n}"
+    },
+    {
+      "command": "node check-real-cases.cjs",
+      "exit": 0,
+      "output": "10 sourced cases; 17 exercise links; postage, restore gates, retry, partial dispatch, replay, payment handoff and mobile navigation passed."
+    },
+    {
+      "command": "node check-all-screens.cjs",
+      "exit": 0,
+      "output": "pixel: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\nlandscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\ndesktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\niphone: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed"
+    },
+    {
+      "command": "node check-tool-directory.cjs",
+      "exit": 0,
+      "output": "Both directories, local targets, date and calculation example, mode deep links, native navigation transition, reduced-motion result and four widths passed."
+    }
+  ]
+}

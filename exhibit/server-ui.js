@@ -2,6 +2,8 @@
 (() => {
   const byId = id => document.getElementById(id);
   const backup = byId("server-backup");
+  const requestedBackup = new URLSearchParams(location.search).get("backup");
+  if (Array.from(backup.options).some(option=>option.value===requestedBackup)) backup.value=requestedBackup;
   const version = byId("server-version");
   const point = byId("server-point");
   const note = byId("server-note");

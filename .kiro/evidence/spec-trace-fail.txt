@@ -1,0 +1,56 @@
+Command: node exhibit/check-spec-trace.cjs
+Run at: 2026-12-02T18:29:18.339Z
+State: the single [R-program] assertion removed from exhibit/check-intake.cjs line 187
+Exit code: 1
+
+requirements: .kiro/specs/persisted-intake/requirements.md (14 IDs)
+tests:        exhibit/check-intake.cjs, exhibit/check-verify-ui.cjs
+
+COVERED R-commit          4 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:79  R-commit the verdict follows the stored bytes, not the control label
+COVERED R-match           2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:94  R-match a receipt must match: other applicant, other draft, unreadable receiver
+           exhibit/check-intake.cjs:108  R-match a receipt must match: other applicant, other draft, unreadable receiver
+COVERED R-retry           1 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:129  R-retry retries, repeated checks and replays never create a second intake row
+COVERED R-approval        2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:150  R-approval received is not approved; wording alone changes neither deadline nor receipt
+           exhibit/check-intake.cjs:154  R-approval received is not approved; wording alone changes neither deadline nor receipt
+MISSING R-program         0 tagged assertion(s),  2 test name(s)
+COVERED R-nocounties      2 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:251  R-nocounties a notice that names no counties establishes none, for any county; the program
+           exhibit/check-intake.cjs:254  R-nocounties a notice that names no counties establishes none, for any county; the program
+COVERED R-county          3 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:274  R-county Buncombe stays supported after the March 7 extension, Wake stays unverified, wron
+           exhibit/check-intake.cjs:279  R-county Buncombe stays supported after the March 7 extension, Wake stays unverified, wron
+           exhibit/check-intake.cjs:301  R-county coverage comes from dated notice data, never from a county name
+COVERED R-agree           2 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:326  R-agree verdict, correction, export and replay agree on every coverage outcome
+           exhibit/check-intake.cjs:355  R-agree verdict, correction, export and replay agree on every coverage outcome
+COVERED R-independence    3 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:367  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+           exhibit/check-intake.cjs:380  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+           exhibit/check-intake.cjs:381  R-independence a receipt cannot change a deadline, and a notice cannot change a receipt
+COVERED R-replay          3 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:411  R-replay replay recomputes from fresh storage and exposes every tampered field
+           exhibit/check-intake.cjs:421  R-replay replay recomputes from fresh storage and exposes every tampered field
+           exhibit/check-verify-ui.cjs:249  R-replay download carries a checksum, and replay from a saved file matches or exposes each
+COVERED R-stale           2 tagged assertion(s),  3 test name(s)
+           exhibit/check-intake.cjs:398  R-stale only the newest run may render; an older run finishing late is discarded
+           exhibit/check-verify-ui.cjs:272  R-stale a superseded run that finishes late cannot render or re-enable the download
+COVERED R-header          3 tagged assertion(s),  1 test name(s)
+           exhibit/check-verify-ui.cjs:200  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:201  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:227  R-header the case header follows the selected county immediately, switches back, and reset
+COVERED R-scope           1 tagged assertion(s),  2 test name(s)
+           exhibit/check-intake.cjs:453  R-scope the dropdown fixture is gone and the scope labels are present
+COVERED R-compat          2 tagged assertion(s),  1 test name(s)
+           exhibit/check-intake.cjs:240  R-compat the 24 original preview combinations: 18 unchanged, 6 deliberately changed (March
+           exhibit/check-intake.cjs:455  R-scope the dropdown fixture is gone and the scope labels are present
+
+FAIL  R-program has no tagged assertion (it appears only in test names, which check nothing)
+
+SPEC TRACE FAIL (1 problem(s))

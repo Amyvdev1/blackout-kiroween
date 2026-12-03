@@ -1,0 +1,29 @@
+hook file : verify-intake.json
+hook name : Check the persisted intake verifier
+trigger   : PostFileSave   matcher: exhibit[\\/](verify[^\\/]*\.(js|html|css)|check-intake\.cjs|independent_intake_reader\.py)$
+  matcher FIRES   exhibit\verify.js
+  matcher FIRES   exhibit/verify-case.js
+  matcher FIRES   exhibit\verify.html
+  matcher FIRES   exhibit/check-intake.cjs
+  matcher ignores exhibit/index.html
+  matcher ignores exhibit/server-ui.js
+  matcher ignores tests/test_recovery.py
+invoked   : 2026-12-02T16:28:14.495Z  (manual run of the hook's command; not fired by the Kiro IDE event loop)
+command   : node exhibit/check-intake.cjs
+--- command output ---
+PASS  R1/R2 commit boundary: only the committed run leaves a row, and the applicant sees the same timeout
+PASS  R1 the verdict follows the stored bytes, not the control label
+PASS  R3 a receipt must match: other applicant, other draft, unreadable receiver
+PASS  R4 retries, repeated checks and replays never create a second intake row
+PASS  R5 received is not approved; wording alone changes neither deadline nor receipt
+PASS  R6 deadline acceptance matrix from the dated packet
+PASS  R11 the 24 original preview combinations keep their original results
+PASS  R7 a receipt cannot change a deadline, and a notice cannot change a receipt
+PASS  R8 only the newest run may render; an older run finishing late is discarded
+PASS  R9 replay recomputes from fresh storage and exposes every tampered field
+PASS  R1/R10 the dropdown fixture is gone and the scope labels are present
+PASS  validation: unsupported options and applications are refused
+PASS  hash: pure SHA-256 matches Node crypto on edge lengths and Unicode
+
+13 passed, 0 failed, 13 total
+--- exit code 0 ---

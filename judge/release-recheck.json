@@ -1,0 +1,27 @@
+[
+  {
+    "command": "node check-general-review.cjs",
+    "exit": 0,
+    "output": "Local browser review passed including links, 4 widths, stale results, both worked examples, original source removal, custom inputs, human decision, export, live Wikipedia revision and offline failure."
+  },
+  {
+    "command": "node check-county-release-dec02.cjs",
+    "exit": 0,
+    "output": "desktop 1280 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}\nphone 390 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}"
+  },
+  {
+    "command": "node check-real-cases.cjs",
+    "exit": 1,
+    "output": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('link', { name: 'Explore real-world cases' })\n    - locator resolved to <a class=\"source\" href=\"cases.html\">Explore real-world cases \u2197</a>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n\n    at main (<runner>\\check-real-cases.cjs:11:104) {\n  log: [\n    \"  - waiting for getByRole('link', { name: 'Explore real-world cases' })\",\n    '    - locator resolved to <a class=\"source\" href=\"cases.html\">Explore real-world cases \u2197</a>',\n    '  - attempting click action',\n    '    - waiting for element to be visible, enabled and stable'\n  ],\n  name: 'TimeoutError'\n}"
+  },
+  {
+    "command": "node check-all-screens.cjs",
+    "exit": 1,
+    "output": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:56814/\", waiting until \"load\"\n\n    at review (<runner>\\check-all-screens.cjs:36:16)\n    at async <runner>\\check-all-screens.cjs:85:5 {\n  log: [\n    '  - navigating to \"http://127.0.0.1:56814/\", waiting until \"load\"'\n  ],\n  name: 'TimeoutError'\n}"
+  },
+  {
+    "command": "node check-tool-directory.cjs",
+    "exit": 0,
+    "output": "Both directories, local targets, date and calculation example, mode deep links, native navigation transition, reduced-motion result and four widths passed."
+  }
+]

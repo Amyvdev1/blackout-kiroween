@@ -23,30 +23,31 @@
 #incident-next{padding:12px 14px;background:#1e2b3a;border-radius:11px}
 @media(max-width:650px){.service-states{grid-template-columns:1fr}.service-states>div{display:flex;justify-content:space-between;align-items:center}.service-states dd{margin:0}.case-form label{flex-basis:100%}.evidence-list>div{grid-template-columns:1fr;gap:0}.case-actions button{flex:1 1 140px}}
 </style>
+<link rel="stylesheet" href="studio.css">
 <script defer src="vendor/sql-asm.js"></script>
 <script defer src="server-engine.js"></script>
 <script defer src="incident-engine.js"></script>
 <script defer src="incident-replay.js"></script>
 <script defer src="incident-ui.js"></script>
+<script src="navigation-motion.js"></script>
+<link rel="stylesheet" href="../judge/orientation.css">
 </head>
-<body>
+<body class="lab-page">
 <a class="skip-link" href="#incident-form">Skip to incident controls</a>
-<aside class="app-sidebar" aria-label="BLACKOUT navigation">
-<div><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div><p class="sidebar-subtitle">Recovery decision workspace</p></div>
-<p class="nav-label">Workspace</p>
-<nav class="app-nav" aria-label="Recovery modes">
-<a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span>Payment recovery</a>
-<a class="nav-button" href="server.html"><span class="nav-icon" aria-hidden="true">⌘</span>Server recovery lab</a>
-<a class="nav-button" href="incident.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Incident desk</a>
-</nav>
-<div class="sidebar-foot"><strong>Synthetic lab</strong>Runs locally in your browser.</div>
-</aside>
+<header class="mast"><div class="bar"><a class="brand" href="index.html" aria-label="BLACKOUT home"><span class="mark" aria-hidden="true"></span>BLACKOUT</a><nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a><a href="index.html#tools">All tools</a></nav></div></header>
 <main class="app-main incident">
 <header class="app-topbar"><div class="breadcrumb"><span>BLACKOUT</span><span>/</span><strong>Incident desk</strong></div><span class="topbar-tag">Local SQLite</span></header>
 <section class="hero"><div class="hero-copy"><h1>Should the warehouse <em>ship three again?</em></h1>
-<p class="intro">A customer ordered three units. After an outage, the restored queue still says “ship three.” You can reopen order lookup while you check the payment and ask the warehouse what already shipped.</p></div><aside class="hero-aside" aria-label="Conceptual queue artwork"><figure class="hero-art"><img src="assets/art/blackout-queue.webp" width="960" height="640" alt="" decoding="async"><figcaption>Queue replay · conceptual illustration</figcaption></figure></aside></section>
+<div class="case-opening" aria-label="Case briefing">
+  <p><strong>Your role:</strong> You're the shipping lead.</p>
+  <p><strong>What happened:</strong> After an outage, the queue says to ship three units.</p>
+  <p><strong>What you're deciding:</strong> What can the team still send?</p>
+  <p><strong>What to look for:</strong> Check what was paid, shipped or canceled.</p>
+  <p><strong>What you'll learn:</strong> How to avoid sending an order twice.</p>
+</div><a class="challenge-start" href="#incident-form">Open a case ↓</a></div><aside class="hero-aside" aria-label="Conceptual queue artwork"><figure class="hero-art"><img src="assets/art/blackout-queue.webp" width="960" height="640" alt="" decoding="async"><figcaption>Queue replay · conceptual illustration</figcaption></figure></aside></section>
 <section class="workspace-shell" aria-label="Incident workspace">
 <h2>Open a case</h2>
+<p><a href="cases.html#ship">How LEGO tracks split shipments</a> · <a href="cases.html#handoff">GitHub’s staged recovery</a></p>
 <form id="incident-form" class="case-form"><label>Case ID<input id="incident-seed" value="SHIFT-01" required maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" title="Use up to 32 letters, numbers, hyphens or underscores."></label>
 <label>Incident<select id="incident-scenario">
 <option value="partial">Partial shipment</option><option value="cancelled">One unit canceled</option><option value="unavailable">Warehouse evidence unavailable</option><option value="payee">Payment recipient mismatch</option>
@@ -71,5 +72,11 @@
 <ol id="incident-timeline" class="timeline"></ol><div class="case-actions"><a id="incident-download" hidden>Download shift handoff (Markdown)</a><a id="incident-replay-link" hidden>Open verified replay</a></div></section>
 </div></section>
 <p id="incident-replay-status" aria-live="polite"></p>
+<footer class="lab-links"><nav class="app-nav" aria-label="Recovery modes">
+<a class="nav-button" href="answers.html">Evidence desk ↗</a><a class="nav-button" href="cases.html">Real cases ↗</a>
+<a class="nav-button" href="index.html#live"><span class="nav-icon" aria-hidden="true">↗</span>Payment recovery</a>
+<a class="nav-button" href="server.html"><span class="nav-icon" aria-hidden="true">⌘</span>Server recovery lab</a>
+<a class="nav-button" href="incident.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Incident desk</a>
+</nav></footer>
 </main><script defer src="cinematic.js"></script>
 </body></html>

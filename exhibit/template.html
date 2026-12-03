@@ -8,25 +8,37 @@
 <meta name="description" content="A restored ledger is not a recovered system. Inspect recorded synthetic receiver evidence and decide which BLACKOUT recovery plan you would reopen.">
 <title>BLACKOUT · The False Recovery Challenge</title>
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="tools-directory.js"></script>
+<script src="navigation-motion.js"></script>
+<link rel="stylesheet" href="../judge/orientation.css">
+<link rel="stylesheet" href="plan-explanations.css">
 </head>
 <body>
 <a class="skip-link" href="#workspace">Skip to recovery challenge</a>
 <main class="app-main green-console" data-active-mode="inspect">
 <header>
-  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></div>
-  <nav aria-label="Recovery labs"><a href="verify.html">Verify an AI answer</a><a href="server.html">Server recovery lab</a><a href="incident.html">Incident desk</a></nav>
+  <a class="brand" href="index.html" aria-label="BLACKOUT home"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark">BLACKOUT</span></a>
+  <nav class="studio-nav" aria-label="BLACKOUT studio"><a href="answers.html">Evidence desk</a><a aria-current="page" href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a><a href="#tools">All tools</a></nav>
 
 </header>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <div class="kicker">The system is back. Is it safe?</div>
-    <h1 id="hero-title">The ledger survived.<em>What happens next?</em></h1>
-    <p class="intro">You’re on call after a payment outage. One transfer was canceled. Another was approved. <strong>All three plans restore the same account records.</strong> What happens when the queue resumes?</p>
-    <a class="challenge-start" href="#workspace">Choose a recovery plan <span aria-hidden="true">↓</span></a>
+    <h1 id="hero-title">Ghost transactions.<em>Which payment comes back?</em></h1>
+    <div class="case-opening" aria-label="Case briefing">
+      <p><strong>Your role:</strong> You're on call for payments.</p>
+      <p><strong>What happened:</strong> Two transfers were queued. One was canceled.</p>
+      <p><strong>What you're deciding:</strong> Which plan can safely reopen payments?</p>
+      <p><strong>What to look for:</strong> Match each instruction to its payment receipt.</p>
+      <p><strong>What you'll learn:</strong> How to spot a canceled payment that went through.</p>
+    </div>
+    <a class="challenge-start" id="start-fresh" href="#live">Run the three recoveries <span aria-hidden="true">↓</span></a>
+    <a class="film-entry" href="verify.html">Explore the Helene case <span aria-hidden="true">↗</span></a>
   </div>
   <aside class="hero-aside" aria-label="Conceptual recovery artwork">
     <figure class="hero-art">
-      <img src="assets/art/blackout-obsidian-core.webp" width="832" height="1040" alt="" fetchpriority="high" decoding="async">
+      <img src="assets/art/amethyst-core.webp" width="1440" height="960" alt="" fetchpriority="high" decoding="async">
       <figcaption><span class="art-label">BLACKOUT / CORE</span><span>Concept art, not evidence</span></figcaption>
     </figure>
   </aside>
@@ -38,13 +50,14 @@
 <p>The earlier queue sent both $250 transfers, including the canceled one. Pausing the queue sent neither. Only the later queue sent the approved transfer alone.</p>
 <p><a href="evidence.json">Read the recorded receipts</a> or enable JavaScript to run your own case.</p></section></noscript>
 <nav class="app-nav" aria-label="Recovery modes">
-    <button type="button" class="nav-button" data-mode="inspect" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
-    <button type="button" class="nav-button" data-mode="predict" aria-pressed="false"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="nav-button" id="inspect" data-mode="inspect" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▤</span><span>Recorded plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="nav-button" id="predict" data-mode="predict" aria-pressed="false"><span class="nav-icon" aria-hidden="true">◇</span><span>Blind prediction</span><span class="nav-chevron" aria-hidden="true">›</span></button>
     <button type="button" class="nav-button" data-mode="compare" aria-pressed="false"><span class="nav-icon" aria-hidden="true">⇄</span><span>Compare plans</span><span class="nav-chevron" aria-hidden="true">›</span></button>
     <button type="button" class="nav-button" data-mode="live" aria-pressed="false"><span class="nav-icon" aria-hidden="true">↗</span><span>Fresh recovery</span><span class="nav-chevron" aria-hidden="true">›</span></button>
   </nav>
 <span id="app-location" hidden>Recorded plans</span>
 <section class="workspace-shell" aria-labelledby="workspace-title">
+<p><a href="cases.html#orders">Knight Capital and replaying orders</a> · <a href="cases.html#retry">Payment retries</a> · <a href="cases.html#handoff">Shift handoffs</a></p>
 <div class="workspace-heading" id="workspace" tabindex="-1">
   <h2 id="workspace-title">Would you reopen this system?</h2>
 <div class="entry" id="mode-control" hidden>
@@ -56,8 +69,15 @@
 
 </div>
 <section id="live" class="panel" aria-labelledby="live-title" hidden>
-  <div class="live-header"><div><span class="section-index">Your inputs / fresh execution</span><h2 id="live-title">Run a fresh recovery</h2></div><span class="live-scope">Browser SQLite<br>Local simulation, not a server restart</span></div>
-  <p class="live-description">Choose a transfer amount and restore plan. Your browser creates a new SQLite database, executes the plan, and reads back the receipts. All payments are simulated.</p>
+  <div class="receiver-frame">
+    <img class="receiver-image" src="assets/art/receipt-reader.webp" width="1800" height="753" alt="" decoding="async">
+    <div class="frame-copy"><p class="frame-label">Payment recovery lab</p>
+      <h2 id="live-title">What actually<br><em>arrived?</em></h2>
+      <p>One payment was canceled. One was approved. Restore the queue and see what reached the receiver.</p>
+      <div class="frame-actions"><button type="button" id="guided-run">Compare all three plans <span aria-hidden="true">↘</span></button><a href="#live-form">Set up a run ↓</a></div>
+    </div>
+  </div>
+  <div class="lab-caption"><span>Browser SQLite · Simulated payments</span><a class="lab-thumbnail" href="index.html"><img src="assets/art/amethyst-core.webp" width="72" height="48" alt="">Recorded challenge ↗</a><a href="server.html">Server restore ↗</a><a href="incident.html">Incident desk ↗</a></div>
   <div class="live-layout"><div class="scenario-card"><form id="live-form">
   <div class="setup-step"><span>01</span><h3>Configure the scenario</h3></div>
   <div class="case-fields"><label class="field">Case ID<input id="live-id" type="text" maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" value="CASE-01" required aria-describedby="id-hint"><small id="id-hint">Use letters, numbers, dashes or underscores.</small></label><label class="field">Amount per transfer (USD)<input id="live-amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" value="250.00" required></label></div>
@@ -69,7 +89,7 @@
   <label class="receiver-switch"><input id="live-already" type="checkbox"> Start with a receipt for the canceled transfer</label><div class="actions wide"><button type="submit" id="run-live">Run recovery</button><button type="submit" id="run-all-live" class="secondary">Run all three plans</button></div>
 </form></div><div class="run-monitor">
   <div class="monitor-top"><strong>Execution results</strong><span id="monitor-state" class="monitor-state" data-state="idle">Awaiting run</span></div>
-  <div id="live-idle" class="live-idle"><div class="idle-orbit" aria-hidden="true"><span>↗</span></div><h3>Your results will appear here.</h3><p>Run one recovery or compare all three. Receipts, decisions and retry evidence are shown only after the database run completes.</p><small>No execution results yet</small></div>
+  <div id="live-idle" class="live-idle"><img src="assets/art/blackout-receiver.webp" alt="" width="300" height="180"><h3>Waiting for receipts</h3><p>Run a plan to inspect the payments recorded by its receiver.</p></div>
 
   <div aria-live="polite" aria-atomic="true" id="live-status"></div>
   <section id="live-result" aria-labelledby="live-verdict" hidden>
@@ -84,8 +104,13 @@
     <p id="live-all-retry"></p>
     <table aria-label="Fresh plan comparison"><thead><tr><th scope="col">Recovery plan</th><th scope="col">Original payment receipts</th><th scope="col">Decision</th></tr></thead><tbody id="live-all-rows"></tbody></table>
     <p>Each plan started in its own database with the same inputs. The report also includes the separate retry test for any accepted plan.</p>
+    <button type="button" id="change-receiver">Start with the canceled payment already delivered</button>
+    <details id="kiro-trace"><summary>How Kiro tested this decision</summary>
+      <p>The December 1 Kiro specification requires every recovery to stay offline if the receiver already holds the canceled payment. The Python regression reads the persisted receipt. This browser control reproduces the same starting condition in a fresh SQLite run.</p>
+      <p><a href="https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/specs/already-delivered/requirements.md">Read the Kiro requirement ↗</a> · <a href="https://github.com/Amyvdev1/blackout-kiroween/blob/main/tests/test_already_delivered.py">Inspect the regression ↗</a></p>
+    </details>
   </section>
-  <div class="run-downloads"><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
+  <div class="run-downloads"><a id="review-recovery" hidden>Check these results in the evidence desk ↗</a><a id="download-live" hidden>Download this run as JSON</a><a id="download-handoff" hidden>Download shift handoff (Markdown)</a></div>
 </div></div>
   <details id="crash-evidence">
     <summary>Inspect recorded worker crash evidence</summary>
@@ -132,6 +157,9 @@
   <p id="score"></p>
   <ol id="decision-list"></ol>
   <button type="button" id="start-over" class="secondary">Start again</button>
+  <details><summary>What should I look for in a recovery plan?</summary>
+    <p>A reviewer who tried the payment drill wanted more context about the decision. Imagine you are the person who must reopen payments after an outage. Find the canceled transfer, then check the receiver’s record. Could restarting this queue send money the customer canceled?</p>
+  </details>
 </section>
 <section id="compare" class="panel" aria-label="Plan comparison" hidden>
   <div class="panel-topline"><span class="section-index">Two plans / same ledger</span><span class="meta">Recorded receiver evidence</span></div>
@@ -139,6 +167,14 @@
   <div class="plan-selects"><label>First plan<select id="compare-left"></select></label><label>Second plan<select id="compare-right"></select></label></div>
   <table id="comparison" aria-label="Receiver receipts by plan"><thead><tr><th scope="col">Transfer</th><th scope="col" id="head-left"></th><th scope="col" id="head-right"></th></tr></thead><tbody></tbody></table>
 </section>
+</section>
+<section class="tools-directory" id="tools" aria-labelledby="tools-heading">
+  <h2 id="tools-heading" tabindex="-1">What can BLACKOUT do?</h2>
+  <div class="tools-resources">
+    <div><h3>Real-world cases</h3><p>Read the original sources behind ten decisions and try the matching exercise.</p><a href="cases.html">Browse the cases ↗</a></div>
+    <div><h3>Reproduce a recovery</h3><p>Run the 16-candidate search in Python, restart the worker, compare saved runs and export a recovery brief.</p><a href="../recovery_lab.ipynb" download>Download the notebook ↓</a> <a href="https://github.com/Amyvdev1/blackout-kiroween#inspect-your-own-run">Read the CLI instructions ↗</a></div>
+  </div>
+  <noscript><p><a href="answers.html">Evidence desk</a> · <a href="verify.html">Historical exercise</a> · <a href="index.html">Payment recovery</a> · <a href="server.html">Server restore</a> · <a href="incident.html">Shipment incidents</a></p></noscript>
 </section>
 <section class="story" aria-labelledby="story-title">
   <div class="story-heading"><div><span class="section-index">01—03 / Follow the effect</span><h2 id="story-title">Restoration is only the beginning.</h2></div><p>A recovery has three parts. The last one is where intentions become observable effects.</p></div>
@@ -183,6 +219,7 @@
 </main>
 <script type="application/json" id="record">{{RUN_DATA}}</script>
 <script type="application/json" id="crash-record">{{CRASH_DATA}}</script>
+<script src="plan-explanations.js"></script>
 <script>
 "use strict";
 const record = JSON.parse(document.getElementById("record").textContent);
@@ -325,6 +362,12 @@ function decide(action) {
   }
   explanation.textContent = findings.join(" ");
   feedback.replaceChildren(title,explanation);
+  if (!safe) {
+    // FV-1/FV-2: from the Python engine's reason codes and the rows it recorded for this plan.
+    const X = BlackoutPlanExplain;
+    feedback.append(X.render(X.explain({reasons:active.reasons || [], operations:X.fromRecorded(record.operations),
+      receipts:X.fromRecordedReceipts(active.receipts)})));
+  }
   feedback.dataset.verdict = active.status;
   const verification = document.getElementById("verification-state");
   verification.dataset.verdict = active.status;
@@ -463,9 +506,20 @@ async function loadEngine() {
   if (typeof window.BlackoutLive?.run !== "function") throw new Error("Missing database engine");
 }
 function clearLive() {
+  const reviewLink = document.getElementById("review-recovery");
+  reviewLink.hidden = true;
+  reviewLink.removeAttribute("href");
   liveVersion++;
   liveResult.hidden = true;
   liveAllResult.hidden = true;
+  // FV-4: remove earlier outcomes from the DOM, not just from view, and drop any decision still pending.
+  pendingAll = null;
+  decisionLog = [];
+  planDecision.hidden = true;
+  for (const id of ["live-all-rows", "live-receipts"]) document.getElementById(id).replaceChildren();
+  document.getElementById("live-all-explanations")?.replaceChildren();
+  for (const id of ["live-all-summary", "live-all-retry", "live-verdict", "live-finding", "live-proof"]) document.getElementById(id).textContent = "";
+  for (const id of ["decision-record", "live-explanation"]) document.getElementById(id)?.remove();
   for (const link of [downloadLive,downloadHandoff]) {
     if (link.hasAttribute("href")) {
       URL.revokeObjectURL(link.href);
@@ -528,14 +582,121 @@ function renderLive(result, inputs) {
     "SQLite closed and reopened the database in this browser. Receipts for " + result.probeId +
     " before posting, after posting, after reopening, and after retrying the same ID: " + result.restartCounts.join(" → ") + "." :
     "The database stopped at the payment check. The reopen and retry test did not run.";
+  document.getElementById("live-explanation")?.remove();
+  if (!accepted) {
+    const box = liveExplanation(result, inputs);
+    box.id = "live-explanation";
+    document.getElementById("live-finding").after(box);
+  }
   liveResult.dataset.verdict = result.status;
   liveResult.hidden = false;
   liveStatus.textContent = "";
   verdict.focus();
 }
-function renderAllLive(results) {
+// FV-1/FV-2: explanation from the browser engine's reason codes and the ledger and receiver rows it read.
+function liveExplanation(result, inputs) {
+  return BlackoutPlanExplain.render(BlackoutPlanExplain.explain({reasons:result.reasons, operations:result.ledger,
+    receipts:result.receipts, context:{preexisting:inputs.alreadyDelivered ? [result.cancelledId] : [], restartCounts:result.restartCounts}}));
+}
+// FV-4: the comparison stays out of the DOM until the visitor has made a first decision.
+const planNames = () => Object.fromEntries([...document.getElementById("live-plan").options].map(option => [option.value, option.textContent]));
+const choiceName = value => value === "none" ? "Keep all three offline" : "Reopen with “" + planNames()[value] + "”";
+let pendingAll = null;
+let decisionLog = [];
+const planDecision = document.createElement("form");
+planDecision.id = "plan-decision";
+planDecision.hidden = true;
+planDecision.noValidate = false;
+{
+  const set = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.id = "plan-decision-title";
+  legend.tabIndex = -1;
+  legend.textContent = "Three recoveries finished. Before you see what arrived: which plan would you reopen?";
+  set.append(legend);
+  for (const value of ["earlier", "paused", "later", "none"]) {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "first-decision";
+    radio.value = value;
+    radio.required = true;
+    label.append(radio, value === "none" ? "None. Keep all three offline" : planNames()[value]);
+    set.append(label);
+  }
+  const note = document.createElement("p");
+  note.textContent = "Your choice is recorded before the receipts appear.";
+  const reveal = document.createElement("button");
+  reveal.type = "submit";
+  reveal.id = "reveal-outcomes";
+  reveal.textContent = "Reveal the three outcomes";
+  planDecision.append(set, note, reveal);
+}
+liveAllResult.before(planDecision);
+function askFirstDecision(results, inputs) {
+  pendingAll = {version:liveVersion, results, inputs};
+  planDecision.reset();
+  planDecision.hidden = false;
+  document.getElementById("plan-decision-title").focus();
+}
+planDecision.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!pendingAll || pendingAll.version !== liveVersion) return;
+  const choice = new FormData(planDecision).get("first-decision");
+  if (!choice) return;
+  const {results, inputs} = pendingAll;
+  pendingAll = null;
+  decisionLog = [{stage:"before reveal", choice}];
+  planDecision.hidden = true;
+  prepareDownload("all", inputs, results, decisionLog);
+  renderAllLive(results, inputs);
+});
+function renderDecisionRecord(results, inputs) {
+  const box = document.createElement("div");
+  box.id = "decision-record";
+  const first = decisionLog[0];
+  const accepted = results.filter(result => result.status === "accepted").map(result => result.plan);
+  const correct = first.choice === "none" ? !accepted.length : accepted.includes(first.choice);
+  const summary = document.createElement("p");
+  summary.id = "first-decision-result";
+  summary.textContent = "Your first decision: " + choiceName(first.choice) + ". " + (correct
+    ? "That matches the receipts."
+    : "The receipts point elsewhere: " + (accepted.length ? accepted.map(choiceName).join(", ") : "keep all three offline") + ".");
+  const label = document.createElement("label");
+  label.textContent = "Change your decision after seeing the outcomes";
+  const select = document.createElement("select");
+  select.id = "change-decision";
+  for (const value of ["earlier", "paused", "later", "none"]) select.add(new Option(choiceName(value), value, false, value === first.choice));
+  label.append(select);
+  const log = document.createElement("ol");
+  log.id = "decision-log";
+  const drawLog = () => {
+    log.replaceChildren(...decisionLog.map(entry => {
+      const item = document.createElement("li");
+      item.textContent = (entry.stage === "before reveal" ? "Before the reveal: " : "After the reveal, changed to: ") + choiceName(entry.choice);
+      return item;
+    }));
+  };
+  select.addEventListener("change", () => {
+    if (select.value === decisionLog[decisionLog.length - 1].choice) return;
+    decisionLog.push({stage:"after reveal", choice:select.value});
+    drawLog();
+    prepareDownload("all", inputs, results, decisionLog);
+  });
+  drawLog();
+  box.append(summary, label, log);
+  return box;
+}
+function renderAllLive(results, inputs) {
   const body = document.getElementById("live-all-rows");
   body.replaceChildren();
+  let explanations = document.getElementById("live-all-explanations");
+  if (!explanations) {
+    explanations = document.createElement("div");
+    explanations.id = "live-all-explanations";
+    body.closest("table").after(explanations);
+  }
+  explanations.replaceChildren();
   const planOptions = [...document.getElementById("live-plan").options];
   for (const result of results) {
     const row = body.insertRow();
@@ -548,22 +709,42 @@ function renderAllLive(results) {
     const decisionCell = row.insertCell();
     decisionCell.textContent = liveVerdicts[result.status];
     decisionCell.dataset.verdict = result.status;
+    if (result.status !== "accepted") {
+      // FV-1: one block per rejected or incomplete plan, directly below the table; the table's rows stay unchanged.
+      const box = liveExplanation(result, inputs);
+      box.id = "explanation-" + result.plan;
+      box.dataset.plan = result.plan;
+      box.querySelector("h3").textContent = name.textContent + ": why this plan cannot reopen";
+      decisionCell.setAttribute("aria-describedby", box.id);
+      explanations.append(box);
+    }
   }
+  document.getElementById("decision-record")?.remove();
+  if (decisionLog.length) document.getElementById("live-all-summary").before(renderDecisionRecord(results, inputs));
   const accepted = results.filter(result => result.status === "accepted").length;
   document.getElementById("live-all-summary").textContent = accepted + " of " + results.length + " plans met the reopening criteria.";
   const passed = results.find(result => result.status === "accepted");
   document.getElementById("live-all-retry").textContent = passed
     ? "Retry evidence for " + passed.probeId + " (before posting, after posting, after reopening SQLite, after retry): " + passed.restartCounts.join(" → ") + " receipts."
     : "No plan qualified for the reopen and retry check.";
+  document.getElementById("change-receiver").textContent = document.getElementById("live-already").checked
+    ? "Repeat from an empty receiver"
+    : "Start with the canceled payment already delivered";
   liveAllResult.hidden = false;
   document.getElementById("live-all-title").focus();
 }
-function prepareDownload(mode,inputs,observations) {
+function prepareDownload(mode,inputs,observations,decisions) {
+  for (const link of [downloadLive,downloadHandoff]) if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
   const payload = {format:"blackout-browser-run-v1",mode,inputs,observations};
+  if (decisions) payload.decisions = decisions;
   const file = new Blob([JSON.stringify(payload,null,2) + "\n"],{type:"application/json"});
   downloadLive.download = "blackout-" + inputs.id + "-" + mode + ".json";
   downloadLive.href = URL.createObjectURL(file);
   downloadLive.hidden = false;
+  const replay = new URLSearchParams({case:inputs.id, cents:String(inputs.amountCents), prior:inputs.alreadyDelivered?"1":"0", plan:mode==="all"?"all":inputs.plan});
+  const reviewLink = document.getElementById("review-recovery");
+  reviewLink.href = "answers.html#recovery?" + replay.toString();
+  reviewLink.hidden = false;
   if (mode === "all") {
     const names = {earlier:"Earlier queue",paused:"Paused queue",later:"Later queue"};
     const accepted = observations.filter(plan => plan.status === "accepted").map(plan => names[plan.plan]);
@@ -573,6 +754,9 @@ function prepareDownload(mode,inputs,observations) {
       "Case `" + inputs.id + "` · " + usd.format(inputs.amountCents / 100) + " per simulated payment.",
       "Three fresh browser SQLite runs. " +
         (inputs.alreadyDelivered ? "Each started with the canceled payment already recorded." : "Each started with an empty receiver."), ""];
+    if (decisions && decisions.length) {
+      lines.push("Decisions recorded:", ...decisions.map(entry => "- " + entry.stage + ": " + choiceName(entry.choice)), "");
+    }
     for (const plan of observations) {
       lines.push("## " + names[plan.plan] + " · " + plan.status, "");
       const payments = plan.receipts.filter(receipt => receipt.id !== plan.probeId);
@@ -580,6 +764,12 @@ function prepareDownload(mode,inputs,observations) {
       for (const row of payments) {
         const purpose = row.id === plan.cancelledId ? "Canceled payment" : "Approved payment";
         lines.push("- " + purpose + " receipt `" + row.id + "` · " + usd.format(row.amountCents / 100) + ".");
+      }
+      for (const item of BlackoutPlanExplain.explain({reasons:plan.reasons, operations:plan.ledger, receipts:plan.receipts,
+        context:{preexisting:inputs.alreadyDelivered ? [plan.cancelledId] : [], restartCounts:plan.restartCounts}})) {
+        // Plain IDs here: backticks in a plan section mark the receipts that plan's receiver holds.
+        lines.push("- Why it cannot reopen (" + item.store + ", " + (item.operationId || "no single operation") + "): expected " + item.expected +
+          " Observed " + item.observed + ". " + item.why + " Before reopening: " + item.fix);
       }
       const probe = plan.receipts.find(row => row.id === plan.probeId);
       if (probe) {
@@ -595,6 +785,25 @@ function prepareDownload(mode,inputs,observations) {
   }
 }
 liveForm.addEventListener("input", clearLive);
+document.getElementById("start-fresh").addEventListener("click", event => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  mode.value = "live";
+  mode.dispatchEvent(new Event("change", {bubbles:true}));
+  if (location.hash !== "#live") history.pushState(null, "", "#live");
+  document.getElementById("live").scrollIntoView({block:"start"});
+  if (!runAllLive.disabled) liveForm.requestSubmit(runAllLive);
+});
+document.getElementById("change-receiver").addEventListener("click", () => {
+  if (runAllLive.disabled) return;
+  const prior = document.getElementById("live-already");
+  prior.checked = !prior.checked;
+  prior.dispatchEvent(new Event("input", {bubbles:true}));
+  liveForm.requestSubmit(runAllLive);
+});
+document.getElementById("guided-run").addEventListener("click", () => {
+  if (!runAllLive.disabled) liveForm.requestSubmit(runAllLive);
+});
 liveForm.addEventListener("submit", async event => {
   event.preventDefault();
   clearLive();
@@ -623,11 +832,14 @@ liveForm.addEventListener("submit", async event => {
       verifyLive(result,request);
       results.push(result);
     }
-    if (!all) inputs.plan = choices[0];
-    prepareDownload(all ? "all" : "single",inputs,results);
-    if (all) renderAllLive(results);
-    else renderLive(results[0],inputs);
     liveStatus.textContent = "";
+    if (all) {
+      askFirstDecision(results, inputs);   // FV-4: outcomes and downloads wait for the visitor's first decision
+    } else {
+      inputs.plan = choices[0];
+      prepareDownload("single",inputs,results);
+      renderLive(results[0],inputs);
+    }
   } catch {
     if (version === liveVersion) {
       clearLive();
@@ -672,6 +884,14 @@ document.getElementById("counts").textContent = Object.entries(record.counts).ma
 showPlan(record.cases[0]);
 const entryMode = location.hash.slice(1);
 if (["predict","compare","live"].includes(entryMode)) mode.value = entryMode;
+window.addEventListener("hashchange", () => {
+  const target = location.hash.slice(1) || "inspect";
+  if (["inspect","predict","compare","live"].includes(target) && mode.value !== target) {
+    mode.value = target;
+    mode.dispatchEvent(new Event("change", {bubbles:true}));
+    document.getElementById(target)?.scrollIntoView({block:"start"});
+  }
+});
 showMode();
 document.getElementById("mode-control").hidden = false;
 </script>
