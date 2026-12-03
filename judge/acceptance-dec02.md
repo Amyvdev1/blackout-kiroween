@@ -25,7 +25,7 @@ Run from the release repository root. The browser checks need Node.js with Playw
 
 The [selected film](../presentation/BLACKOUT-recovery-drill.mp4) runs 2:05 at 1920 × 1080. It shows the product for 92 seconds, including the receiver recording zero or one matching row and the replay identifying an altered receipt. The original narration and music are preserved. [English captions](../presentation/BLACKOUT-recovery-drill.vtt) · [Frames at five-second intervals](../review/frame-sheet-5s.jpg)
 
-At 1:26 an on-screen label identifies the filmed trace of 30 requirements across three specs as the December 2 run and gives the current count. Close-ups enlarge the Wake finding, receiver rows, approval finding and replay mismatch. The [December 3 handoff](../.kiro/evidence/HANDOFF-dec03.md) records 34 across four. Automatic hook execution still awaits a capture. [Hook observations](../.kiro/evidence/hook-auto-run.md)
+At 1:26 an on-screen label identifies the filmed trace of 30 requirements across three specs as the December 2 run and gives the current count. Close-ups enlarge the Wake finding, receiver rows, approval finding and replay mismatch. The [December 3 handoff](../.kiro/evidence/HANDOFF-dec03.md) records 34 across four. The December 3 intake hook capture is separate from the film. [Hook observations](../.kiro/evidence/hook-auto-run.md)
 
 ## Internal judging estimate
 

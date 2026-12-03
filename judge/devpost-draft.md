@@ -24,7 +24,7 @@ I used Kiro’s specifications to define what evidence each sentence required. [
 
 Kiro wrote steering guidance for missing or conflicting records. Its documented steering experiment attached those files explicitly. [Steering comparison](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/steering-check.md)
 
-The configured save hook checks the receiver and requirement trace. Its recorded command run was manual. An automatic IDE save event is still unverified. [Hook evidence](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)
+The configured save hook checks the receiver and requirement trace. Kiro recorded the hook firing on two native agent saves. In a second trial, both saves produced passing trace and intake checks. [Hook evidence](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)
 
 Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it covered all 14 requirements in the original intake spec. The archived run shown in the film covered 30 requirements across three specs. The current trace covers **34 requirements across four specs**. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
 
