@@ -36,6 +36,24 @@ async function exercise(browser, base, width) {
       await switchTo(page,'en');
       assert.equal(await heading.innerText(),english,file+' failed English round trip');
     }
+    await page.goto(base+'exhibit/verify.html?lang=es');
+    await page.locator('#answer summary').click();
+    await page.selectOption('#county','Wake');
+    await page.selectOption('#receipt','match');
+    await page.click('#check');
+    await page.click('#answer-skip');
+    for (const [code, date, deadline] of [
+      ['es','Al 10 de marzo de 2025','no permite confirmar el plazo de esta familia'],
+      ['pt','Em 10 de março de 2025','não permite confirmar o prazo dessa família']
+    ]) {
+      await switchTo(page,code);
+      const correction=page.locator('#correction');
+      await correction.getByText(date,{exact:false}).first().waitFor();
+      const result=await correction.innerText();
+      assert.ok(result.includes('condado de Wake') && result.includes(deadline),result);
+      assert.ok((await page.locator('#county-guidance').innerText()).includes('condado de Wake'));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
     await page.goto(base+'judge/navigator-trial.html?mode=agent-test');
     await switchTo(page,'es');
     await page.click('#begin');

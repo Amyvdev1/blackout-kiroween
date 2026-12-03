@@ -167,16 +167,16 @@ window.blackoutLocales.es = {
  "Archive · exit 0": "Archivo · salida 0",
  "Archived requirement": "Requisitos archivados",
  "Archived trace · exit 0": "Traza archivada · salida 0",
- "As of": "A",
- "As of March 10, 2025, the published Individual Assistance deadline for this case was April 7, 2025.": "Hasta el 10 de marzo de 2025, el plazo de asistencia individual publicado para este caso fue el 7 de abril de 2025.",
- "As of March 10, 2025, the published Individual Assistance program deadline was April 7, 2025, but the notice does not list Wake County, so this household’s deadline is unconfirmed.": "A partir del 10 de marzo de 2025, el plazo del programa de asistencia individual publicado fue el 7 de abril de 2025, pero el aviso no lista el Condado de Wake, por lo que el plazo de este hogar no está confirmado.",
- "As of March 10, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Al 10 de marzo de 2025, las fuentes suministradas no establecen el plazo de asistencia individual de este hogar.",
- "As of March 12, 2025, the published Individual Assistance deadline for this case was April 7, 2025.": "Hasta el 12 de marzo de 2025, el plazo de asistencia individual publicado para este caso fue el 7 de abril de 2025.",
- "As of March 12, 2025, the published Individual Assistance program deadline was April 7, 2025, but the notice does not list Wake County, so this household’s deadline is unconfirmed.": "A partir del 12 de marzo de 2025, el plazo del programa de asistencia individual publicado fue el 7 de abril de 2025, pero el aviso no lista el Condado de Wake, por lo que el plazo de este hogar no está confirmado.",
- "As of March 12, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Al 12 de marzo de 2025, las fuentes suministradas no establecen el plazo de asistencia individual de este hogar.",
- "As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household’s deadline in Buncombe County is unconfirmed.": "A partir del 6 de marzo de 2025, el plazo del programa de asistencia individual publicado fue el 8 de marzo de 2025, pero el aviso no lista condados, por lo que el plazo de esta casa en el condado de Buncombe no está confirmado.",
- "As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household’s deadline in Wake County is unconfirmed.": "A partir del 6 de marzo de 2025, el plazo del programa de asistencia individual publicado fue el 8 de marzo de 2025, pero el aviso no lista los condados, por lo que el plazo de este hogar en el condado de Wake no está confirmado.",
- "As of March 6, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Hasta el 6 de marzo de 2025, las fuentes suministradas no establecen el plazo de asistencia individual de este hogar.",
+ "As of": "Al",
+ "As of March 10, 2025, the published Individual Assistance deadline for this case was April 7, 2025.": "Al 10 de marzo de 2025, la fecha límite publicada para este caso de Asistencia Individual era el 7 de abril de 2025.",
+ "As of March 10, 2025, the published Individual Assistance program deadline was April 7, 2025, but the notice does not list Wake County, so this household’s deadline is unconfirmed.": "Al 10 de marzo de 2025, la fecha límite anunciada para el programa de Asistencia Individual era el 7 de abril de 2025. El aviso no menciona el condado de Wake, por lo que no permite confirmar el plazo de esta familia.",
+ "As of March 10, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Al 10 de marzo de 2025, las fuentes disponibles no permitían confirmar el plazo de Asistencia Individual para esta familia.",
+ "As of March 12, 2025, the published Individual Assistance deadline for this case was April 7, 2025.": "Al 12 de marzo de 2025, la fecha límite publicada para este caso de Asistencia Individual era el 7 de abril de 2025.",
+ "As of March 12, 2025, the published Individual Assistance program deadline was April 7, 2025, but the notice does not list Wake County, so this household’s deadline is unconfirmed.": "Al 12 de marzo de 2025, la fecha límite anunciada para el programa de Asistencia Individual era el 7 de abril de 2025. El aviso no menciona el condado de Wake, por lo que no permite confirmar el plazo de esta familia.",
+ "As of March 12, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Al 12 de marzo de 2025, las fuentes disponibles no permitían confirmar el plazo de Asistencia Individual para esta familia.",
+ "As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household’s deadline in Buncombe County is unconfirmed.": "Al 6 de marzo de 2025, la fecha límite anunciada para el programa de Asistencia Individual era el 8 de marzo de 2025. El aviso no menciona ningún condado, por lo que no permite confirmar el plazo de esta familia en el condado de Buncombe.",
+ "As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household’s deadline in Wake County is unconfirmed.": "Al 6 de marzo de 2025, la fecha límite anunciada para el programa de Asistencia Individual era el 8 de marzo de 2025. El aviso no menciona ningún condado, por lo que no permite confirmar el plazo de esta familia en el condado de Wake.",
+ "As of March 6, 2025, the supplied sources do not establish this household’s Individual Assistance deadline.": "Al 6 de marzo de 2025, las fuentes disponibles no permitían confirmar el plazo de Asistencia Individual para esta familia.",
  "Ashe": "Ashe",
  "Assertion removed": "Retirada de la suma",
  "Assigned cases": "Casos asignados",
@@ -1511,9 +1511,9 @@ window.blackoutLocales.es = {
  "Stripe’s payment retry example ↗": "Stripe de pago de reingreso ejemplo Г",
  "Submission unconfirmed": "Recepción de la solicitud sin confirmar",
  "Supported": "Apoyo",
- "Supported as of": "Apoyo al",
- "Supported as of March 10": "Apoyo al 10 de marzo",
- "Supported as of March 12": "Apoyo al 12 de marzo",
+ "Supported as of": "Respaldado al",
+ "Supported as of March 10": "Respaldado al 10 de marzo",
+ "Supported as of March 12": "Respaldado al 12 de marzo",
  "Supported by source": "Apoyo de la fuente",
  "Surry": "Surry",
  "Swain": "Swain",
@@ -1795,7 +1795,7 @@ window.blackoutLocales.es = {
  "Then run Copy B, inspect its trace, and accept that specific recovery.": "Luego ejecutar Copia B, inspeccionar su rastro, y aceptar esa recuperación específica.",
  "There is no previously authorized dispatch to retry.": "No hay envío autorizado previamente para volver a entrar.",
  "These fictional households and receiver records are a simulation.": "Estos hogares ficticios y registros de receptores son una simulación.",
- "These fictional households and receiver records are a simulation. The dated North Carolina notices are real. Use only the evidence assigned to each case as of its date. Links identify the original notices for inspection. Keep linked follow-up articles and materials from other cases out of your answer.": "Estos hogares ficticios y registros de receptores son una simulación. Los avisos datados de Carolina del Norte son reales. Utilice sólo las pruebas asignadas a cada caso a partir de su fecha. Los enlaces identifican los avisos originales para la inspección. Mantenga enlazados artículos y materiales de seguimiento de otros casos fuera de su respuesta.",
+ "These fictional households and receiver records are a simulation. The dated North Carolina notices are real. Use only the evidence assigned to each case as of its date. Links identify the original notices for inspection. Keep linked follow-up articles and materials from other cases out of your answer.": "Estos hogares ficticios y registros de receptores son una simulación. Los avisos datados de Carolina del Norte son reales. Utiliza solo las pruebas asignadas al caso que ya estaban disponibles en esa fecha. Los enlaces identifican los avisos originales para la inspección. Mantenga enlazados artículos y materiales de seguimiento de otros casos fuera de su respuesta.",
  "These notices do not state which one replaces the other, so precedence cannot be established.": "Estos avisos no indican cuál reemplaza al otro, por lo que no se puede establecer la precedencia.",
  "These settings differ from the verified run.": "Estos ajustes difieren de la ejecución verificada.",
  "These settings differ from the verified run. Verify them again.": "Estos ajustes difieren de la ejecución verificada. Verifiquen de nuevo.",
@@ -1905,7 +1905,7 @@ window.blackoutLocales.es = {
  "Use 1 to 40 letters, numbers, dashes, or underscores for the transfer ID.": "Use 1 a 40 letras, números, dashes, o subrayados para el ID de transferencia.",
  "Use at most 200,000 characters per export.": "Use a la mayoría de 200.000 caracteres por exportación.",
  "Use letters, numbers, dashes or underscores.": "Use letras, números, guiones o subrayados.",
- "Use only the evidence assigned to each case as of its date.": "Utilice sólo las pruebas asignadas a cada caso a partir de su fecha.",
+ "Use only the evidence assigned to each case as of its date.": "Utiliza solo las pruebas asignadas al caso que ya estaban disponibles en esa fecha.",
  "Use only the materials here.": "Usa sólo los materiales aquí.",
  "Use the effective dates to select the applicable source, save your finding and download the evidence.": "Utilice las fechas efectivas para seleccionar la fuente aplicable, guardar su hallazgo y descargar la evidencia.",
  "Use the headers shown and plain IDs with letters, digits, hyphens or underscores.": "Utilice los encabezados mostrados y los IDs simples con letras, dígitos, hyphens o subrayados.",
@@ -2478,7 +2478,7 @@ window.blackoutLocales.es = {
     ", the supplied sources do not establish this household’s Individual Assistance deadline."
    ],
    [
-    "A ",
+    "Al ",
     null,
     ", las fuentes suministradas no establecen el plazo de asistencia individual de este hogar."
    ]
@@ -2566,9 +2566,9 @@ window.blackoutLocales.es = {
     ", but the notice"
    ],
    [
-    "A ",
+    "Al ",
     null,
-    ", la fecha límite del programa de asistencia individual publicada ",
+    ", la fecha límite publicada para el programa de Asistencia Individual era ",
     null,
     ", pero el aviso"
    ]
@@ -2642,7 +2642,7 @@ window.blackoutLocales.es = {
     "."
    ],
    [
-    "A ",
+    "Al ",
     null,
     ", el plazo de asistencia individual publicado para este caso fue ",
     null,
@@ -2683,7 +2683,7 @@ window.blackoutLocales.es = {
     null
    ],
    [
-    "A ",
+    "Al ",
     null,
     ", el plazo de asistencia individual publicado para este caso fue ",
     null
@@ -2696,7 +2696,7 @@ window.blackoutLocales.es = {
     ", the published Individual Assistance deadline for this case was"
    ],
    [
-    "A ",
+    "Al ",
     null,
     ", el plazo de asistencia individual publicado para este caso fue"
    ]
@@ -2805,9 +2805,9 @@ window.blackoutLocales.es = {
     null
    ],
    [
-    "A ",
+    "Al ",
     null,
-    ", la fecha límite del programa de asistencia individual publicada ",
+    ", la fecha límite publicada para el programa de Asistencia Individual era ",
     null
    ]
   ],
@@ -2818,9 +2818,9 @@ window.blackoutLocales.es = {
     ", the published Individual Assistance program deadline was"
    ],
    [
-    "A ",
+    "Al ",
     null,
-    ", la fecha límite del programa de asistencia individual publicada"
+    ", la fecha límite publicada para el programa de Asistencia Individual era"
    ]
   ],
   [
@@ -4717,7 +4717,7 @@ window.blackoutLocales.es = {
     null
    ],
    [
-    "Apoyo al ",
+    "Respaldado al ",
     null
    ]
   ],
