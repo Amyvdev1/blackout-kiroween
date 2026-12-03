@@ -1,7 +1,10 @@
+GitHub Actions 47174244609, main 10eb78e. Ubuntu full-suite transcript. The generated temporary directory name is redacted.
+https://github.com/Amyvdev1/blackout-kiroween/actions/runs/47174244609
+
 ## python -m unittest discover -s tests | PASS
 ..............................................................................
 ----------------------------------------------------------------------
-Ran 78 tests in 106.900s
+Ran 78 tests in 11.811s
 
 OK
 
@@ -149,6 +152,27 @@ PASS node exhibit/check-intake.cjs (found '20 passed, 0 failed')
 PASS node exhibit/check-spec-trace.cjs (found 'SPEC TRACE PASS: all 34')
 PASS python judge/sql_baseline.py (found 'does not establish approval')
 
+## python judge/check_kiro_writes.py | PASS
+MATCH .kiro/steering/product.md (1795 bytes) 2ce31250297b318403b684ec15ce04861fbeb378ab6ae84fff8b38f4ac4a0017
+MATCH .kiro/specs/invariant-properties/design.md (4443 bytes) 08c2c5ec25a87637c9e779e9e6a5da7d8319c852e4711e63b8d96018b62a09aa
+MATCH exhibit/check-properties.cjs (11949 bytes) c3070107f7cb3ddc2579c04e8afe59c2df9ee2d3d750d030ba445e1eaeac4692
+
+## python judge/machine-comparison/compare.py --check | PASS
+PASS: 6 fresh receiver images, 18 claim results, equal combined baseline, 5 single-change controls.
+PASS: full matrix, 32 distinct combinations, 96 claim results against the independent baseline.
+
+## python judge/trace-replay/reproduce.py | PASS
+12274e4 · assertion removed · exit 1
+  SPEC TRACE FAIL (1 problem(s))
+12274e4 · assertion restored · exit 0
+  SPEC TRACE PASS: all 30 requirement IDs in 3 spec(s) are carried by tagged assertions; no unknown IDs.
+609633f · film release · exit 0
+  SPEC TRACE PASS: all 34 requirement IDs in 4 spec(s) are carried by tagged assertions; no unknown IDs.
+34c4336 · subsequent release · exit 0
+  SPEC TRACE PASS: all 34 requirement IDs in 4 spec(s) are carried by tagged assertions; no unknown IDs.
+Current checkout · exit 0
+  SPEC TRACE PASS: all 34 requirement IDs in 4 spec(s) are carried by tagged assertions; no unknown IDs.
+
 ## node exhibit/check-live-parity.cjs | PASS
 Verified three plans with clean and preseeded receivers against the Python fixtures.
 
@@ -221,6 +245,9 @@ Verified 12 server restore configurations, stale acceptance races and the lost-c
 ## node exhibit/check-incident-replay.cjs | PASS
 Verified four independent incident replays, held dispatches, one-unit recovery and changed links.
 
+## node exhibit/check-backlog.cjs | PASS
+Verified backlog rules, SQLite examples, custom rows, missing evidence and duplicate receipt handling.
+
 ## node exhibit/experiment-intake-boundary.cjs | PASS
 command: node exhibit/experiment-intake-boundary.cjs
 case_id: CASE-NC-HELENE-BUNCOMBE-0310  application_id: DEMO-017
@@ -231,7 +258,7 @@ applicant sees          : {"draft":"Draft saved","message":"The request timed ou
 rows inside open txn    : 1
 sql.js reopened  total  : 0  matching: []
 python reader    total  : 0  matching: []
-python integrity/header : ok / true / python-3.14.3/sqlite-3.50.4
+python integrity/header : ok / true / python-3.12.16/sqlite-3.46.1
 serialized image sha256 : eb359332c93f1cffba0664b306451cb801b9346205fd61b9fc5c10e43480dc3d
 
 == interruption after-commit ==
@@ -239,7 +266,7 @@ applicant sees          : {"draft":"Draft saved","message":"The request timed ou
 rows inside open txn    : 1
 sql.js reopened  total  : 1  matching: [{"case_id":"CASE-NC-HELENE-BUNCOMBE-0310","application_id":"DEMO-017","draft_sha256":"1cf3ee4a383716f2ddb81d1697ca4d6bae6f5c1e826ab9c36e2f166de15f4e05"}]
 python reader    total  : 1  matching: [{"application_id":"DEMO-017","case_id":"CASE-NC-HELENE-BUNCOMBE-0310","draft_sha256":"1cf3ee4a383716f2ddb81d1697ca4d6bae6f5c1e826ab9c36e2f166de15f4e05"}]
-python integrity/header : ok / true / python-3.14.3/sqlite-3.50.4
+python integrity/header : ok / true / python-3.12.16/sqlite-3.46.1
 serialized image sha256 : 0eb40d643de89d40ea0eda1867880369c1e56b423acedec773980efe3490b3fd
 
 PASS  applicant-visible outcome identical in both runs
@@ -251,7 +278,7 @@ PASS  after COMMIT: exactly the expected row (independent python reader)
 PASS  both serialized files pass python integrity_check
 PASS  the two serialized databases genuinely differ
 
-artifacts kept in: <user-home>\blackout-intake-experiment-aNvLq9
+artifacts kept in: <runner>/blackout-intake-experiment
 EXPERIMENT PASS
 
 ## node exhibit/check-intake.cjs | PASS
@@ -345,14 +372,14 @@ COVERED FV-4              8 tagged assertion(s),  1 test name(s)
            exhibit/check-plan-explanations.cjs:164  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
            exhibit/check-plan-explanations.cjs:168  FV-4 the three-plan comparison stays out of the DOM until the first decision, and a change
 COVERED FV-5              8 tagged assertion(s),  1 test name(s)
-           exhibit/check-verify-ui.cjs:419  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:416  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:417  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:418  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
            exhibit/check-verify-ui.cjs:420  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:421  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:423  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:427  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:428  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:433  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
-           exhibit/check-verify-ui.cjs:437  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:424  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:425  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:430  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+           exhibit/check-verify-ui.cjs:434  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
 COVERED FV-6              5 tagged assertion(s),  0 test name(s)
            exhibit/check-first-visit.cjs:82  (outside a test() block)
            exhibit/check-first-visit.cjs:85  (outside a test() block)
@@ -391,9 +418,9 @@ COVERED PBT-approval      4 tagged assertion(s),  0 test name(s)
 
 .kiro/specs/persisted-intake/requirements.md (14 IDs)
 COVERED R-commit          4 tagged assertion(s),  3 test name(s)
-           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
-           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
-           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the
+           exhibit/check-intake.cjs:40  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:44  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
+           exhibit/check-intake.cjs:45  R-commit commit boundary: only the committed run leaves a row, and the applicant sees the 
            exhibit/check-intake.cjs:79  R-commit the verdict follows the stored bytes, not the control label
 COVERED R-match           2 tagged assertion(s),  2 test name(s)
            exhibit/check-intake.cjs:94  R-match a receipt must match: other applicant, other draft, unreadable receiver
@@ -405,10 +432,10 @@ COVERED R-retry          10 tagged assertion(s),  3 test name(s)
            exhibit/check-intake.cjs:462  R-retry replaying a saved file again and again always finds the same single persisted row
            exhibit/check-intake.cjs:466  R-retry replaying a saved file again and again always finds the same single persisted row
            exhibit/check-intake.cjs:474  R-retry replaying a saved file again and again always finds the same single persisted row
-           exhibit/check-verify-ui.cjs:368  R-retry replaying again and again leaves the same single persisted row on the page
-           exhibit/check-verify-ui.cjs:372  R-retry replaying again and again leaves the same single persisted row on the page
-           exhibit/check-verify-ui.cjs:373  R-retry replaying again and again leaves the same single persisted row on the page
-           exhibit/check-verify-ui.cjs:374  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:365  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:369  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:370  R-retry replaying again and again leaves the same single persisted row on the page
+           exhibit/check-verify-ui.cjs:371  R-retry replaying again and again leaves the same single persisted row on the page
 COVERED R-approval        2 tagged assertion(s),  2 test name(s)
            exhibit/check-intake.cjs:150  R-approval received is not approved; wording alone changes neither deadline nor receipt
            exhibit/check-intake.cjs:154  R-approval received is not approved; wording alone changes neither deadline nor receipt
@@ -442,27 +469,31 @@ COVERED R-replay         15 tagged assertion(s),  4 test name(s)
            exhibit/check-intake.cjs:518  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
            exhibit/check-intake.cjs:522  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
            exhibit/check-intake.cjs:529  R-replay a forged snapshot and a forged saved verdict are shown as mismatches and are reco
-           exhibit/check-verify-ui.cjs:250  R-replay download carries a checksum, and replay from a saved file matches or exposes each
+           exhibit/check-verify-ui.cjs:272  R-replay download carries a checksum, and replay from a saved file matches or exposes each
+           exhibit/check-verify-ui.cjs:389  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:390  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
            exhibit/check-verify-ui.cjs:392  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
-           exhibit/check-verify-ui.cjs:393  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
+           exhibit/check-verify-ui.cjs:394  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
            exhibit/check-verify-ui.cjs:395  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
-           exhibit/check-verify-ui.cjs:397  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
-           exhibit/check-verify-ui.cjs:398  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values
-COVERED R-stale          10 tagged assertion(s),  4 test name(s)
+COVERED R-stale          14 tagged assertion(s),  4 test name(s)
            exhibit/check-intake.cjs:399  R-stale only the newest run may render; an older run finishing late is discarded
-           exhibit/check-verify-ui.cjs:273  R-stale a superseded run that finishes late cannot render or re-enable the download
-           exhibit/check-verify-ui.cjs:326  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:340  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:341  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:342  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:287  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:288  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:293  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:295  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:296  R-stale a superseded run that finishes late cannot render or re-enable the download
+           exhibit/check-verify-ui.cjs:323  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:337  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:338  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:339  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:343  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:345  R-stale every supported input invalidates the verdict and download, and a late older respo
            exhibit/check-verify-ui.cjs:346  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:348  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:349  R-stale every supported input invalidates the verdict and download, and a late older respo
-           exhibit/check-verify-ui.cjs:355  R-stale every supported input invalidates the verdict and download, and a late older respo
+           exhibit/check-verify-ui.cjs:352  R-stale every supported input invalidates the verdict and download, and a late older respo
 COVERED R-header          3 tagged assertion(s),  1 test name(s)
-           exhibit/check-verify-ui.cjs:201  R-header the case header follows the selected county immediately, switches back, and reset
-           exhibit/check-verify-ui.cjs:202  R-header the case header follows the selected county immediately, switches back, and reset
-           exhibit/check-verify-ui.cjs:228  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:229  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:230  R-header the case header follows the selected county immediately, switches back, and reset
+           exhibit/check-verify-ui.cjs:250  R-header the case header follows the selected county immediately, switches back, and reset
 COVERED R-scope           1 tagged assertion(s),  2 test name(s)
            exhibit/check-intake.cjs:536  R-scope the dropdown fixture is gone and the scope labels are present
 COVERED R-compat          2 tagged assertion(s),  1 test name(s)
@@ -506,37 +537,41 @@ PASS  R-retry replaying again and again leaves the same single persisted row on 
 PASS  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values, and the page keeps its own verdict
 PASS  if SQLite cannot start, intake stays unconfirmed and no receipt is invented
 PASS  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+PASS  A one-input comparison keeps the original run and exports both replayable records
+PASS  The same-timeout challenge finds a checked alternative and withholds it for an unreadable receiver
+PASS  A family note carries the current finding, historical source and matching evidence checksum
+PASS  The same case exposes only findings supported by the selected sources
 PASS  R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible
 
-16 passed, 0 failed, 16 total
+20 passed, 0 failed, 20 total
 
 ## node exhibit/check-first-visit.cjs | PASS
-PASS  FV-6 index.html  (briefing ends 720 px; first control button#judge-start at 739 px)
-PASS  FV-6 exhibit/index.html  (briefing ends 704 px; first control button#open-live at 1211 px)
-PASS  FV-6 exhibit/server.html  (briefing ends 689 px; first control select#server-backup at 1134 px)
-PASS  FV-6 exhibit/incident.html  (briefing ends 711 px; first control input#incident-seed at 993 px)
-PASS  FV-6 exhibit/verify.html  (briefing ends 720 px; first control button#watch at 797 px)
-PASS  FV-6 exhibit/answers.html  (briefing ends 439 px; first control button at 560 px)
+PASS  FV-6 index.html  (briefing ends 413 px; first control button#judge-start at 430 px)
+PASS  FV-6 exhibit/index.html  (briefing ends 670 px; first control button#open-live at 1176 px)
+PASS  FV-6 exhibit/server.html  (briefing ends 508 px; first control button at 576 px)
+PASS  FV-6 exhibit/incident.html  (briefing ends 549 px; first control input#incident-seed at 608 px)
+PASS  FV-6 exhibit/verify.html  (briefing ends 417 px; first control button at 610 px)
+PASS  FV-6 exhibit/answers.html  (briefing ends 413 px; first control button at 679 px)
 
 6 passed, 0 failed, 6 total
 
 ## node exhibit/check-judge-path.cjs | PASS
 390px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
-index.html final prompt ends at 721px, control starts at 739px
+index.html final prompt ends at 432px, control starts at 448px
 390px PASS: opening precedes first exercise control on index.html
-exhibit/verify.html final prompt ends at 721px, control starts at 739px
+exhibit/verify.html final prompt ends at 417px, control starts at 1168px
 390px PASS: opening precedes first exercise control on exhibit/verify.html
-exhibit/index.html final prompt ends at 705px, control starts at 743px
+exhibit/index.html final prompt ends at 670px, control starts at 708px
 390px PASS: opening precedes first exercise control on exhibit/index.html
-exhibit/server.html final prompt ends at 689px, control starts at 727px
+exhibit/server.html final prompt ends at 509px, control starts at 576px
 390px PASS: opening precedes first exercise control on exhibit/server.html
-exhibit/incident.html final prompt ends at 711px, control starts at 750px
+exhibit/incident.html final prompt ends at 549px, control starts at 607px
 390px PASS: opening precedes first exercise control on exhibit/incident.html
-exhibit/answers.html final prompt ends at 440px, control starts at 465px
+exhibit/answers.html final prompt ends at 414px, control starts at 430px
 390px PASS: opening precedes first exercise control on exhibit/answers.html
 1280px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
-34 distinct README and landing-page destinations returned HTTP 200 on localhost.
-6 off-site destinations require --external for live HTTP checks.
+40 distinct README and landing-page destinations returned HTTP 200 on localhost.
+7 off-site destinations require --external for live HTTP checks.
 
 ## node exhibit/check-workspace.cjs | PASS
 Passed sidebar/native/hash/open-live sync, three native setup groups, real idle/complete/error monitor, focus, same-mode result/download preservation, invalidation, four visible mobile modes, 20 unique mode/page-width combinations, global rounded controls, server skip link and two server axe scans.
@@ -567,6 +602,13 @@ PASS recorded payment prediction at 1280px: decision first, receipt reveal secon
 ## node exhibit/check-judge-trial.cjs | PASS
 PASS agent test 1280px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
 PASS agent test 390px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
+
+## node exhibit/check-counterexample.cjs | PASS
+COUNTEREXAMPLE PASS: three starting states, two fresh artifact digests, fixed public facts, wrong applicant, bounded no-witness, unavailable database and rehashed tampering.
+
+## node judge/trace-replay/check.cjs | PASS
+PASS · offline file · keyboard · original / removed / restored / release · 390px
+PASS · offline file · keyboard · original / removed / restored / release · 1280px
 
 ## node judge/check-answer-preview.cjs | PASS
 24 combinations passed across the two supported claims. Receiver evidence is simulated.
