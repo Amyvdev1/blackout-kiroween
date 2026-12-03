@@ -27,7 +27,7 @@ adding `exhibit/check-judge-*.cjs` and `judge/` in the same worktree. None of th
 | `spec-trace-demo.md`, `spec-trace-fail.txt`, `spec-trace-pass.txt` | The trace fails when the only `[R-program]` assertion is removed and passes after a byte-identical restore | script run, 2026-12-02 |
 | `steering-check.md` | A fresh Kiro sub-agent given the steering answers an implementation question in line with it; includes a control and its limits | Kiro sub-agent, 2026-12-02 |
 | `hook-validation.txt` | Hook files parse, triggers are documented names, the matcher fires on the intended paths, commands run | script run (manual, not IDE-fired) |
-| `hook-auto-run.md` | Automatic IDE firing was **not observed** (including a save attempt at 21:39 UTC), why, and how to observe it | — |
+| [hook-auto-run.md](hook-auto-run.md) | The File Saved hook was enabled. Two editor saves and two Kiro agent edits produced no visible hook output or error. The experiment is closed. Automatic execution still awaits a capture. | Kiro Agent Hooks panel and save trials |
 | `HANDOFF.md` | The changed 24-combination row and its requirement (R-nocounties), checks edited for FV-4/FV-5, judge scripts Codex must update, re-recorded evidence, pre-existing failures, staging boundary | written by Kiro, later pass, 2026-12-02 |
 | `kiro-story.md` | The March 6 R-nocounties correction: program date vs household coverage, 6 of 24 combinations, with requirement, commits and regression tests | written by Kiro, 2026-12-02 |
 | `pi-id-map.md` | Nine original PI-* IDs mapped to spec requirements and test assertions, with gaps marked | manual reading of the tests, 2026-12-02 |
