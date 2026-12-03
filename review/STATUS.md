@@ -2,7 +2,7 @@
 
 ## December 3 release update
 
-The narrated film in both release directories has SHA-256 `da05c569785ae9a431a4ca08318867b1c982032b364b08b7fae1dbda16c3f594`. The retry row is legible at 0:38, the replay opens on the program rule at 1:10, and the restored trace appears at 1:26. The silent screen tour is a separate film.
+The narrated film in both release directories has SHA-256 `da05c569785ae9a431a4ca08318867b1c982032b364b08b7fae1dbda16c3f594`. The retry row is legible at 0:38, the replay opens on the program rule at 1:10, and the restored trace appears at 1:26.
 
 The verifier lets a judge switch between the public notice, receiver and both sources for the same run. The [machine comparison](../judge/machine-comparison/README.md) tests 96 claim results against the independent baseline. The [registered blind study](../judge/blind-comparison/README.md) has two reader packets. Independent responses are pending.
 

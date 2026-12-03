@@ -39,7 +39,7 @@
   headline.append(nativeHeading);copy.append(caption,headline,create('p','cin-description',descriptions[key]));
   const anchors=create('div','cin-actions');
   let nativeButton=document.querySelector(({home:'#judge-start',verify:'.opening a.primary',payment:'#start-fresh',server:'.challenge-start',incident:'.challenge-start',answers:'.answer-jump',trial:'#begin'})[key]||'nonexistent');
-  if(nativeButton){anchors.append(nativeButton);if(key==='home'&&document.querySelector('#watch'))anchors.append(document.querySelector('#watch'));if(key==='home'&&document.querySelector('#screen-tour'))anchors.append(document.querySelector('#screen-tour'));}
+  if(nativeButton){anchors.append(nativeButton);if(key==='home'&&document.querySelector('#watch'))anchors.append(document.querySelector('#watch'));}
   else if(nativeTarget){const a=create('button','cin-go',data.action+' ↓');a.type='button';a.onclick=()=>nativeTarget.scrollIntoView({block:'start'});anchors.append(a)}
   const brief=document.querySelector('.case-opening');
   if(brief)copy.append(brief);
