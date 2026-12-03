@@ -21,7 +21,8 @@ EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'chec
 PYTHON = [['-m', 'unittest', 'discover', '-s', 'tests'], ['exhibit/build.py', '--check'],
           ['comparison/run_comparison.py'], ['comparison/check_server_preflight.py'],
           ['judge/build_entry.py', '--check'], ['exhibit/record-server-http.py', '--check'],
-          ['review/check_readme_reproduce.py']]
+          ['review/check_readme_reproduce.py'], ['judge/check_kiro_writes.py'],
+          ['judge/machine-comparison/compare.py', '--check']]
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -38,7 +39,7 @@ def main():
     results = ROOT / 'review' / 'check-output.txt'
     with tempfile.TemporaryDirectory() as temp, ReviewServer(
         ('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT))
-    ) as server, results.open('a' if retry else 'w', encoding='utf8') as log:
+    ) as server, results.open('a' if retry else 'w', encoding='utf8', newline='\n') as log:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         scratch = Path(temp)
         (scratch / 'results').mkdir()
@@ -74,7 +75,7 @@ def main():
             except OSError as exc:
                 output = str(exc).encode()
                 status = 'NOT RUN'
-            report = output.decode('utf8', errors='replace').replace(str(scratch), '<runner>')
+            report = output.decode('utf8', errors='replace').replace('\r\n', '\n').replace(str(scratch), '<runner>')
             for path, labelpath in [(str(ROOT), '<checkout>'), (str(Path.home()), '<user-home>')]:
                 report = re.sub(re.escape(path), lambda _:labelpath, report, flags=re.I)
                 report = re.sub(re.escape(path.replace(chr(92), '/')), lambda _:labelpath, report, flags=re.I)

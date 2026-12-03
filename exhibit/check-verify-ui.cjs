@@ -52,8 +52,8 @@ const recordValue = (page, label) => page.evaluate(label => {
   const term = [...document.querySelectorAll("#records dt")].find(node => node.textContent === label);
   return term ? term.nextElementSibling.textContent : null;
 }, label);
-async function downloaded(page) {
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#download")]);
+async function downloaded(page, button = page.locator("#download")) {
+  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
   return JSON.parse(fs.readFileSync(await download.path(), "utf8"));
 }
 const refit = saved => { const {checksum, engine, ...rest} = saved; return {...rest, engine, checksum: Hash.sha256(Hash.canonical(rest))}; };
@@ -436,6 +436,71 @@ test("FV-5 verdicts stay hidden until the visitor answers the deadline question 
   await settled(page);
   assert.match(await text(page, "#family-answer"), /You skipped the question/, "[FV-5] an explicit skip also reveals the records");
   assert.deepEqual(page.errors, []);
+});
+
+test("A one-input comparison keeps the original run and exports both replayable records", async () => {
+  const page = await open();
+  await page.setViewportSize({width: 390, height: 844});
+  await check(page);
+  const original = await downloaded(page);
+  await page.locator("#open-comparison").press("Enter");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "compare-title");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator(":focus").getAttribute("data-compare"), "wording");
+  for (const [key, finding] of [["receiver", "application intake"], ["county", "household deadline"], ["wording", "award claim"]]) {
+    const control = page.locator('[data-compare="' + key + '"]');
+    await control.focus();
+    await control.press("Enter");
+    await page.waitForSelector("#compare-output tbody");
+    assert.equal(await text(page, "#compare-status"), "Changed findings: " + finding + ".");
+    assert.equal(await control.getAttribute("aria-pressed"), "true");
+    const fixed = await downloaded(page, page.getByRole("button", {name: "Save original evidence"}));
+    const changed = await downloaded(page, page.getByRole("button", {name: "Save changed evidence"}));
+    assert.deepEqual(fixed, original);
+    assert.deepEqual(Object.keys(fixed.inputs).filter(input => fixed.inputs[input] !== changed.inputs[input]), [key]);
+    assert.equal(changed.verdicts.intake.status, key === "receiver" ? "received" : "unconfirmed");
+    assert.equal(changed.observed.matching_rows, key === "receiver" ? 1 : 0);
+    assert.equal(changed.observed.decision_rows, 0);
+    if (key === "county") assert.equal(changed.verdicts.deadline.coverage, "unlisted");
+    if (key === "wording") assert.equal(changed.verdicts.approval.status, "unconfirmed");
+    const replayOK = await page.evaluate(async saved => (await BlackoutVerify.replay(saved, {SQL: await initSqlJs()})).ok, changed);
+    assert.equal(replayOK, true);
+  }
+  assert.equal(await page.locator("#compare-output table").evaluate(table => table.getBoundingClientRect().right <= window.innerWidth), true);
+  await set(page, "receipt", "unavailable");
+  assert.equal(await page.locator("#compare-output table").count(), 0);
+  await page.locator('[data-compare="wording"]').click();
+  await page.waitForSelector("#compare-output tbody");
+  assert.match(await text(page, "#compare-output"), /Receiver unavailable/);
+  await page.click("#reset");
+  assert.equal(await page.locator("#compare-output").innerText(), "");
+  assert.deepEqual(page.errors, []);
+});
+
+test("A family note carries the current finding, historical source and matching evidence checksum", async () => {
+  const page = await open();
+  assert.equal(await page.locator("#save-note").isVisible(), false);
+  await check(page);
+  await set(page, "county", "Wake");
+  await set(page, "wording", "approved");
+  for (const state of ["match", "unavailable"]) {
+    await set(page, "receipt", state);
+    const evidence = await downloaded(page);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#save-note")]);
+    assert.equal(file.suggestedFilename(), "blackout-family-note.txt");
+    const note = fs.readFileSync(await file.path(), "utf8");
+    assert.match(note, /Historical exercise with a fictional applicant/);
+    assert.match(note, /Wake County/);
+    assert.match(note, /deadline is unconfirmed/);
+    assert.match(note, /https:\/\//);
+    assert.ok(note.includes(evidence.checksum));
+    assert.ok(note.includes(evidence.verdicts.intake.reason));
+    for (const line of evidence.correction) assert.ok(note.includes(line.text));
+    if (state === "match") assert.ok(note.includes(evidence.receipt.receipt_ref));
+    else assert.doesNotMatch(note, /SIM-[0-9A-F]{10}/);
+  }
+  await page.click("#reset");
+  assert.equal(await page.locator("#save-note").isDisabled(), true);
 });
 
 test("R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible", async () => {

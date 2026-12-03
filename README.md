@@ -10,6 +10,8 @@ BLACKOUT is a recovery drill for the person who has to decide whether it's safe 
 - **Intake.** A fictional family sees the same timeout in two runs. Interrupt before the save and the receiver has zero matching rows. Interrupt after it and one receipt survives.
 - **Award.** Change “received” to “approved.” The receipt still proves the application arrived. An award requires a decision on that application.
 
+After your first decision, choose **Compare two runs**. Switch the county, the receiver state, or one word to see which finding changes. Download either run to replay it, or **Save a note for the family** to take away the correction, the notice and the records still needed.
+
 ## Reproduce the headline (about one minute, no installs)
 
 From the repository root, with only Node and Python:
@@ -29,6 +31,7 @@ The claims behind these commands are in [the requirements](.kiro/specs/persisted
 
 ## Additional exercises for reviewers
 
+- [Compare BLACKOUT with the state notice and read-only SQL](judge/machine-comparison/README.md). Move the timeout from before the save to after it. Give the other applicant an approval. Then give it to the right applicant. Six walkthroughs show which finding changes, and the executable comparison checks 96 claim results across all 32 valid combinations in this two-county exercise.
 - [Blind comparison and blank reviewer packets](judge/blind-comparison/README.md). Eight cases test which household deadlines, intake receipts and awards each method can establish. Independent reader returns are pending.
 - [Backlog restart rehearsal](exhibit/backlog.html). Load four simulated orders or supply anonymized order and receipt rows. Compare replaying the queue, freezing shipments and releasing the verified remainder. To run locally, serve the repository with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/exhibit/backlog.html`.
 - [Eight controlled runs](judge/controlled-checks/eight-cases.json) hold the timeout fixed while varying county, commit timing and AI wording. [Approval regression](judge/controlled-checks/approval-fail-pass.json) shows what happens when the verifier accepts an intake receipt as an award. Reproduce with `node judge/controlled-checks/eight-cases.cjs` and `python judge/controlled-checks/verify-approval-property.py`.
@@ -38,6 +41,8 @@ The claims behind these commands are in [the requirements](.kiro/specs/persisted
 Kiro’s spec ties each claim to the record that could prove it. The browser receiver saves a local SQLite image, closes it, and reads the reopened database. The steering documents spell out how to handle missing evidence. The steering comparison used explicitly attached files. [Requirements](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/specs/persisted-intake/requirements.md) · [Receiver](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/verify-receiver.js) · [Steering](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/steering/product.md) · [Steering experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/steering-check.md)
 
 Removing the assertion for `R-program` left the engine suite green but made the requirement trace fail. Restoring it covered all 14 IDs in the original intake spec. The current trace covers 34 requirements across four specs, including four property-based testing requirements. The save hook’s command ran manually. Automatic firing in the release workspace still awaits a capture. Kiro documented why six March 6 test cases changed. [The March 6 correction](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/kiro-story.md) · [Trace check](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/check-spec-trace.cjs) · [Failure and restoration](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md) · [Hook configuration](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/hooks/verify-intake-evidence-and-plan-explanations.json) · [Hook observation](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md) · [Build account](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/README.md)
+
+Run `python judge/check_kiro_writes.py` to match three shipped files to the byte fingerprints of successful Kiro writes. The files cover the product steering, the invariant design and the executable property checker. The [write receipts](.kiro/evidence/sessions/content-receipts.json) include timestamps and hashes. The private verification command reconstructs them from the native log store on this machine.
 
 ## What changed after outside feedback
 

@@ -68,9 +68,20 @@
         </aside>
       </section>
       <section id="findings" hidden aria-labelledby="findings-title" aria-busy="false" data-state="fresh">
-        <div class="section-head"><h2 id="findings-title" tabindex="-1">What the records say.</h2><button class="quiet" id="download" type="button" disabled>Download evidence ↓</button></div>
+        <div class="section-head"><h2 id="findings-title" tabindex="-1">What the records say.</h2><div class="result-actions"><button class="quiet" id="open-comparison" type="button">Compare two runs ↓</button><button class="quiet" id="download" type="button" disabled>Download evidence ↓</button></div></div>
         <p class="scope">Historical exercise · fictional applicant DEMO-017 · browser-local SQLite simulation, not a real application system</p>
-        <section class="correction" aria-labelledby="correction-title"><h3 id="correction-title">A correction you can repeat</h3><ol id="correction"></ol></section>
+        <section class="correction" aria-labelledby="correction-title"><h3 id="correction-title">A correction you can repeat</h3><ol id="correction"></ol><button class="quiet" id="save-note" type="button" disabled>Save a note for the family ↓</button></section>
+        <section class="run-compare" aria-labelledby="compare-title">
+          <h3 id="compare-title" tabindex="-1">Change one fact</h3>
+          <p>Keep your run. Choose one change and check which claims still hold.</p>
+          <div class="compare-controls" role="group" aria-label="Change one input">
+            <button class="quiet" type="button" data-compare="wording" aria-pressed="false">Wording</button>
+            <button class="quiet" type="button" data-compare="receiver" aria-pressed="false">Receiver</button>
+            <button class="quiet" type="button" data-compare="county" aria-pressed="false">County</button>
+          </div>
+          <p id="compare-status" role="status"></p>
+          <div id="compare-output"></div>
+        </section>
         <p id="change" role="status"></p><div class="cards">
           <article><p class="kicker">Public notice / Filing deadline</p><h3 id="deadline-title"></h3><p id="program-date" class="fact" hidden></p><p id="coverage-line" class="fact" hidden></p><p id="deadline-why"></p><div id="notices"></div></article>
           <article><p class="kicker">Receiver / Application intake</p><h3 id="intake-title"></h3><p id="intake-why"></p>

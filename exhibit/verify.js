@@ -4,6 +4,8 @@
   const field = id => document.getElementById(id);
   const displayDate = V.Deadline.displayDate;
   const gate = V.createRunGate();          // only the newest run may render or enable a download
+  const compareGate = V.createRunGate();
+  const compareButtons = Array.from(document.querySelectorAll("[data-compare]"));
   const roles = {governing: "Governing notice", superseded: "Replaced by a later notice",
     "not-applicable": "Different program · cannot establish this deadline", considered: "Considered"};
   let engine = null, active = false, previous = null, lastRecord = null, replayToken = 0;
@@ -37,11 +39,102 @@
     field("case-county").textContent = field("county").value + " County, NC";
   }
   function markStale() {
+    clearComparison();
     lastRecord = null;
+    field("save-note").disabled = true;
     field("download").disabled = true;
     field("findings").dataset.state = "stale";
     field("findings").setAttribute("aria-busy", "true");
   }
+
+  function clearComparison() {
+    compareGate.invalidate();
+    field("compare-output").replaceChildren();
+    field("compare-status").textContent = "";
+    for (const button of compareButtons) button.setAttribute("aria-pressed", "false");
+  }
+
+  function comparisonRows(result) {
+    const {deadline, observation, approval, intake} = result;
+    const coverage = {listed: "County listed", unlisted: "County absent", "not-itemized": "Counties not listed"};
+    const row = observation.matching?.[0];
+    let receipt = "Receiver unavailable";
+    if (observation.available) {
+      receipt = row ? row.receipt_ref : observation.total + " intake rows, none matching";
+    }
+    return [
+      {title: deadline.coverage === "listed" ? V.Deadline.fullDate(deadline.programDate.date) : "Household date unconfirmed",
+        detail: deadline.current ? coverage[deadline.coverage] + " · " + displayDate(deadline.current.published) + " notice" : "No applicable notice",
+        url: deadline.current?.url},
+      {title: intake.title, detail: receipt},
+      {title: approval.title, detail: observation.available ? observation.decisions.length + " matching decision rows" : "Receiver unavailable"}
+    ];
+  }
+
+  function showComparison(before, after, inputId, key) {
+    const output = field("compare-output");
+    const table = add(output, "table");
+    const label = value => Array.from(field(inputId).options).find(option => option.value === value).text;
+    add(table, "caption", label(before.inputs[key]) + " → " + label(after.inputs[key]));
+    const header = add(add(table, "thead"), "tr");
+    for (const [index, title] of ["Your run", "Changed run"].entries()) {
+      const th = add(header, "th", title);
+      th.id = "compare-col-" + index;
+      th.scope = "col";
+    }
+    const original = comparisonRows(before), changed = comparisonRows(after);
+    const names = ["Household deadline", "Application intake", "Award claim"];
+    const changedNames = [];
+    for (const [index, name] of names.entries()) {
+      const didChange = original[index].title !== changed[index].title;
+      if (didChange) changedNames.push(name.toLowerCase());
+      const group = add(table, "tbody");
+      group.classList.toggle("changed-finding", didChange);
+      const th = add(add(group, "tr"), "th", name + " · " + (didChange ? "changed" : "unchanged"));
+      th.colSpan = 2;
+      th.scope = "rowgroup";
+      th.id = "compare-row-" + index;
+      const values = add(group, "tr");
+      for (const [column, finding] of [original[index], changed[index]].entries()) {
+        const cell = add(values, "td", finding.title);
+        cell.setAttribute("headers", th.id + " compare-col-" + column);
+        const proof = add(cell, "small");
+        if (finding.url) add(proof, "a", finding.detail).href = finding.url;
+        else proof.textContent = finding.detail;
+      }
+    }
+    const actions = add(output, "div", undefined, "compare-controls");
+    for (const [result, name] of [[before, "original"], [after, "changed"]]) {
+      const button = add(actions, "button", "Save " + name + " evidence", "quiet");
+      button.type = "button";
+      button.addEventListener("click", () => downloadRecord(result.record, "blackout-" + name + ".json"));
+    }
+    field("compare-status").textContent = changedNames.length ? "Changed findings: " + changedNames.join(", ") + "." : "All three findings stayed the same.";
+  }
+
+  const alternatives = {wording: ["wording", "received", "approved"], receiver: ["receipt", "draft", "match"],
+    county: ["county", "Buncombe", "Wake"]};
+  field("open-comparison").addEventListener("click", () => {
+    field("compare-title").focus({preventScroll: true});
+    field("compare-title").scrollIntoView({block: "start", behavior: "instant"});
+  });
+  for (const button of compareButtons) button.addEventListener("click", async () => {
+    if (!lastRecord) return;
+    clearComparison();
+    const token = compareGate.begin();
+    const before = previous;
+    const key = button.dataset.compare;
+    const [inputId, first, second] = alternatives[key];
+    const alternate = before.inputs[key] === second ? first : second;
+    button.setAttribute("aria-pressed", "true");
+    field("compare-status").textContent = "Checking the changed run…";
+    try {
+      const after = await V.assess({...before.inputs, [key]: alternate}, {SQL: await sql()});
+      if (compareGate.isCurrent(token)) showComparison(before, after, inputId, key);
+    } catch {
+      if (compareGate.isCurrent(token)) field("compare-status").textContent = "Could not complete the comparison. Select a change to retry.";
+    }
+  });
 
   function renderNotices(result) {
     const notices = field("notices");
@@ -120,6 +213,7 @@
     field("change").textContent = changeMessage(result);
     previous = result;
     lastRecord = result.record;
+    field("save-note").disabled = false;
     field("download").disabled = false;
     field("findings").dataset.state = "fresh";
     field("findings").setAttribute("aria-busy", "false");
@@ -201,6 +295,7 @@
     run(true);
   });
   field("reset").addEventListener("click", () => {
+    clearComparison();
     for (const id of ["day", "receipt", "claim", "packet", "county", "wording"]) field(id).selectedIndex = 0;
     syncSentence();
     gate.invalidate();                        // a run still in flight must not reappear
@@ -216,6 +311,7 @@
     previous = null;
     lastRecord = null;
     replayToken++;
+    field("save-note").disabled = true;
     field("download").disabled = true;
     field("findings").hidden = true;
     field("findings").dataset.state = "fresh";
@@ -225,14 +321,34 @@
     field("answer").querySelector("details").open = false;
     field("check").focus();
   });
-  field("download").addEventListener("click", () => {
-    if (!lastRecord) return;
-    const url = URL.createObjectURL(new Blob([JSON.stringify(lastRecord, null, 2)], {type: "application/json"}));
+  function saveFile(contents, type, name) {
+    const url = URL.createObjectURL(new Blob([contents], {type}));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "blackout-evidence.json";
+    link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function downloadRecord(evidence, name) {
+    if (evidence) saveFile(JSON.stringify(evidence, null, 2), "application/json", name);
+  }
+  field("download").addEventListener("click", () => downloadRecord(lastRecord, "blackout-evidence.json"));
+  field("save-note").addEventListener("click", () => {
+    if (!lastRecord) return;
+    const {inputs, correction, verdicts, checksum} = lastRecord;
+    const lines = ["BLACKOUT · Historical exercise with a fictional applicant", "",
+      inputs.county + " County · " + inputs.asOf + " · " + inputs.application, ""];
+    for (const item of correction) {
+      lines.push(item.text);
+      for (const source of item.evidence) {
+        if (source.url) lines.push(source.label + " — " + source.url);
+      }
+      lines.push("");
+    }
+    const missing = [...verdicts.deadline.missing, ...verdicts.approval.missing];
+    if (missing.length) lines.push("Records still needed", ...missing, "");
+    lines.push("Intake evidence", verdicts.intake.reason, "", "Matching BLACKOUT evidence file (SHA-256)", checksum);
+    saveFile(lines.join("\n") + "\n", "text/plain;charset=utf-8", "blackout-family-note.txt");
   });
 
   field("replay-file").addEventListener("change", async () => {
