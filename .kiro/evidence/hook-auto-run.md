@@ -95,3 +95,19 @@ hook error. Codex verified the specification had no Git diff at the end, at
 
 The enabled configuration and both kinds of saves were observed. Whether the
 command ran silently remains unknown. Automatic execution still awaits a capture.
+
+## Reconciliation and closure, 2026-12-02 (Kiro, checked against commits `b460e05` and `2f46e9b`)
+Facts the sections above did not state together:
+- The "Follow-up check" section is dated before the guided trial. Its statements that no panel-generated hook file
+  existed and that the hand-written files were unchanged were true then and are superseded by the guided trial section.
+- Current hook files: `verify-intake-evidence-and-plan-explanations.json` has `enabled: true`, trigger `PostFileSave`
+  and the command `node exhibit/check-spec-trace.cjs && node exhibit/check-intake.cjs`. The older
+  `verify-intake.json` has `enabled: false`. Its command also ended with `check-plan-explanations.cjs --no-browser`,
+  which was never seen running and is not part of the active hook.
+- Observed with no visible output or error: two manual editor saves and two native agent edits (each a pair of add
+  and remove) of `.kiro/specs/persisted-intake/requirements.md`. None showed hook output, check results or an error.
+  The native edits were made without running any check manually.
+- No screenshot, log or other capture of an automatic run exists, and `hook-auto-run.png` does not exist. Whether the
+  hook ran silently is unknown.
+- The experiment is closed. No further hook trials are planned. Automatic execution **awaits a capture**.
+  `README.md` (line 21) and `judge/devpost-draft.md` (line 27) say the same, in different words.

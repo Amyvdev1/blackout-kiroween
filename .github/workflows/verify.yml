@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.os }} Â· Python ${{ matrix.python }}
+    name: ${{ matrix.os }} - Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
@@ -52,7 +52,7 @@ jobs:
         run: python comparison/check_server_preflight.py
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
-      # Browser checks (FV-1..FV-6, R-â€¦): Linux only. Playwright is a development-only
+      # Browser checks (FV-1..FV-6, R-...): Linux only. Playwright is a development-only
       # dependency, installed outside the repository so nothing is added to the project.
       - name: Install Playwright with Chromium
         if: runner.os == 'Linux'
