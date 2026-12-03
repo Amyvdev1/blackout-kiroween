@@ -1,0 +1,27 @@
+[
+  {
+    "command": "node check-general-review.cjs",
+    "exit": 0,
+    "output": "Local browser review passed including links, 4 widths, stale results, both worked examples, original source removal, custom inputs, human decision, export, live Wikipedia revision and offline failure."
+  },
+  {
+    "command": "node check-county-release-dec02.cjs",
+    "exit": 0,
+    "output": "desktop 1280 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}\nphone 390 PASS {\"wakeMarch6\":\"Coverage unverified\",\"receipt\":\"SIM-5BF042E9DB\",\"correction\":\"As of March 6, 2025, the published Individual Assistance program deadline was March 8, 2025, but the notice does not list counties, so this household\u2019s deadline in Wake County is unconfirmed.\"}"
+  },
+  {
+    "command": "node check-real-cases.cjs",
+    "exit": 0,
+    "output": "10 sourced cases; 17 exercise links; postage, restore gates, retry, partial dispatch, replay, payment handoff and mobile navigation passed."
+  },
+  {
+    "command": "node check-all-screens.cjs",
+    "exit": 0,
+    "output": "iphone: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\npixel: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\nlandscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\ndesktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed"
+  },
+  {
+    "command": "node check-tool-directory.cjs",
+    "exit": 0,
+    "output": "Both directories, local targets, date and calculation example, mode deep links, native navigation transition, reduced-motion result and four widths passed."
+  }
+]

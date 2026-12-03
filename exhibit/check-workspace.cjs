@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const context = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     const page = await context.newPage();
@@ -70,6 +70,11 @@ async function main() {
     assert.ok(await page.locator('#download-live').isHidden());
     assert.ok(await page.locator('#download-handoff').isHidden());
     await page.locator('#run-all-live').click();
+    // FV-4: the comparison is revealed only after a first decision.
+    await page.locator('#plan-decision').waitFor({state:'visible'});
+    await page.waitForFunction(() => document.getElementById('monitor-state').textContent === 'Awaiting your decision');
+    await page.check('#plan-decision input[value="later"]');
+    await page.click('#reveal-outcomes');
     await page.locator('#live-all-result').waitFor({state:'visible'});
     await page.waitForFunction(() => document.getElementById('monitor-state').textContent === 'Comparison complete');
     assert.ok(await idle.isHidden());

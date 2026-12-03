@@ -31,6 +31,10 @@ async function checkAllPlans(page) {
     await page.locator("#live-already").setChecked(alreadyDelivered);
     assert.equal(await page.locator("#download-handoff").getAttribute("href"), null);
     await page.locator("#run-all-live").press("Enter");
+    // FV-4: the comparison is revealed only after a first decision.
+    await page.locator("#plan-decision").waitFor({state:"visible"});
+    await page.check('#plan-decision input[value="none"]');
+    await page.click("#reveal-outcomes");
     await page.locator("#live-all-result").waitFor({state:"visible"});
     const rows = await page.locator("#live-all-rows tr").evaluateAll(rows =>
       rows.map(row => Array.from(row.cells, cell => cell.textContent)));
@@ -85,6 +89,9 @@ async function offlinePage(browser, blocked = new Set()) {
   await page.route("**/*", async route => {
     const target = new URL(route.request().url());
     assert.equal(target.origin, new URL(entry).origin);
+    if (target.pathname === "/judge/orientation.css") {
+      return route.fulfill({path: path.join(__dirname, "../judge/orientation.css"), contentType: "text/css"});
+    }
     assert.ok(target.pathname.startsWith("/exhibit/"));
     const filename = target.pathname.slice("/exhibit/".length);
     const fullPath = path.resolve(__dirname, filename);

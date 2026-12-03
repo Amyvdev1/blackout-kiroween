@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BLACKOUT — Verify an AI answer</title>
+  <meta name="description" content="Review an AI answer one claim at a time. Compare sources, check calculations, and record what the evidence supports.">
+  <link rel="stylesheet" href="verify.css"><link rel="stylesheet" href="answers.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="answer-checks.js"></script><script defer src="answers.js"></script>
+<script defer src="tools-directory.js"></script>
+<script src="navigation-motion.js"></script>
+<link rel="stylesheet" href="../judge/orientation.css">
+</head>
+<body>
+<a class="skip" href="#answer-input">Skip to answer</a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="../index.html" aria-label="BLACKOUT home"><span class="mark" aria-hidden="true"></span>BLACKOUT</a><nav class="studio-nav" aria-label="BLACKOUT studio"><a aria-current="page" href="answers.html">Evidence desk</a><a href="index.html#live">Recovery lab</a><a href="cases.html">Real cases</a><a href="#tools">All tools</a></nav></div></header>
+<main class="wrap">
+  <section class="studio" aria-labelledby="heading">
+    <div class="intro"><p class="kicker"><span></span> Verify an AI answer</p>
+      <h1 id="heading">Can I<br><em>trust this?</em></h1>
+      <div class="case-opening" aria-label="Case briefing">
+        <p><strong>Your role:</strong> You're the person checking an AI answer.</p>
+        <p><strong>What happened:</strong> You have an answer and a source to check.</p>
+        <p><strong>What you're deciding:</strong> Which claims can you rely on?</p>
+        <p><strong>What to look for:</strong> Compare each sentence with the source and its date.</p>
+        <p><strong>What you'll learn:</strong> How to flag a claim that still needs evidence.</p>
+      </div>
+      <a class="answer-jump" href="#answer-input">Check my own answer <span aria-hidden="true">&darr;</span></a>
+      <section class="case-menu" aria-labelledby="example-heading">
+        <h2 id="example-heading">Choose a claim to test</h2>
+        <button type="button" data-example="zoo"><span><small>Smithsonian · Entry rules</small><strong>Does free admission guarantee entry?</strong></span><i aria-hidden="true">→</i></button>
+        <button type="button" data-example="mars"><span><small>NASA · Source comparison</small><strong>Which moon is larger?</strong></span><i aria-hidden="true">→</i></button>
+        <button type="button" data-example="postage"><span><small>USPS · Dates and arithmetic</small><strong>What would 20 letters cost?</strong></span><i aria-hidden="true">→</i></button>
+      </section>
+      <div class="case-routes"><a href="cases.html">Browse all ten cases <span aria-hidden="true">↗</span></a><a href="#tools">Explore all tools <span aria-hidden="true">↓</span></a></div>
+      <figure class="optics-study"><img src="assets/art/evidence-optics.webp" width="1440" height="600" alt="" decoding="async"></figure>
+    </div>
+    <form id="review-form" class="sheet">
+      <label for="answer-input">The AI answer</label>
+      <textarea id="answer-input" rows="5" maxlength="10000" required placeholder="Paste an answer here. Put separate claims on separate lines if you like."></textarea>
+      <details id="sources"><summary>Attach sources <span id="source-count">(0)</span></summary>
+        <div id="attached"></div>
+        <label for="passage">Source passage</label><textarea id="passage" rows="3" maxlength="8000" placeholder="Paste the paragraph in context"></textarea>
+        <label for="source-link">Source URL or document name</label><input id="source-link" maxlength="1000" placeholder="Publisher link, document title or receipt ID">
+        <button type="button" id="attach" class="quiet">Attach passage</button>
+        <details><summary>Find a public reference</summary><label for="topic">Topic to send to English Wikipedia</label><input id="topic" maxlength="180" placeholder="e.g. Moons of Mars">
+          <button type="button" class="quiet" id="lookup">Search Wikipedia</button><p id="lookup-status" role="status"></p><div id="references"></div>
+        </details>
+      </details>
+      <p id="message" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Review claims ↓</button><button class="quiet" type="button" id="clear">Reset</button></div>
+      <p class="privacy">Your answer stays in this browser tab. An optional Wikipedia search sends only the topic you enter.</p>
+    </form>
+  </section>
+  <noscript>This verifier requires JavaScript.</noscript>
+  <section id="report" hidden aria-labelledby="report-heading">
+    <div class="section-head"><h2 id="report-heading" tabindex="-1">What holds up?</h2><button class="quiet" type="button" id="export">Download review ↓</button></div>
+    <p id="case-question"></p><p id="totals" aria-live="polite"></p><div id="claims"></div>
+  </section>
+  <a class="studio-entry" href="index.html#live"><span><strong>Generate your own evidence ↗</strong><small>Run a simulated payment recovery, then check its receipts here.</small></span></a>
+<section class="tools-directory" id="tools" aria-labelledby="tools-heading">
+  <h2 id="tools-heading" tabindex="-1">What can BLACKOUT do?</h2>
+  <div class="tools-resources">
+    <div><h3>Real-world cases</h3><p>Read the original sources behind ten decisions and try the matching exercise.</p><a href="cases.html">Browse the cases ↗</a></div>
+    <div><h3>Reproduce a recovery</h3><p>Run the 16-candidate search in Python, restart the worker, compare saved runs and export a recovery brief.</p><a href="../recovery_lab.ipynb" download>Download the notebook ↓</a> <a href="https://github.com/Amyvdev1/blackout-kiroween#inspect-your-own-run">Read the CLI instructions ↗</a></div>
+  </div>
+  <noscript><p><a href="answers.html">Evidence desk</a> · <a href="verify.html">Historical exercise</a> · <a href="index.html">Payment recovery</a> · <a href="server.html">Server restore</a> · <a href="incident.html">Shipment incidents</a></p></noscript>
+</section>
+  <footer><p>BLACKOUT · Evidence desk</p><a href="verify.html">Replay the historical Helene case ↗</a></footer>
+</main>
+</body></html>

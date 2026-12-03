@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const context = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     const page = await context.newPage();
@@ -68,6 +68,10 @@ async function main() {
     assert.deepEqual(acceptedScan.violations.map(v=>v.id),[],'fresh accepted accessibility violations');
     scanCount++;
     await page.locator('#run-all-live').click();
+    // FV-4: the comparison is revealed only after a first decision.
+    await page.locator('#plan-decision').waitFor({state:'visible'});
+    await page.check('#plan-decision input[value="later"]');
+    await page.click('#reveal-outcomes');
     await page.locator('#live-all-result').waitFor({state:'visible'});
     assert.deepEqual(await page.locator('#live-all-rows td:last-child').evaluateAll(cells=>cells.map(c=>c.dataset.verdict)),['rejected','incomplete','accepted']);
     await page.setViewportSize({width:320,height:700});

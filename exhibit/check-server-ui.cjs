@@ -5,7 +5,7 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const page = await browser.newPage({viewport:{width:320, height:720}});
     const errors = [];

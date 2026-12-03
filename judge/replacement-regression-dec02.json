@@ -1,0 +1,27 @@
+[
+  {
+    "command": "node check-general-review.cjs",
+    "exit": 1,
+    "output": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.studio-nav').getByRole('link', { name: 'Evidence desk' })\n    - locator resolved to <a href=\"answers.html\">Evidence desk</a>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n\n    at verify (<runner>\\check-general-review.cjs:13:80) {\n  log: [\n    \"  - waiting for locator('.studio-nav').getByRole('link', { name: 'Evidence desk' })\",\n    '    - locator resolved to <a href=\"answers.html\">Evidence desk</a>',\n    '  - attempting click action',\n    '    - waiting for element to be visible, enabled and stable'\n  ],\n  name: 'TimeoutError'\n}"
+  },
+  {
+    "command": "node check-county-release-dec02.cjs",
+    "exit": 1,
+    "output": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('summary')\n\n    at run (<runner>\\check-county-release-dec02.cjs:20:35)\n    at async <runner>\\check-county-release-dec02.cjs:82:5 {\n  log: [ \"  - waiting for locator('summary')\" ],\n  name: 'TimeoutError'\n}"
+  },
+  {
+    "command": "node check-real-cases.cjs",
+    "exit": 0,
+    "output": "10 sourced cases; 17 exercise links; postage, restore gates, retry, partial dispatch, replay, payment handoff and mobile navigation passed."
+  },
+  {
+    "command": "node check-all-screens.cjs",
+    "exit": 0,
+    "output": "iphone: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\npixel: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\nlandscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed\ndesktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed"
+  },
+  {
+    "command": "node check-tool-directory.cjs",
+    "exit": 0,
+    "output": "Both directories, local targets, date and calculation example, mode deep links, native navigation transition, reduced-motion result and four widths passed."
+  }
+]

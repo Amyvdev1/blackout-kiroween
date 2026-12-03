@@ -1,0 +1,21 @@
+.case-opening {
+  box-sizing: border-box;
+  max-width: 60ch;
+  margin: 1.1rem 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid #9cbe72;
+  color: #d2ddd2;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.case-opening p { margin: 0; }
+.case-opening p + p { margin-top: .5rem; }
+.case-opening strong { color: #ecf3df; font-weight: 650; }
+.blackout-position { max-width: 52ch; font-size: clamp(1rem, 1.65vw, 1.28rem); }
+@media (max-width: 680px) {
+  .opening .hero { row-gap: 1rem; }
+  .opening .object { grid-row: 2; }
+}
+@media (max-width: 440px) {
+  .case-opening { margin: .9rem 0 1.2rem; padding-left: .7rem; font-size: .9375rem; }
+}

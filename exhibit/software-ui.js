@@ -38,17 +38,22 @@
     const running=document.getElementById('run-live').disabled || document.getElementById('run-all-live').disabled;
     const hasResult=!single.hidden || !all.hidden;
     const unverified=/^Not verified/i.test(status.textContent);
-    idle.hidden=hasResult || running || unverified;
+    const decision=document.getElementById('plan-decision');
+    const deciding=Boolean(decision) && !decision.hidden;   // FV-4: runs finished, outcomes withheld until the first decision
+    idle.hidden=hasResult || running || unverified || deciding;
     let text='Awaiting run';
     let state='idle';
     if (running) {text='Running SQLite';state='running';}
     else if (unverified) {text='Not verified';state='unverified';}
+    else if (deciding) {text='Awaiting your decision';state='deciding';}
     else if (hasResult) {text=!all.hidden?'Comparison complete':'Run complete';state='complete';}
     badge.textContent=text;
     badge.dataset.state=state;
   }
   const monitor=new MutationObserver(syncMonitor);
   for (const element of [single,all,status]) monitor.observe(element,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true,characterData:true});
+  const decisionForm=document.getElementById('plan-decision');
+  if (decisionForm) monitor.observe(decisionForm,{attributes:true,attributeFilter:['hidden']});
   for (const button of [document.getElementById('run-live'),document.getElementById('run-all-live')]) monitor.observe(button,{attributes:true,attributeFilter:['disabled']});
   // The existing open-live control and hash initialization use the same panel state without emitting change.
   const modeObserver=new MutationObserver(()=>{syncMode();syncMonitor();});

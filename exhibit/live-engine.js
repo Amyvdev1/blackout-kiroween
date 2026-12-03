@@ -39,6 +39,24 @@
     return missing > 0 ? "incomplete" : "accepted";
   }
 
+  // Reason codes in the Python engine's vocabulary and order (blackout/engine.py `_effects_status`, `search`):
+  // receipts that should not exist, then authorized work that never arrived.
+  function reasons(db, {paused, restartFailed}) {
+    const rows = sql => (db.exec(sql)[0]?.values ?? []);
+    const invalid = rows(`
+      SELECT r.id, l.id IS NULL, l.authorized, l.cents != r.cents FROM receipts AS r
+      LEFT JOIN ledger AS l ON l.id = r.id
+      WHERE l.id IS NULL OR l.authorized = 0 OR l.cents != r.cents ORDER BY r.rowid
+    `).map(([receiptId, unknown, authorized]) =>
+      (unknown ? "unaccounted_effect:" : authorized === 0 ? "cancelled_action_executed:" : "effect_payload_mismatch:") + receiptId);
+    const missing = rows(`
+      SELECT l.id FROM ledger AS l LEFT JOIN receipts AS r ON r.id = l.id
+      WHERE l.authorized = 1 AND r.id IS NULL ORDER BY l.rowid
+    `).map(([ledgerId]) => "authorized_work_not_completed:" + ledgerId);
+    if (restartFailed) return ["restart_persistence_or_idempotency_failed"];
+    return [...(paused && !invalid.length ? ["worker_not_resumed"] : []), ...invalid, ...missing];
+  }
+
   async function run({id, amountCents, plan, alreadyDelivered = false}) {
     if (typeof id !== "string" || id.length < 1 || id.length > 40 || /[^A-Za-z0-9_-]/.test(id)) {
       throw new Error("Use 1 to 40 letters, numbers, dashes, or underscores for the transfer ID.");
@@ -74,6 +92,7 @@
       if (verdict(db) !== "rejected" && plan !== "paused") drain(db);
 
       let status = verdict(db);
+      const paused = plan === "paused" && status === "incomplete";
       let reopened = false;
       if (status === "accepted") {
         // Journal a new authorized operation, then resend its ID after reopening the bytes.
@@ -94,10 +113,15 @@
         status = verdict(db);
         if (restartCounts.join(",") !== "0,1,1,1") status = "rejected";
       }
+      const restartFailed = reopened && restartCounts.join(",") !== "0,1,1,1";
       const rows = db.exec("SELECT id, cents FROM receipts ORDER BY rowid")[0];
       const receipts = (rows?.values ?? []).map(([id, amountCents]) => ({id, amountCents}));
+      const ledgerRows = db.exec("SELECT id, cents, authorized FROM ledger ORDER BY rowid")[0];
+      const ledger = (ledgerRows?.values ?? []).map(([id, cents, authorized]) =>
+        ({id, amountCents: cents, state: authorized ? "authorized" : "cancelled"}));
       return {
         status, plan, cancelledId, authorizedId, probeId, receipts, reopened, restartCounts,
+        reasons: status === "accepted" ? [] : reasons(db, {paused, restartFailed}), ledger,
         receiptCount: receipts.length, cancelledCount: count(cancelledId),
         authorizedCount: count(authorizedId), probeCount: count(probeId),
         sqliteVersion: scalar(db, "SELECT sqlite_version()"),

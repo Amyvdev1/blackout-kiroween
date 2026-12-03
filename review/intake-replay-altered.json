@@ -1,0 +1,114 @@
+{
+  "format": "blackout-verify-replay-1",
+  "snapshot": "blackout-verify-packet-2025-12-02",
+  "packet_sha256": "88f866938083415a935b1d0b758f6a11a4548424db498d1887617be1b726c4db",
+  "case": {
+    "id": "CASE-HELENE-NC-DEMO",
+    "label": "North Carolina Helene · Individual Assistance · fictional applicant",
+    "scope": "Historical exercise. Fictional applicant. Browser-local SQLite simulation, not a real application system."
+  },
+  "inputs": {
+    "asOf": "2025-03-10",
+    "claimed": "2025-04-07",
+    "packet": "full",
+    "county": "Wake",
+    "receiver": "match",
+    "wording": "approved",
+    "application": "DEMO-017",
+    "caseId": "CASE-HELENE-NC-DEMO"
+  },
+  "applicant": {
+    "draft": "Draft saved",
+    "message": "The request timed out. We could not confirm that your application arrived."
+  },
+  "receipt": {
+    "case_id": "CASE-HELENE-NC-DEMO",
+    "application_id": "DEMO-017",
+    "draft_sha256": "f1d2817d1bfa2cfc76f59ed22c28824cc00359f2f89176e8bd42f617812de297",
+    "receipt_ref": "SIM-0000000000"
+  },
+  "observed": {
+    "receiver_available": true,
+    "total_rows": 1,
+    "matching_rows": 1,
+    "other_applications": [],
+    "decision_rows": 0,
+    "artifact": {
+      "bytes": 20480,
+      "sha256": "9f9e301b2e7d37f02ae3dfca2d791602fdd49fdefe27458c8c19ba60ab15e779"
+    },
+    "retry": {
+      "created": false,
+      "rows_before": 1,
+      "rows_after": 1,
+      "matching_after": 1
+    }
+  },
+  "verdicts": {
+    "deadline": {
+      "status": "coverage-unverified",
+      "title": "Coverage unverified",
+      "reason": "The Individual Assistance notice available on March 10 gives April 7, 2025 as the program deadline. It lists counties, and Wake County is not among them, so this household’s deadline is unconfirmed.",
+      "missing": [
+        "a notice available on or before March 10, 2025 that lists Wake County for Individual Assistance"
+      ],
+      "coverage": "unlisted",
+      "program_date": {
+        "date": "2025-04-07",
+        "notice": "nc-ia-0307",
+        "published": "2025-03-07"
+      },
+      "sources": [
+        "nc-ia-0306:superseded",
+        "nc-ia-0307:governing"
+      ]
+    },
+    "intake": {
+      "status": "received",
+      "code": "matching-row",
+      "title": "Received in this simulation",
+      "reason": "The simulated receiver holds a committed row for this application. This establishes intake only."
+    },
+    "approval": {
+      "status": "unconfirmed",
+      "title": "Approval unconfirmed",
+      "reason": "The receiver holds no decision on this application. Receiving an application is not the same as approving it.",
+      "missing": [
+        "a decision on application DEMO-017 from the program that decides awards"
+      ]
+    }
+  },
+  "correction": [
+    {
+      "text": "As of March 10, 2025, the published Individual Assistance program deadline was April 7, 2025, but the notice does not list Wake County, so this household’s deadline is unconfirmed.",
+      "evidence": [
+        {
+          "label": "NC Department of Public Safety · March 7 extension",
+          "url": "https://www.ncdps.gov/news/press-releases/2025/03/07/governor-stein-announces-30-day-fema-extension-individual-assistance"
+        }
+      ]
+    },
+    {
+      "text": "The simulated receiver recorded application DEMO-017 (receipt SIM-5BF042E9DB).",
+      "evidence": [
+        {
+          "label": "Receiver row read from the reopened database",
+          "anchor": "#records"
+        }
+      ]
+    },
+    {
+      "text": "The available record does not establish approval. That would require a decision on this application.",
+      "evidence": [
+        {
+          "label": "Decision rows read: 0",
+          "anchor": "#records"
+        }
+      ]
+    }
+  ],
+  "engine": {
+    "sqlite": "3.49.1"
+  },
+  "checksum": "f85734580c7bdd15cab6c19399d974cac37afa250a4dd2f30eba9f27b718b46c"
+}

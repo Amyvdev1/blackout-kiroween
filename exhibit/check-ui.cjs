@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const { checkLive } = require("./check-live-ui.cjs");
 
 async function main() {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   try {
     const page = await browser.newPage();
     const errors = [];

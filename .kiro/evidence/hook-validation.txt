@@ -1,0 +1,49 @@
+validated: 2026-12-02T21:37:45.412Z  (manual validation and command runs; not an IDE-fired event)
+
+check-exhibit.json
+ok    version v1 with a hooks array
+ok    name: Verify BLACKOUT evidence
+ok    trigger is a documented name: PostTaskExec
+ok    command action: python exhibit/build.py --check
+ok    command exit 0 in 8 s: Verified {'acceptable': 1, 'incomplete': 6, 'rejected': 9}
+
+verify-intake.json
+ok    version v1 with a hooks array
+ok    name: Verify intake evidence and plan explanations
+ok    trigger is a documented name: PostFileSave
+ok    command action: node exhibit/check-spec-trace.cjs && node exhibit/check-intake.cjs && node exhibit/check-plan-explanations.cjs --no-browser
+ok    matcher fires   exhibit/verify.js
+ok    matcher fires   exhibit\verify-case.js
+ok    matcher fires   C:\repo\exhibit\verify-deadline.js
+ok    matcher fires   /repo/exhibit/verify-hash.js
+ok    matcher fires   exhibit/check-intake.cjs
+ok    matcher fires   exhibit/experiment-intake-boundary.cjs
+ok    matcher fires   exhibit/independent_intake_reader.py
+ok    matcher fires   .kiro/specs/persisted-intake/requirements.md
+ok    matcher fires   C:\repo\.kiro\specs\persisted-intake\design.md
+ok    matcher fires   .kiro/specs/already-delivered/requirements.md
+ok    matcher fires   .kiro/specs/first-visit-clarity/requirements.md
+ok    matcher fires   .kiro/specs/persisted-intake/sub/x.md
+ok    matcher fires   exhibit/check-plan-explanations.cjs
+ok    matcher fires   exhibit\check-first-visit.cjs
+ok    matcher fires   exhibit/live-engine.js
+ok    matcher fires   blackout/engine.py
+ok    matcher fires   C:\repo\blackout\engine.py
+ok    matcher ignores exhibit/verify.html
+ok    matcher ignores exhibit/verify.css
+ok    matcher ignores exhibit/index.html
+ok    matcher ignores exhibit/answers.html
+ok    matcher ignores exhibit/cases.html
+ok    matcher ignores README.md
+ok    matcher ignores exhibit/server-engine.js
+ok    matcher ignores presentation/script.md
+ok    matcher ignores exhibit/old/verify.js
+ok    matcher ignores exhibit/plan-explanations.js
+ok    matcher ignores blackout/db.py
+ok    matcher ignores blackout/engine.pyc
+ok    matcher ignores judge/check-studio.cjs
+ok    matcher ignores exhibit/vendor/check-x.cjs
+ok    matcher ignores .kiro/steering/product.md
+ok    command exit 0 in 9 s:  | 3 passed, 0 failed, 3 total (3 browser checks not run)
+
+all hook checks passed

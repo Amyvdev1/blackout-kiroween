@@ -49,12 +49,12 @@ async function start(page, index, seed) {
 }
 
 async function main() {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.BLACKOUT_TEST_CHROME || undefined});
   const errors = [];
   try {
     const page = await browser.newPage({viewport:{width:320,height:720},reducedMotion:"reduce"});
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(new URL("index.html", entry).href);
+    await page.goto(new URL("index.html#live", entry).href);
     await page.getByRole("link", {name:"Incident desk"}).press("Enter");
     await page.waitForURL(entry);
     assert.ok(await find(page,"work").isHidden());
