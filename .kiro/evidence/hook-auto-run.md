@@ -1,5 +1,7 @@
 # Intake save hook observed on December 3, 2026
 
+At 20:17 UTC, two native saves triggered the original enabled hook. A passive Windows process observer recorded exit code 0 for both checks on each save. [Watch the continuous 72-second recording](original-hook-run/BLACKOUT-original-hook.mp4) · [Inspect the process logs, Kiro events and file hashes](original-hook-run/original-hook-run.md)
+
 Kiro edited the persisted-intake requirements file to add a blank line and then removed it with a second native edit. The expanded IDE activity shows two edits and two runs of **Verify intake evidence and plan explanations**. [IDE screenshot](hook-auto-run.png) · [Runtime events and check output](hook-save-log.txt)
 
 | Trial (UTC) | What the evidence shows |

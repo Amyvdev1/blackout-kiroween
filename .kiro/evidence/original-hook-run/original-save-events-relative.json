@@ -1,0 +1,30 @@
+[
+  {
+    "id": "12aa451f-9492-4d43-bcab-cf8b254c72a2-hook",
+    "timestamp": "2026-12-03T20:17:06.855Z",
+    "payload": {
+      "type": "ContextualHookInvoked",
+      "hookId": ".kiro/hooks/verify-intake-evidence-and-plan-explanations.json#hook-0",
+      "operationId": "12aa451f-9492-4d43-bcab-cf8b254c72a2",
+      "name": "Verify intake evidence and plan explanations",
+      "hookActionType": "runCommand",
+      "status": "completed",
+      "executionId": "adb1403a-d9ec-4ec0-86d0-ecddda94f304",
+      "turnId": "adb1403a-d9ec-4ec0-86d0-ecddda94f304"
+    }
+  },
+  {
+    "id": "5e7c98ca-e542-41c2-97f7-eac58d164c56-hook",
+    "timestamp": "2026-12-03T20:17:26.019Z",
+    "payload": {
+      "type": "ContextualHookInvoked",
+      "hookId": ".kiro/hooks/verify-intake-evidence-and-plan-explanations.json#hook-0",
+      "operationId": "5e7c98ca-e542-41c2-97f7-eac58d164c56",
+      "name": "Verify intake evidence and plan explanations",
+      "hookActionType": "runCommand",
+      "status": "completed",
+      "executionId": "adb1403a-d9ec-4ec0-86d0-ecddda94f304",
+      "turnId": "adb1403a-d9ec-4ec0-86d0-ecddda94f304"
+    }
+  }
+]
