@@ -1,0 +1,30 @@
+{
+  "receipt-as-award": {
+    "command": [
+      "node",
+      "check-properties.cjs",
+      "--seed",
+      "671502",
+      "--cases",
+      "40",
+      "--only",
+      "PBT-approval"
+    ],
+    "exit": 1,
+    "output": "FAIL  PBT-approval at case 1 of 40 (seed 671502)\n      [PBT-approval] approval was not reported as unconfirmed\n      original input: {\"inputs\":{\"asOf\":\"2025-03-06\",\"claimed\":\"2025-04-07\",\"packet\":\"mixed\",\"county\":\"Wake\",\"receiver\":\"match\",\"wording\":\"approved\"}}\n      shrunk input:   {\"inputs\":{\"asOf\":\"2025-03-06\",\"claimed\":\"2025-03-08\",\"packet\":\"full\",\"county\":\"Buncombe\",\"receiver\":\"match\",\"wording\":\"received\"}}\n      reproduce:      node exhibit/check-properties.cjs --seed 671502 --cases 40 --only PBT-approval\n\nPROPERTIES FAIL: 1 of 1 properties failed\n"
+  },
+  "restored": {
+    "command": [
+      "node",
+      "check-properties.cjs",
+      "--seed",
+      "671502",
+      "--cases",
+      "40",
+      "--only",
+      "PBT-approval"
+    ],
+    "exit": 0,
+    "output": "PASS  PBT-approval: 40 cases (seed 671502)\n\nPROPERTIES PASS: 1 properties, 40 cases each, seed 671502\n"
+  }
+}

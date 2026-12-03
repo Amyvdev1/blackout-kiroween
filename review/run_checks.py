@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PORTFOLIO = ['check-answer-preview', 'check-county-release-dec02', 'check-general-review',
              'check-studio', 'check-tool-directory', 'check-real-cases', 'check-luxury-edition', 'check-all-screens']
-EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'check-incident-replay',
+EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'check-incident-replay', 'check-backlog',
            'experiment-intake-boundary', 'check-intake', 'check-spec-trace', 'check-properties', 'check-plan-explanations',
            'check-verify-ui', 'check-first-visit', 'check-judge-path', 'check-workspace', 'check-ui',
            'check-design', 'check-motion', 'check-server-ui', 'check-incident-ui', 'check-answer-claims',

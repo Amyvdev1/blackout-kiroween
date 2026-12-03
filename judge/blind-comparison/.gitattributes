@@ -1,0 +1,6 @@
+# Preserve the original registration across checkouts, including line endings.
+comparison.py -text
+engine.cjs -text
+form.html -text
+PROTOCOL.md -text
+study/** -text

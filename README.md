@@ -27,6 +27,12 @@ The claims behind these commands are in [the requirements](.kiro/specs/persisted
 
 **Ghost transactions. The screen said timeout. The receipt was already there.** An old queue can also pay a transfer the customer canceled. Make a prediction, reveal which payments arrived, and decide whether to reopen. [Try the payment lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/index.html#predict)
 
+## Additional exercises for reviewers
+
+- [Blind comparison and blank reviewer packets](judge/blind-comparison/README.md). Eight cases test which household deadlines, intake receipts and awards each method can establish. Independent reader returns are pending.
+- [Backlog restart rehearsal](exhibit/backlog.html). Load four simulated orders or supply anonymized order and receipt rows. Compare replaying the queue, freezing shipments and releasing the verified remainder. To run locally, serve the repository with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/exhibit/backlog.html`.
+- [Eight controlled runs](judge/controlled-checks/eight-cases.json) hold the timeout fixed while varying county, commit timing and AI wording. [Approval regression](judge/controlled-checks/approval-fail-pass.json) shows what happens when the verifier accepts an intake receipt as an award. Reproduce with `node judge/controlled-checks/eight-cases.cjs` and `python judge/controlled-checks/verify-approval-property.py`.
+
 ## How Kiro built this
 
 Kiro’s spec ties each claim to the record that could prove it. The browser receiver saves a local SQLite image, closes it, and reads the reopened database. The steering documents spell out how to handle missing evidence. The steering comparison used explicitly attached files. [Requirements](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/specs/persisted-intake/requirements.md) · [Receiver](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/verify-receiver.js) · [Steering](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/steering/product.md) · [Steering experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/steering-check.md)

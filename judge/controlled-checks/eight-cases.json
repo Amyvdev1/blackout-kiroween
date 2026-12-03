@@ -1,0 +1,89 @@
+{
+  "scope": "Historical notices and a fictional applicant. Controlled local simulation.",
+  "applicant": {
+    "draft": "Draft saved",
+    "message": "The request timed out. We could not confirm that your application arrived."
+  },
+  "rows": [
+    {
+      "county": "Buncombe",
+      "receiver": "draft",
+      "wording": "received",
+      "deadline": "supported",
+      "matchingRows": 0,
+      "intake": "unconfirmed",
+      "approval": "not-claimed",
+      "receipt": null
+    },
+    {
+      "county": "Buncombe",
+      "receiver": "draft",
+      "wording": "approved",
+      "deadline": "supported",
+      "matchingRows": 0,
+      "intake": "unconfirmed",
+      "approval": "unconfirmed",
+      "receipt": null
+    },
+    {
+      "county": "Buncombe",
+      "receiver": "match",
+      "wording": "received",
+      "deadline": "supported",
+      "matchingRows": 1,
+      "intake": "received",
+      "approval": "not-claimed",
+      "receipt": "SIM-5BF042E9DB"
+    },
+    {
+      "county": "Buncombe",
+      "receiver": "match",
+      "wording": "approved",
+      "deadline": "supported",
+      "matchingRows": 1,
+      "intake": "received",
+      "approval": "unconfirmed",
+      "receipt": "SIM-5BF042E9DB"
+    },
+    {
+      "county": "Wake",
+      "receiver": "draft",
+      "wording": "received",
+      "deadline": "coverage-unverified",
+      "matchingRows": 0,
+      "intake": "unconfirmed",
+      "approval": "not-claimed",
+      "receipt": null
+    },
+    {
+      "county": "Wake",
+      "receiver": "draft",
+      "wording": "approved",
+      "deadline": "coverage-unverified",
+      "matchingRows": 0,
+      "intake": "unconfirmed",
+      "approval": "unconfirmed",
+      "receipt": null
+    },
+    {
+      "county": "Wake",
+      "receiver": "match",
+      "wording": "received",
+      "deadline": "coverage-unverified",
+      "matchingRows": 1,
+      "intake": "received",
+      "approval": "not-claimed",
+      "receipt": "SIM-5BF042E9DB"
+    },
+    {
+      "county": "Wake",
+      "receiver": "match",
+      "wording": "approved",
+      "deadline": "coverage-unverified",
+      "matchingRows": 1,
+      "intake": "received",
+      "approval": "unconfirmed",
+      "receipt": "SIM-5BF042E9DB"
+    }
+  ]
+}
