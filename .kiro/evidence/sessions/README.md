@@ -1,0 +1,28 @@
+# Session evidence
+
+Kiro keeps a local session log for each chat. It has no one-click export that produces a clean transcript. The two
+files here are **indexes derived from those logs**, made on 2026-12-03 by a script that reads each session's
+`messages.jsonl`. They are not transcripts, and nothing was reconstructed from memory.
+
+| File | Session | What it lists |
+|---|---|---|
+| [`session-2026-12-01-counterfactual-challenge.md`](session-2026-12-01-counterfactual-challenge.md) | "Build Counterfactual Challenge for BLACKOUT Recovery", 2026-12-01 to 2026-12-02, opened in the earlier BLACKOUT prototype folder | Every native file write Kiro made, in the prototype folder and in this repository: the `already-delivered` spec, its tests, the lost-acknowledgement scenario, and (in this repository) the `persisted-intake` spec, steering, hook and evidence files. Rows are marked `prototype folder` or `repository` |
+| [`session-2026-12-02-debug-hook-observation.md`](session-2026-12-02-debug-hook-observation.md) | "Debug Hook Observation Documentation", 2026-12-02 to 2026-12-03, in this repository | Every native file write Kiro made in this repository: evidence notes, test additions, the `invariant-properties` spec and its checker |
+
+## What each row is
+A file-writing tool call (`fs_write`, `fs_append`, `str_replace`, `semantic_rename`, `smart_relocate`, `delete_file`)
+that has a matching result in the log: its time in UTC, the tool, and the file path made relative to the folder.
+
+## What is not here
+- **File contents, prompts, assistant text and tool output.** They were left out to keep personal information, local
+  paths and user names out of a public repository.
+- **Changes made by shell commands.** Scripts run through PowerShell or Python (for example edits made by a script,
+  and every `git commit`) leave no file-write row. Git history is the record for those.
+- **Other people's work.** Codex and Amy wrote parts of this project in other tools.
+- **Sessions not on this machine, and any session that was not stored.** The store held four sessions under this project's folders; two, both titled "New Session", have no messages.
+- **Freshness.** Each file is a snapshot taken when it was generated. The latest session was still running then.
+
+## How to check an index
+Compare any row with git: `git log --format="%h %ad %s" --date=iso -- <path>` shows when the file changed and the commit
+that recorded it. The log has no signature, so these indexes show what Kiro's store recorded on this machine, and they
+cannot prove it independently.
