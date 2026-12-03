@@ -1,5 +1,17 @@
 # Kiro evidence — what was built when
 
+## Find it in under a minute
+| What | Where |
+|---|---|
+| Steering docs (3) | [`../steering/product.md`](../steering/product.md), [`tech.md`](../steering/tech.md), [`structure.md`](../steering/structure.md). Spot check: [`steering-check.md`](steering-check.md) |
+| The four specs | [`already-delivered`](../specs/already-delivered/requirements.md), [`persisted-intake`](../specs/persisted-intake/requirements.md), [`first-visit-clarity`](../specs/first-visit-clarity/requirements.md), [`invariant-properties`](../specs/invariant-properties/requirements.md) |
+| The trace check | `node exhibit/check-spec-trace.cjs`. Failing and passing: [`spec-trace-demo.md`](spec-trace-demo.md), [`trace-fail-pass.md`](trace-fail-pass.md). Requirement-to-test map: [`pi-id-map.md`](pi-id-map.md) |
+| The R-nocounties correction | [`kiro-story.md`](kiro-story.md) |
+| Property-based tests | [`pbt-fail-pass.md`](pbt-fail-pass.md), spec [`invariant-properties`](../specs/invariant-properties/design.md), checker `exhibit/check-properties.cjs` |
+| Hook record | [`hook-auto-run.md`](hook-auto-run.md): two hooks configured, commands ran manually, no automatic run captured |
+| Session evidence | [`sessions/README.md`](sessions/README.md): indexes of Kiro's file writes from two session logs (not transcripts) |
+| Write-up facts | [`WRITEUP-FACTS.md`](WRITEUP-FACTS.md) |
+
 Point-in-time record, 2026-12-02. Amy owns the public eligibility wording and has asked Devpost about it.
 **Column 1 rests on Amy's disclosure.** This checkout's git history starts on 2026-12-01, so commit dates cannot show
 what existed before October 30.
@@ -31,6 +43,9 @@ adding `exhibit/check-judge-*.cjs` and `judge/` in the same worktree. None of th
 | `HANDOFF.md` | The changed 24-combination row and its requirement (R-nocounties), checks edited for FV-4/FV-5, judge scripts Codex must update, re-recorded evidence, pre-existing failures, staging boundary | written by Kiro, later pass, 2026-12-02 |
 | `kiro-story.md` | The March 6 R-nocounties correction: program date vs household coverage, 6 of 24 combinations, with requirement, commits and regression tests | written by Kiro, 2026-12-02 |
 | `pi-id-map.md` | Nine original PI-* IDs mapped to spec requirements and test assertions, with gaps marked | manual reading of the tests, 2026-12-02 |
+| `pbt-fail-pass.md` | Three bugs introduced one at a time into a disposable copy are each caught by a property, with seed and shrunk input; then the passing run | script run, 2026-12-03 |
+| `sessions/` | Indexes of Kiro's native file writes from two local session logs, and what they leave out | script over Kiro's session store, 2026-12-03 |
+| `WRITEUP-FACTS.md` | Facts for the write-up, by Kiro topic, each with the file that proves it | written by Kiro, 2026-12-03 |
 | `reason-coverage-fail-pass.md` | The reason-coverage check (FV-3) fails on an engine copy that emits an unmapped code and passes on the real engines | script run, 2026-12-02 |
 | `trace-fail-pass.md` | The trace fails when a tagged `[REQ-2]` assertion is removed from a copy and passes on the repository | script run, 2026-12-02 |
 
