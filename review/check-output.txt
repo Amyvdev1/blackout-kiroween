@@ -1,7 +1,7 @@
 ## python -m unittest discover -s tests | PASS
 ..............................................................................
 ----------------------------------------------------------------------
-Ran 78 tests in 93.926s
+Ran 78 tests in 106.900s
 
 OK
 
@@ -251,7 +251,7 @@ PASS  after COMMIT: exactly the expected row (independent python reader)
 PASS  both serialized files pass python integrity_check
 PASS  the two serialized databases genuinely differ
 
-artifacts kept in: <user-home>\blackout-intake-experiment-wuzCvh
+artifacts kept in: <user-home>\blackout-intake-experiment-aNvLq9
 EXPERIMENT PASS
 
 ## node exhibit/check-intake.cjs | PASS
@@ -561,8 +561,8 @@ Passed four SQLite incidents, independent lookup, held premature actions, exact 
 Worked cases, missing sources, exact decimals, division by zero, scoped numbers, conflicting passages, unrelated wording and claim boundaries passed.
 
 ## node exhibit/check-judge-prediction.cjs | PASS
-PASS FV-PREDICT at 390px: decision first, receipt reveal second
-PASS FV-PREDICT at 1280px: decision first, receipt reveal second
+PASS recorded payment prediction at 390px: decision first, receipt reveal second
+PASS recorded payment prediction at 1280px: decision first, receipt reveal second
 
 ## node exhibit/check-judge-trial.cjs | PASS
 PASS agent test 1280px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export

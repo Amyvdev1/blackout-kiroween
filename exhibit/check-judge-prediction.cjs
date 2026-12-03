@@ -28,7 +28,7 @@ async function check(page, address) {
       const page = await browser.newPage({viewport:{width,height:844}, reducedMotion:"reduce"});
       try {
         await check(page, address);
-        console.log("PASS FV-PREDICT at " + width + "px: decision first, receipt reveal second");
+        console.log("PASS recorded payment prediction at " + width + "px: decision first, receipt reveal second");
       } finally {
         await page.close();
       }
