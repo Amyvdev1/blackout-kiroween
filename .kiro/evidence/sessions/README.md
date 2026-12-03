@@ -1,8 +1,6 @@
 # Session evidence
 
-Kiro keeps a local session log for each chat. It has no one-click export that produces a clean transcript. The two
-files here are **indexes derived from those logs**, made on 2026-12-03 by a script that reads each session's
-`messages.jsonl`. They are not transcripts, and nothing was reconstructed from memory.
+Kiro stores each chat locally. Its native session export can include the full conversation and tool activity. The two public indexes below were generated on December 3 from each session’s `messages.jsonl`; they omit private prompts and machine paths. An independent observer with access to the original store can run the content-receipt check below. [Kiro's session export documentation](https://kiro.dev/docs/whats-new-1-0/#export-sessions)
 
 | File | Session | What it lists |
 |---|---|---|
@@ -26,3 +24,9 @@ that has a matching result in the log: its time in UTC, the tool, and the file p
 Compare any row with git: `git log --format="%h %ad %s" --date=iso -- <path>` shows when the file changed and the commit
 that recorded it. The log has no signature, so these indexes show what Kiro's store recorded on this machine, and they
 cannot prove it independently.
+
+## Match a native write to a shipped file
+
+Run `python judge/check_kiro_writes.py` from the repository root. The three entries in [content-receipts.json](content-receipts.json) record the final successful native `fs_write` for each selected path in the release workspace. The extractor paired each write with its successful result in the same session and hashed the supplied text as UTF-8 with CRLF converted to LF. It exports only repository-relative paths, UTC times, lengths and SHA-256 hashes.
+
+The public check compares those fingerprints with the files in your checkout. On the owner's machine, `python judge/check_kiro_writes.py --session-root <private-session-directory>` also reconstructs all three receipts directly from the local logs. The receipts are unsigned. The hook's automatic execution remains unverified.

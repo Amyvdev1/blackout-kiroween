@@ -13,15 +13,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PORTFOLIO = ['check-answer-preview', 'check-county-release-dec02', 'check-general-review',
              'check-studio', 'check-tool-directory', 'check-real-cases', 'check-luxury-edition', 'check-all-screens']
-EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'check-incident-replay',
+EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'check-incident-replay', 'check-backlog',
            'experiment-intake-boundary', 'check-intake', 'check-spec-trace', 'check-properties', 'check-plan-explanations',
            'check-verify-ui', 'check-first-visit', 'check-judge-path', 'check-workspace', 'check-ui',
            'check-design', 'check-motion', 'check-server-ui', 'check-incident-ui', 'check-answer-claims',
-           'check-judge-prediction', 'check-judge-trial']
+           'check-judge-prediction', 'check-judge-trial', 'check-counterexample']
 PYTHON = [['-m', 'unittest', 'discover', '-s', 'tests'], ['exhibit/build.py', '--check'],
           ['comparison/run_comparison.py'], ['comparison/check_server_preflight.py'],
           ['judge/build_entry.py', '--check'], ['exhibit/record-server-http.py', '--check'],
-          ['review/check_readme_reproduce.py']]
+          ['review/check_readme_reproduce.py'], ['judge/check_kiro_writes.py'],
+          ['judge/machine-comparison/compare.py', '--check']]
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -38,7 +39,7 @@ def main():
     results = ROOT / 'review' / 'check-output.txt'
     with tempfile.TemporaryDirectory() as temp, ReviewServer(
         ('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT))
-    ) as server, results.open('a' if retry else 'w', encoding='utf8') as log:
+    ) as server, results.open('a' if retry else 'w', encoding='utf8', newline='\n') as log:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         scratch = Path(temp)
         (scratch / 'results').mkdir()
@@ -47,6 +48,7 @@ def main():
         for name in EXHIBIT:
             script = 'exhibit/' + name + '.cjs'
             entries.append(('node ' + script, ['node', script]))
+        entries.append(('node judge/trace-replay/check.cjs', ['node', 'judge/trace-replay/check.cjs']))
         for name in PORTFOLIO:
             script = 'judge/' + name + '.cjs'
             source = (ROOT / script).read_text(encoding='utf-8-sig')
@@ -74,7 +76,7 @@ def main():
             except OSError as exc:
                 output = str(exc).encode()
                 status = 'NOT RUN'
-            report = output.decode('utf8', errors='replace').replace(str(scratch), '<runner>')
+            report = output.decode('utf8', errors='replace').replace('\r\n', '\n').replace(str(scratch), '<runner>')
             for path, labelpath in [(str(ROOT), '<checkout>'), (str(Path.home()), '<user-home>')]:
                 report = re.sub(re.escape(path), lambda _:labelpath, report, flags=re.I)
                 report = re.sub(re.escape(path.replace(chr(92), '/')), lambda _:labelpath, report, flags=re.I)

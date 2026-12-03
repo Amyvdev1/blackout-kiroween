@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKOUT · historical evidence comparison</title>
+<style>
+*{box-sizing:border-box}body{max-width:54rem;margin:auto;padding:1rem;font:1rem/1.55 system-ui;color:#16251f;background:#f7f9f6}
+article{background:white;border:1px solid #bec9c1;border-radius:10px;padding:1.1rem;margin:1.4rem 0}h1,h2,h3{line-height:1.2}
+label{display:block;font-weight:600;margin:.8rem 0}select,textarea,button{font:inherit;padding:.45rem;max-width:100%}textarea{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}button{cursor:pointer}a{color:#145640}
+</style>
+<h1>Historical evidence comparison</h1>
+<p>__ROLE__</p>
+<p>These fictional households and receiver records are a simulation. The dated North Carolina notices are real. Use only the evidence assigned to each case as of its date. Links identify the original notices for inspection. Keep linked follow-up articles and materials from other cases out of your answer.</p>
+<p>For each case, decide what the supplied evidence establishes about the household’s filing deadline, the intake of its specific draft, and an award decision. Cite a notice ID, receiver row or absence of relevant evidence in each explanation. “Unknown” is a complete answer when the evidence cannot establish the claim. An unlisted county does not establish ineligibility.</p>
+<p>Open this file in a browser after extracting the ZIP. Keep this page open until you export. Responses stay in this tab until you download them. It is fine to decline or stop. Leave names and contact details out of the form.</p>
+<form id="answers">__CARDS__
+<button type="submit">Download completed response (CSV)</button>
+<p aria-live="polite" id="status"></p></form>
+<script>
+document.querySelector("form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const fields=["deadline","deadline_reason","intake","intake_reason","award","award_reason"];
+ const rows=[["case_id",...fields],...Array.from(document.querySelectorAll("article.case"),card=>[
+  card.dataset.id,...fields.map(f=>card.querySelector('[name="'+f+'"]').value.trim())])];
+ const csv=rows.map(row=>row.map(val=>'"'+val.replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a"); link.href=url;link.download="__FILE__.csv"; link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ document.querySelector("#status").textContent="Download requested. Return the CSV privately to the facilitator.";
+});
+</script></html>

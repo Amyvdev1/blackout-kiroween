@@ -14,6 +14,8 @@ Imagine helping a family after Hurricane Helene. Their AI quotes the governor an
 
 In BLACKOUT, you make that decision yourself. Change Buncombe to Wake and the household deadline becomes unconfirmed. Keep the same timeout and change when the receiver saves the application. You can see zero matching rows or one. Change “received” to “approved.” The application receipt survives and the award decision is still missing. The notices are historical. The household and receiver are simulated. [Try the two-minute case](https://amyvdev1.github.io/blackout-kiroween/)
 
+After your first decision, compare two runs side by side. Give the family a plain-text note with the historical source and the evidence still needed. Another navigator can download the matching JSON and reproduce the underlying check. A separate comparison with the state notice and read-only SQL agrees on 96 claim results across 32 valid combinations for the two counties on March 10. [Reproduce the comparison](https://github.com/Amyvdev1/blackout-kiroween/blob/main/judge/machine-comparison/README.md)
+
 The second act puts you on call after a payment outage. Predict which transfers arrived, uncover the receipts, and decide whether it is safe to restart. An older queue can pay a transfer a customer canceled. [Try the blind payment decision](https://amyvdev1.github.io/blackout-kiroween/exhibit/index.html#predict)
 
 The Real Cases library pairs ten examples with sources and exercises you can try. Start with Knight Capital’s order-routing incident, then use BLACKOUT’s payment drill to see what happens when an old queue runs again. [Explore Real Cases](https://amyvdev1.github.io/blackout-kiroween/exhibit/cases.html)
@@ -26,9 +28,13 @@ Kiro wrote steering guidance for missing or conflicting records. Its documented 
 
 The configured save hook checks the receiver and requirement trace. Its recorded command run was manual. An automatic IDE save event is still unverified. [Hook evidence](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)
 
+The film's Kiro sequence is available as an interactive recording. Remove the program assertion, inspect the failing output and restore it. The accompanying reproduction script runs the archived and current commands with Node. [Trace replay and reproduction](https://github.com/Amyvdev1/blackout-kiroween/tree/main/judge/trace-replay)
+
 Removing the only tagged assertion for the wrong-program rule left the engine suite green and made the trace fail. Restoring it covered all 14 requirements in the original intake spec. The archived run shown in the film covered 30 requirements across three specs. The current trace covers **34 requirements across four specs**. [Kiro’s fail-and-restore experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/spec-trace-demo.md)
 
-Kiro’s dated session records include the file writes for the fourth spec and its property checker. The checker passed 300 generated cases for each of four properties. In disposable copies, it caught three deliberate errors: accepting a saved verdict during replay, inserting a duplicate row on retry, and letting the household’s county change its intake status. Each failure includes a seed and a smaller case that reproduces it. [Kiro session records](../.kiro/evidence/sessions/README.md) · [Failure and recovery results](../.kiro/evidence/pbt-fail-pass.md)
+Kiro’s dated session records include the file writes for the fourth spec and its property checker. The checker passed 300 generated cases for each of four properties. In disposable copies, it caught three deliberate errors: accepting a saved verdict during replay, inserting a duplicate row on retry, and letting the household’s county change its intake status. Each failure includes a seed and a smaller case that reproduces it. [Kiro session records](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/sessions/README.md) · [Failure and recovery results](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/pbt-fail-pass.md)
+
+Three successful native Kiro writes match the shipped product steering, invariant design and property checker byte for byte after line-ending normalization. Judges can verify their fingerprints with `python judge/check_kiro_writes.py`. [Content receipts](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/sessions/content-receipts.json)
 
 Kiro also recorded why the March 6 program notice changed six household test expectations. [The March 6 correction](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/kiro-story.md)
 

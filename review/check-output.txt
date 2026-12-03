@@ -1,7 +1,7 @@
 ## python -m unittest discover -s tests | PASS
 ..............................................................................
 ----------------------------------------------------------------------
-Ran 78 tests in 106.900s
+Ran 78 tests in 11.212s
 
 OK
 
@@ -149,6 +149,15 @@ PASS node exhibit/check-intake.cjs (found '20 passed, 0 failed')
 PASS node exhibit/check-spec-trace.cjs (found 'SPEC TRACE PASS: all 34')
 PASS python judge/sql_baseline.py (found 'does not establish approval')
 
+## python judge/check_kiro_writes.py | PASS
+MATCH .kiro/steering/product.md (1795 bytes) 2ce31250297b318403b684ec15ce04861fbeb378ab6ae84fff8b38f4ac4a0017
+MATCH .kiro/specs/invariant-properties/design.md (4443 bytes) 08c2c5ec25a87637c9e779e9e6a5da7d8319c852e4711e63b8d96018b62a09aa
+MATCH exhibit/check-properties.cjs (11949 bytes) c3070107f7cb3ddc2579c04e8afe59c2df9ee2d3d750d030ba445e1eaeac4692
+
+## python judge/machine-comparison/compare.py --check | PASS
+PASS: 6 fresh receiver images, 18 claim results, equal combined baseline, 5 single-change controls.
+PASS: full matrix, 32 distinct combinations, 96 claim results against the independent baseline.
+
 ## node exhibit/check-live-parity.cjs | PASS
 Verified three plans with clean and preseeded receivers against the Python fixtures.
 
@@ -221,6 +230,9 @@ Verified 12 server restore configurations, stale acceptance races and the lost-c
 ## node exhibit/check-incident-replay.cjs | PASS
 Verified four independent incident replays, held dispatches, one-unit recovery and changed links.
 
+## node exhibit/check-backlog.cjs | PASS
+Verified backlog rules, SQLite examples, custom rows, missing evidence and duplicate receipt handling.
+
 ## node exhibit/experiment-intake-boundary.cjs | PASS
 command: node exhibit/experiment-intake-boundary.cjs
 case_id: CASE-NC-HELENE-BUNCOMBE-0310  application_id: DEMO-017
@@ -231,7 +243,7 @@ applicant sees          : {"draft":"Draft saved","message":"The request timed ou
 rows inside open txn    : 1
 sql.js reopened  total  : 0  matching: []
 python reader    total  : 0  matching: []
-python integrity/header : ok / true / python-3.14.3/sqlite-3.50.4
+python integrity/header : ok / true / python-3.12.16/sqlite-3.46.1
 serialized image sha256 : eb359332c93f1cffba0664b306451cb801b9346205fd61b9fc5c10e43480dc3d
 
 == interruption after-commit ==
@@ -239,7 +251,7 @@ applicant sees          : {"draft":"Draft saved","message":"The request timed ou
 rows inside open txn    : 1
 sql.js reopened  total  : 1  matching: [{"case_id":"CASE-NC-HELENE-BUNCOMBE-0310","application_id":"DEMO-017","draft_sha256":"1cf3ee4a383716f2ddb81d1697ca4d6bae6f5c1e826ab9c36e2f166de15f4e05"}]
 python reader    total  : 1  matching: [{"application_id":"DEMO-017","case_id":"CASE-NC-HELENE-BUNCOMBE-0310","draft_sha256":"1cf3ee4a383716f2ddb81d1697ca4d6bae6f5c1e826ab9c36e2f166de15f4e05"}]
-python integrity/header : ok / true / python-3.14.3/sqlite-3.50.4
+python integrity/header : ok / true / python-3.12.16/sqlite-3.46.1
 serialized image sha256 : 0eb40d643de89d40ea0eda1867880369c1e56b423acedec773980efe3490b3fd
 
 PASS  applicant-visible outcome identical in both runs
@@ -251,7 +263,7 @@ PASS  after COMMIT: exactly the expected row (independent python reader)
 PASS  both serialized files pass python integrity_check
 PASS  the two serialized databases genuinely differ
 
-artifacts kept in: <user-home>\blackout-intake-experiment-aNvLq9
+artifacts kept in: /tmp/blackout-intake-experiment-VnlnJb
 EXPERIMENT PASS
 
 ## node exhibit/check-intake.cjs | PASS
@@ -506,14 +518,17 @@ PASS  R-retry replaying again and again leaves the same single persisted row on 
 PASS  R-replay a forged snapshot and saved verdict show a visible mismatch with the fresh values, and the page keeps its own verdict
 PASS  if SQLite cannot start, intake stays unconfirmed and no receipt is invented
 PASS  FV-5 verdicts stay hidden until the visitor answers the deadline question or skips it
+PASS  A one-input comparison keeps the original run and exports both replayable records
+PASS  The same-timeout challenge finds a checked alternative and withholds it for an unreadable receiver
+PASS  A family note carries the current finding, historical source and matching evidence checksum
 PASS  R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible
 
-16 passed, 0 failed, 16 total
+19 passed, 0 failed, 19 total
 
 ## node exhibit/check-first-visit.cjs | PASS
 PASS  FV-6 index.html  (briefing ends 720 px; first control button#judge-start at 739 px)
-PASS  FV-6 exhibit/index.html  (briefing ends 704 px; first control button#open-live at 1211 px)
-PASS  FV-6 exhibit/server.html  (briefing ends 689 px; first control select#server-backup at 1134 px)
+PASS  FV-6 exhibit/index.html  (briefing ends 670 px; first control button#open-live at 1176 px)
+PASS  FV-6 exhibit/server.html  (briefing ends 710 px; first control select#server-backup at 1156 px)
 PASS  FV-6 exhibit/incident.html  (briefing ends 711 px; first control input#incident-seed at 993 px)
 PASS  FV-6 exhibit/verify.html  (briefing ends 720 px; first control button#watch at 797 px)
 PASS  FV-6 exhibit/answers.html  (briefing ends 439 px; first control button at 560 px)
@@ -526,16 +541,16 @@ index.html final prompt ends at 721px, control starts at 739px
 390px PASS: opening precedes first exercise control on index.html
 exhibit/verify.html final prompt ends at 721px, control starts at 739px
 390px PASS: opening precedes first exercise control on exhibit/verify.html
-exhibit/index.html final prompt ends at 705px, control starts at 743px
+exhibit/index.html final prompt ends at 670px, control starts at 708px
 390px PASS: opening precedes first exercise control on exhibit/index.html
-exhibit/server.html final prompt ends at 689px, control starts at 727px
+exhibit/server.html final prompt ends at 711px, control starts at 749px
 390px PASS: opening precedes first exercise control on exhibit/server.html
 exhibit/incident.html final prompt ends at 711px, control starts at 750px
 390px PASS: opening precedes first exercise control on exhibit/incident.html
 exhibit/answers.html final prompt ends at 440px, control starts at 465px
 390px PASS: opening precedes first exercise control on exhibit/answers.html
 1280px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.
-34 distinct README and landing-page destinations returned HTTP 200 on localhost.
+41 distinct README and landing-page destinations returned HTTP 200 on localhost.
 6 off-site destinations require --external for live HTTP checks.
 
 ## node exhibit/check-workspace.cjs | PASS
@@ -568,6 +583,13 @@ PASS recorded payment prediction at 1280px: decision first, receipt reveal secon
 PASS agent test 1280px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
 PASS agent test 390px: blind DOM, raw records, consent, verdicts, elapsed time, local persistence and JSON export
 
+## node exhibit/check-counterexample.cjs | PASS
+COUNTEREXAMPLE PASS: three starting states, two fresh artifact digests, fixed public facts, wrong applicant, bounded no-witness, unavailable database and rehashed tampering.
+
+## node judge/trace-replay/check.cjs | PASS
+PASS · offline file · keyboard · original / removed / restored / release · 390px
+PASS · offline file · keyboard · original / removed / restored / release · 1280px
+
 ## node judge/check-answer-preview.cjs | PASS
 24 combinations passed across the two supported claims. Receiver evidence is simulated.
 
@@ -595,4 +617,3 @@ iphone: six pages, four recovery modes, film, findings, server trace, incident c
 pixel: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed
 landscape: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed
 desktop: six pages, four recovery modes, film, findings, server trace, incident case and SQLite review passed
-

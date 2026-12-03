@@ -8,3 +8,7 @@ __pycache__/
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
+/release/blackout-kiro-intake/
+/judge/blind-comparison/*.csv
+/judge/blind-comparison/study/locked/
+/judge/blind-comparison/study/results/
