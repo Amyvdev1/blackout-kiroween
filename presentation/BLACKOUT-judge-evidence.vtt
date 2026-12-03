@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:02.683
+The AI cited the governor's office. Would you
+
+00:00:02.683 --> 00:00:04.987
+tell this family the deadline had passed?
+
+00:00:07.160 --> 00:00:09.765
+On March sixth, the state said March eighth.
+
+00:00:09.765 --> 00:00:12.949
+A day later it extended the deadline to April
+seventh.
+
+00:00:14.160 --> 00:00:16.584
+That extension lists Buncombe. For Wake,
+
+00:00:16.584 --> 00:00:19.009
+the family's deadline stays unconfirmed.
+
+00:00:20.160 --> 00:00:23.172
+The second claim is personal. Did their
+application
+
+00:00:23.172 --> 00:00:26.300
+arrive? Both times, the family sees the same
+timeout.
+
+00:00:27.160 --> 00:00:30.000
+Cut the connection before the save. Reopen the
+
+00:00:30.000 --> 00:00:32.659
+receiver. Zero rows match this application.
+
+00:00:34.160 --> 00:00:38.375
+Cut it after the save. Now one row survives,
+with this exact receipt.
+
+00:00:40.160 --> 00:00:42.792
+Retry the same application. Still one row.
+
+00:00:45.160 --> 00:00:48.368
+Now change one word in the answer: received to
+approved.
+
+00:00:50.160 --> 00:00:53.246
+The receipt survives. An award decision is
+still missing.
+
+00:00:55.160 --> 00:00:58.002
+Kiro's program rule asks a harder question.
+
+00:00:58.002 --> 00:01:01.295
+Does the notice cover households or
+organizations?
+
+00:01:03.160 --> 00:01:05.688
+Remove the assertion that checks that rule.
+
+00:01:05.688 --> 00:01:08.503
+Kiro's captured trace reports the missing
+check.
+
+00:01:11.160 --> 00:01:14.262
+The configured save hook has a manual command
+log.
+
+00:01:14.262 --> 00:01:17.000
+Automatic execution still needs a recording.
+
+00:01:18.160 --> 00:01:20.646
+Restore the assertion. Kiro's trace finds a
+
+00:01:20.646 --> 00:01:23.132
+tagged check for all fourteen requirements.
+
+00:01:25.160 --> 00:01:28.322
+Download this run. Open the evidence file. A
+fresh
+
+00:01:28.322 --> 00:01:31.421
+database reproduces the receipt and the
+findings.
+
+00:01:34.160 --> 00:01:37.376
+Change one field in a copy: the receipt
+reference.
+
+00:01:37.376 --> 00:01:40.465
+Replay reports exactly where the copy
+disagrees.
+
+00:01:45.160 --> 00:01:47.890
+For this family, intake is confirmed in the
+
+00:01:47.890 --> 00:01:50.867
+exercise. The receiver holds no award
+decision.
+
+00:01:53.160 --> 00:01:55.794
+Open BLACKOUT. Change the evidence yourself.
