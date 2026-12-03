@@ -74,6 +74,7 @@
   }
 
   const sourceButtons = Array.from(document.querySelectorAll("[data-source]"));
+  let selectedSource = "both";
   function showSources(result, source) {
     const rows = comparisonRows(result);
     const list = field("source-verdicts");
@@ -98,7 +99,9 @@
     field("source-lab").hidden = false;
   }
   for (const button of sourceButtons) button.addEventListener("click", () => {
-    if (lastRecord) showSources(previous, button.dataset.source);
+    if (!lastRecord) return;
+    selectedSource = button.dataset.source;
+    showSources(previous, selectedSource);
   });
 
   function showComparison(before, after, inputId, key) {
@@ -268,7 +271,7 @@
     field("change").textContent = changeMessage(result);
     previous = result;
     lastRecord = result.record;
-    showSources(result, "both");
+    showSources(result, selectedSource);
     field("save-note").disabled = false;
     field("download").disabled = false;
     field("findings").dataset.state = "fresh";
@@ -351,6 +354,7 @@
     run(true);
   });
   field("reset").addEventListener("click", () => {
+    selectedSource = "both";
     clearComparison();
     for (const id of ["day", "receipt", "claim", "packet", "county", "wording"]) field(id).selectedIndex = 0;
     syncSentence();

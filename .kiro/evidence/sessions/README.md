@@ -12,8 +12,7 @@ A file-writing tool call (`fs_write`, `fs_append`, `str_replace`, `semantic_rena
 that has a matching result in the log: its time in UTC, the tool, and the file path made relative to the folder.
 
 ## What is not here
-- **File contents, prompts, assistant text and tool output.** They were left out to keep personal information, local
-  paths and user names out of a public repository.
+- **Private chats and unselected tool activity.** The two session indexes list paths and times. The three selected write excerpts below also include the text of files already shipped in this repository.
 - **Changes made by shell commands.** Scripts run through PowerShell or Python (for example edits made by a script,
   and every `git commit`) leave no file-write row. Git history is the record for those.
 - **Other people's work.** Codex and Amy wrote parts of this project in other tools.
@@ -30,3 +29,5 @@ cannot prove it independently.
 Run `python judge/check_kiro_writes.py` from the repository root. The three entries in [content-receipts.json](content-receipts.json) record the final successful native `fs_write` for each selected path in the release workspace. The extractor paired each write with its successful result in the same session and hashed the supplied text as UTF-8 with CRLF converted to LF. It exports only repository-relative paths, UTC times, lengths and SHA-256 hashes.
 
 The public check compares those fingerprints with the files in your checkout. On the owner's machine, `python judge/check_kiro_writes.py --session-root <private-session-directory>` also reconstructs all three receipts directly from the local logs. The receipts are unsigned. The hook's automatic execution remains unverified.
+
+Open [the three write-event pairs](write-event-excerpts.json) to inspect what Kiro wrote. Each pair contains the native tool name, original written text, UTC timestamps and the success flag. The extractor makes paths repository-relative and replaces each private call ID with a short hash so readers can join a call to its result. These unsigned excerpts only include already-shipped file contents. The public command checks the pair, hashes the original write text and compares it with the released file. The private command additionally compares the excerpts with the original event store.

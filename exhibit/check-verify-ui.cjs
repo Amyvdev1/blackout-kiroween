@@ -552,12 +552,16 @@ test("The same case exposes only findings supported by the selected sources", as
   assert.match(await results.nth(1).innerText(), /SIM-/);
   assert.match(await results.nth(2).innerText(), /0 matching decision rows/);
   await set(page, "county", "Wake");
+  assert.equal(await panel.getByRole("button", {name: "Receiver only"}).getAttribute("aria-pressed"), "true");
+  await panel.getByRole("button", {name: "Both sources"}).click();
   assert.equal(await panel.getByRole("button", {name: "Both sources"}).getAttribute("aria-pressed"), "true");
   assert.match(await results.nth(0).innerText(), /Household date unconfirmed/);
   await set(page, "receipt", "unavailable");
   assert.match(await results.nth(1).innerText(), /Receiver unavailable/);
   await page.click("#reset");
   assert.ok(await panel.isHidden());
+  await check(page);
+  assert.equal(await panel.getByRole("button", {name: "Both sources"}).getAttribute("aria-pressed"), "true");
 });
 
 test("R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible", async () => {
