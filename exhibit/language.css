@@ -1,7 +1,64 @@
-.blackout-language {display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.2rem clamp(.75rem,4vw,3.5rem);background:#091810;color:#e7efdc;font:500 .85rem/1.2 system-ui,sans-serif;box-sizing:border-box}
-.blackout-language label {width:auto;display:inline-flex;align-items:center;gap:.55rem;margin:0;color:inherit;font:inherit}
-.blackout-language select {appearance:auto;width:auto;max-width:100%;min-height:34px;padding:.22rem .5rem;background:#12271b;color:#edffe2;border:1px solid #5b735e;border-radius:.45rem;font:inherit;cursor:pointer}
+/* Keep the native picker, type-ahead and mobile selection sheet. */
+.blackout-language {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:.6rem;
+  padding:.35rem clamp(.75rem,4vw,3.5rem);
+  box-sizing:border-box;
+  color:#edf5df;
+  background:linear-gradient(100deg,#070e0b 45%,#111f17);
+  border-bottom:1px solid #263429;
+  font:500 .875rem/1.2 system-ui,sans-serif;
+}
+.blackout-language label {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:.75rem;
+  width:auto;
+  margin:0;
+  font:inherit;
+  color:inherit;
+}
+.blackout-language label span {
+  color:#b9c7b7;
+  font-size:.72rem;
+  letter-spacing:.08em;
+}
+.blackout-language select {
+  appearance:none;
+  color-scheme:dark;
+  min-height:44px;
+  min-width:8rem;
+  width:auto;
+  max-width:100%;
+  padding:.45rem 2.3rem .45rem 1rem;
+  border:1px solid #52674d;
+  border-radius:999px;
+  background:linear-gradient(155deg,#26392a,#142218 70%);
+  color:#edf5df;
+  font:inherit;
+  cursor:pointer;
+}
+.blackout-language label::after {
+  content:"";
+  position:absolute;
+  right:1rem;
+  width:.4rem;
+  height:.4rem;
+  border:solid #c4ee91;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+  pointer-events:none;
+}
+.blackout-language select:hover {border-color:#9ab58b}
 .blackout-language select:focus-visible {outline:2px solid #c1fa82;outline-offset:2px}
+.blackout-language option {color:#edf5df;background:#142218}
+@media (forced-colors:active) {
+  .blackout-language select {appearance:auto}
+  .blackout-language label::after {display:none}
+}
 :lang(es) :is(h1,h2,h3,button),:lang(pt) :is(h1,h2,h3,button){overflow-wrap:break-word}
 video::cue {background:rgba(5,15,11,.95);color:white}
 html[lang=en] .localized-excerpt {display:none}
