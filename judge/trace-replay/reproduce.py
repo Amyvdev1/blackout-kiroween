@@ -1,4 +1,6 @@
-"""Reproduce the film's trace locally. Requires Git history, Node and Python 3."""
+"""Run the filmed trace using bundled Git source snapshots, or read the originals from Git."""
+import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -14,7 +16,24 @@ TEST = "exhibit/check-intake.cjs"
 CHECK = "exhibit/check-spec-trace.cjs"
 
 
-def export_inputs(revision, destination):
+SNAPSHOTS = {
+    "12274e4": "2edf53ea4d8a38847c18bd0fcf64d9fa710a07b6811125eeb75e14df344f08a6",
+    "609633f": "5ce6f221a5705486b5e7847a7a4ce324173f66154c1b063aa0ea6a2fca1e1d0a",
+    "34c4336": "f2cc632dbb1ed24536a6ee4f11983c1055071841534c82a9306d4367b0cd3861",
+}
+
+
+def export_inputs(revision, destination, from_git):
+    if not from_git:
+        short = revision[:7]
+        snapshot = (HERE / "inputs" / (short + ".zip")).read_bytes()
+        if hashlib.sha256(snapshot).hexdigest() != SNAPSHOTS[short]:
+            raise RuntimeError(f"Trace inputs for {short} differ from the released snapshot.")
+        with zipfile.ZipFile(io.BytesIO(snapshot)) as archive:
+            if archive.comment.decode("ascii") != revision:
+                raise RuntimeError(f"Unexpected Git revision in {short} snapshot.")
+            archive.extractall(destination)
+        return
     paths = [".kiro/specs", "exhibit/check-*.cjs", "tests/test_already_delivered.py"]
     result = subprocess.run(
         ["git", "archive", "--format=zip", revision, "--", *paths],
@@ -40,11 +59,14 @@ def trace(folder, label, expected=None):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-git", action="store_true", help="re-export inputs from the historical Git commits")
+    args = parser.parse_args()
     serialized = (HERE / "recording.js").read_text(encoding="utf-8")
     data = json.loads(serialized.removeprefix("window.blackoutTraceRecording = ").strip().removesuffix(";"))
     with tempfile.TemporaryDirectory(prefix="blackout-trace-") as scratch:
         archive = Path(scratch) / "archive"
-        export_inputs(data["archive"], archive)
+        export_inputs(data["archive"], archive, args.from_git)
         rule = (archive / SPEC).read_text(encoding="utf-8")
         if data["rule"] not in rule:
             raise RuntimeError("Recorded requirement differs from the archived source.")
@@ -60,11 +82,11 @@ def main():
         trace(archive, "12274e4 · assertion restored", data["traces"]["restore"])
 
         recorded = Path(scratch) / "film-release"
-        export_inputs(data["recordedRelease"], recorded)
+        export_inputs(data["recordedRelease"], recorded, args.from_git)
         reference = trace(recorded, "609633f · film release", data["traces"]["current"])
 
         confirmed = Path(scratch) / "confirmed-release"
-        export_inputs(data["confirmedRelease"], confirmed)
+        export_inputs(data["confirmedRelease"], confirmed, args.from_git)
         if trace(confirmed, "34c4336 · subsequent release") != reference:
             raise RuntimeError("The subsequent release has a different trace summary.")
 

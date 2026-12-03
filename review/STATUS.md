@@ -1,5 +1,13 @@
 # BLACKOUT independent judge review · December 2, 2026
 
+## December 3 release update
+
+The narrated film in both release directories has SHA-256 `da05c569785ae9a431a4ca08318867b1c982032b364b08b7fae1dbda16c3f594`. The retry row is legible at 0:38, the replay opens on the program rule at 1:10, and the restored trace appears at 1:26. The silent screen tour is a separate film.
+
+The verifier lets a judge switch between the public notice, receiver and both sources for the same run. The [machine comparison](../judge/machine-comparison/README.md) tests 96 claim results against the independent baseline. The [registered blind study](../judge/blind-comparison/README.md) has two reader packets. Independent responses are pending.
+
+The three published Kiro write receipts also matched their successful native writes in the owner's private session store on December 3. Their public fingerprints are unsigned. The filmed fail-and-restore check now runs from a source ZIP with `python judge/trace-replay/reproduce.py`. The same outputs were reproduced from Git history with `--from-git`. Automatic hook execution still awaits a capture.
+
 This candidate starts with the Kiro handoff through `a3bb505`. The later IDE observation is in `a311142`. On an isolated Git export of the three-file markup commit `fc66eee`, `python exhibit/build.py --check` reproduced 1 acceptable, 6 incomplete and 9 rejected candidates, and `node exhibit/check-verify-ui.cjs` passed 13/13. See [the sequential check transcript](check-output.txt) for the integrated worktree.
 
 To reproduce, use Python, Node, Playwright, Chromium and @axe-core/playwright. Install the browser test dependencies outside the checkout, set NODE_PATH to their node_modules directory, and run `python review/run_checks.py`. BLACKOUT_TEST_CHROME can point to an installed Chromium browser. The runner uses an isolated loopback origin, and exercises Wikipedia attachment with a deterministic API fixture, followed by a forced connection failure. For a separate live probe, run the general-review check with --live-wikipedia and a writable judge/results directory. The public service is outside the required CI checks.

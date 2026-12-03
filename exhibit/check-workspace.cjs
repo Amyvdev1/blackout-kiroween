@@ -16,6 +16,11 @@ async function main() {
     const nav = mode => page.locator('.nav-button[data-mode="'+mode+'"]');
     const badge = page.locator('#monitor-state');
     const idle = page.locator('#live-idle');
+    async function resize(width) {
+      await page.setViewportSize({width,height:1000});
+      await page.waitForFunction(expected => innerWidth === expected, width);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
     async function synced(mode) {
       await page.waitForFunction(m => document.querySelector('.app-main').dataset.activeMode === m, mode);
       assert.equal(await page.locator('#mode').inputValue(),mode);
@@ -59,7 +64,7 @@ async function main() {
     const download = await page.locator('#download-live').getAttribute('href');
     const receipts = await page.locator('#live-receipts').innerText();
     await nav('live').click();
-    await page.waitForTimeout(60);
+    await synced('live');
     assert.ok(await page.locator('#live-result').isVisible());
     assert.equal(await page.locator('#download-live').getAttribute('href'),download);
     assert.equal(await page.locator('#live-receipts').innerText(),receipts);
@@ -98,7 +103,7 @@ async function main() {
     for (const mode of ['inspect','predict','compare','live']) {
       await nav(mode).click();
       for (const width of [320,390,768,1440]) {
-        await page.setViewportSize({width,height:1000});
+        await resize(width);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),mode+' overflow at '+width);
         if (width <= 390) {
           assert.ok(await page.locator('.nav-button').evaluateAll(buttons => buttons.every(b => {
@@ -116,11 +121,12 @@ async function main() {
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.className),'skip-link');
     await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement.id === 'server-workspace');
     assert.equal(await page.evaluate(() => document.activeElement.id),'server-workspace');
     assert.equal(await page.getByRole('heading',{level:1}).count(),1);
     assert.equal(await page.locator('.app-nav [aria-current="page"]').innerText(),'⌘\nServer recovery lab\n›');
     for (const width of [320,390,768,1440]) {
-      await page.setViewportSize({width,height:1000});
+      await resize(width);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server overflow at '+width);
     }
     let scan = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
@@ -129,7 +135,7 @@ async function main() {
     await page.locator('#server-check').click();
     await page.locator('#server-evidence').waitFor({state:'visible'});
     for (const width of [320,390,768,1440]) {
-      await page.setViewportSize({width,height:1000});
+      await resize(width);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'server trace overflow at '+width);
     }
     scan = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();

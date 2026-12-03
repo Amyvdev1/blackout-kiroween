@@ -84,6 +84,17 @@
           <p id="compare-status" role="status"></p>
           <div id="compare-output"></div>
         </section>
+        <section class="run-compare" id="source-lab" hidden aria-labelledby="source-title">
+          <h3 id="source-title">Which record changes your answer?</h3>
+          <p>Keep this application fixed. Choose the evidence you can see.</p>
+          <div class="compare-controls" role="group" aria-label="Evidence available">
+            <button class="quiet" type="button" data-source="notice" aria-pressed="false">Notice only</button>
+            <button class="quiet" type="button" data-source="receiver" aria-pressed="false">Receiver only</button>
+            <button class="quiet" type="button" data-source="both" aria-pressed="true">Both sources</button>
+          </div>
+          <dl id="source-verdicts" aria-live="polite" aria-atomic="true"></dl>
+          <a class="source" href="https://github.com/Amyvdev1/blackout-kiroween/blob/main/judge/machine-comparison/README.md">Check against independent SQL ↗</a>
+        </section>
         <p id="change" role="status"></p><div class="cards">
           <article><p class="kicker">Public notice / Filing deadline</p><h3 id="deadline-title"></h3><p id="program-date" class="fact" hidden></p><p id="coverage-line" class="fact" hidden></p><p id="deadline-why"></p><div id="notices"></div></article>
           <article><p class="kicker">Receiver / Application intake</p><h3 id="intake-title"></h3><p id="intake-why"></p>

@@ -48,6 +48,12 @@ Three outside reviewers gave feedback. Two asked for more context for beginners.
 
 ## Expert review
 
+To rerun the filmed Kiro experiment from a source ZIP or shallow checkout, run `python judge/trace-replay/reproduce.py` with Python and Node installed. It removes the tagged assertion in a temporary copy, compares the failure and restoration with the recorded output, then runs the check on this release. With full history, add `--from-git` to reproduce the same experiment directly from the original commits.
+
+After running the application verifier, choose **Notice only**, **Receiver only**, then **Both sources**. The household stays fixed while you change which records you can consult. A notice can establish a deadline for a listed county. A receiver can show that the application arrived. Only a matching award decision supports an approval claim.
+
+The [independent SQL comparison](judge/machine-comparison/README.md) checks 96 claim results against native SQL and the historical notice. The [registered blind comparison](judge/blind-comparison/README.md) contains the original reader packets for the eight-case human study. Reader results are pending. The [Kiro write receipts](.kiro/evidence/sessions/README.md#match-a-native-write-to-a-shipped-file) let you compare three recorded writes against the released files.
+
 The feedback covers two visits to the earlier public site and one review of repository and landing page source. A specialist review of the recovery guarantees and a timed navigator trial are still pending. The expert-review index is reserved at `.kiro/reviews/README.md`. For now, inspect what a direct SQL query can establish and what the synthetic exercise leaves open. [Independent SQL comparison](https://github.com/Amyvdev1/blackout-kiroween/blob/main/judge/sql-baseline.md) · [Engine contract](https://github.com/Amyvdev1/blackout-kiroween/blob/main/CONTRACT.md)
 
 ## Development history

@@ -52,11 +52,39 @@ const recordValue = (page, label) => page.evaluate(label => {
   const term = [...document.querySelectorAll("#records dt")].find(node => node.textContent === label);
   return term ? term.nextElementSibling.textContent : null;
 }, label);
-async function downloaded(page) {
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#download")]);
+async function downloaded(page, button = page.locator("#download")) {
+  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
   return JSON.parse(fs.readFileSync(await download.path(), "utf8"));
 }
 const refit = saved => { const {checksum, engine, ...rest} = saved; return {...rest, engine, checksum: Hash.sha256(Hash.canonical(rest))}; };
+// Hold runs of the verifier's engine so a test decides when each response arrives. `only` limits the hold to runs whose
+// inputs contain all of the given values; other runs go through at once. Held runs are released by index.
+const holdRuns = (page, only = null) => page.evaluate(only => {
+  const original = BlackoutVerify.assess.bind(BlackoutVerify);
+  window.__held = [];
+  window.__hold = true;
+  BlackoutVerify.assess = (inputs, options) => window.__hold && (!only || Object.entries(only).every(([key, value]) => inputs[key] === value))
+    ? new Promise(resolve => window.__held.push(() => resolve(original(inputs, options).finally(() => { window.__done = true; }))))
+    : original(inputs, options);
+}, only);
+// Releases one held run and waits until its result has been handed back and the page has had time to act on it,
+// so a late response that wrongly renders would be visible to the next assertion. With `resume`, later runs are no longer held.
+const release = (page, index, {resume = false} = {}) => page.evaluate(async ([index, resume]) => {
+  if (resume) window.__hold = false;
+  window.__done = false;
+  window.__held[index]();
+  for (let i = 0; i < 200 && !window.__done; i++) await new Promise(r => setTimeout(r, 25));
+  await new Promise(r => setTimeout(r, 100));
+}, [index, resume]);
+// While the findings are stale their cards and correction are dimmed by verify.css; fresh findings are fully opaque.
+// Wait for the CSS transition to finish (an event in the page, not a fixed delay), then read the computed opacity.
+const dimmed = (page, expected) => page.waitForFunction(expected => ["#findings .cards", "#findings .correction"].every(selector => {
+  const node = document.querySelector(selector);
+  return node && Math.abs(Number(getComputedStyle(node).opacity) - expected) < 0.001;
+}), expected);
+const snapshotOf = page => page.evaluate(() => ({state: document.getElementById("findings").dataset.state,
+  busy: document.getElementById("findings").getAttribute("aria-busy"), download: document.getElementById("download").disabled,
+  verdicts: ["deadline-title", "intake-title", "case-county", "claimed-text", "wording-text"].map(id => document.getElementById(id).textContent).join("|")}));
 async function loadFile(page, object) {
   await page.setInputFiles("#replay-file", {name: "evidence.json", mimeType: "application/json", buffer: Buffer.from(typeof object === "string" ? object : JSON.stringify(object))});
   await page.waitForFunction(() => document.getElementById("replay-result").textContent.length > 0);
@@ -209,17 +237,11 @@ test("R-header the case header follows the selected county immediately, switches
   assert.equal(await text(page, "#case-county"), "Buncombe County, NC");
   assert.match(await text(page, "#deadline-why"), /Buncombe County/);
   // The header does not wait for a run: hold the next run and change the county.
-  await page.evaluate(() => {
-    const original = BlackoutVerify.assess.bind(BlackoutVerify);
-    window.__hold = true;
-    BlackoutVerify.assess = (inputs, options) => window.__hold
-      ? new Promise(resolve => { window.__release = () => resolve(original(inputs, options)); })
-      : original(inputs, options);
-  });
+  await holdRuns(page);
   await page.selectOption("#county", "Wake");
   await page.waitForFunction(() => document.getElementById("findings").dataset.state === "stale");
   assert.equal(await text(page, "#case-county"), "Wake County, NC");
-  await page.evaluate(async () => { window.__hold = false; window.__release(); await new Promise(r => setTimeout(r, 0)); });
+  await release(page, 0, {resume: true});
   await settled(page);
   assert.equal(await text(page, "#case-county"), "Wake County, NC");
   // Reset returns the header and the control to Buncombe.
@@ -255,22 +277,23 @@ test("R-replay download carries a checksum, and replay from a saved file matches
 test("R-stale a superseded run that finishes late cannot render or re-enable the download", async () => {
   const page = await open();
   await check(page);
-  await page.evaluate(() => {
-    const original = BlackoutVerify.assess.bind(BlackoutVerify);
-    window.__hold = true;
-    BlackoutVerify.assess = (inputs, options) => inputs.wording === "approved" && window.__hold
-      ? new Promise(resolve => { window.__release = () => resolve(original(inputs, options)); })
-      : original(inputs, options);
-  });
+  await dimmed(page, 1);
+  await holdRuns(page, {wording: "approved"});
   await page.selectOption("#wording", "approved");                    // run A: held
   await page.waitForFunction(() => document.getElementById("findings").dataset.state === "stale");
   assert.equal(await page.locator("#download").isDisabled(), true);
   assert.equal(await page.locator("#findings").getAttribute("aria-busy"), "true");
+  await dimmed(page, 0.45);                                           // [R-stale] the old verdict is dimmed while it is stale
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#findings .cards")).opacity), "0.45", "[R-stale] the stale verdict cards are dimmed to 0.45");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#findings .correction")).opacity), "0.45", "[R-stale] the stale correction is dimmed to 0.45");
   await page.selectOption("#wording", "received");                    // run B: completes first
   await settled(page);
   assert.equal(await page.locator("#download").isEnabled(), true);
-  await page.evaluate(async () => { window.__hold = false; window.__release(); await new Promise(r => setTimeout(r, 0)); });
+  await dimmed(page, 1);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#findings .cards")).opacity), "1", "[R-stale] fresh findings are not dimmed");
+  await release(page, 0, {resume: true});                             // the older response arrives late
   assert.equal(await page.locator("#decision").isHidden(), true, "[R-stale] the superseded run did not render");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#findings .cards")).opacity), "1", "[R-stale] a late response does not dim or change the fresh findings");
   assert.equal(await text(page, "#wording-text"), "received");
   assert.equal(await page.locator("#findings").getAttribute("data-state"), "fresh");
   assert.equal((await downloaded(page)).inputs.wording, "received");
@@ -279,13 +302,7 @@ test("R-stale a superseded run that finishes late cannot render or re-enable the
 test("R-stale reset works from the keyboard and discards a run still in flight", async () => {
   const page = await open();
   await check(page);
-  await page.evaluate(() => {
-    const original = BlackoutVerify.assess.bind(BlackoutVerify);
-    window.__hold = true;
-    BlackoutVerify.assess = (inputs, options) => window.__hold
-      ? new Promise(resolve => { window.__release = () => resolve(original(inputs, options)); })
-      : original(inputs, options);
-  });
+  await holdRuns(page);
   await page.selectOption("#receipt", "match");
   await page.waitForFunction(() => document.getElementById("findings").dataset.state === "stale");
   await page.focus("#reset");
@@ -294,33 +311,13 @@ test("R-stale reset works from the keyboard and discards a run still in flight",
   assert.equal(await page.evaluate(() => document.activeElement.id), "check");
   assert.equal(await page.locator("#receipt").inputValue(), "draft");
   assert.equal(await page.locator("#download").isDisabled(), true);
-  await page.evaluate(async () => { window.__hold = false; window.__release(); await new Promise(r => setTimeout(r, 0)); });
+  await release(page, 0, {resume: true});
   assert.equal(await page.locator("#findings").isHidden(), true);       // the late run stayed discarded
   assert.equal(await page.locator("#download").isDisabled(), true);
 });
 
 // Gap closures. Every supported input, by the engine's name and the control that sets it.
 const CONTROLS = {asOf: "day", claimed: "claim", packet: "packet", county: "county", receiver: "receipt", wording: "wording"};
-const holdRuns = page => page.evaluate(() => {
-  const original = BlackoutVerify.assess.bind(BlackoutVerify);
-  window.__held = [];
-  window.__hold = true;
-  BlackoutVerify.assess = (inputs, options) => window.__hold
-    ? new Promise(resolve => window.__held.push(() => resolve(original(inputs, options).finally(() => { window.__done = true; }))))
-    : original(inputs, options);
-});
-// Releases one held run and waits until its result has been handed back and the page has had time to act on it,
-// so a late response that wrongly renders would be visible to the next assertion.
-const release = (page, index) => page.evaluate(async index => {
-  window.__done = false;
-  window.__held[index]();
-  for (let i = 0; i < 200 && !window.__done; i++) await new Promise(r => setTimeout(r, 25));
-  await new Promise(r => setTimeout(r, 100));
-}, index);
-const snapshotOf = page => page.evaluate(() => ({state: document.getElementById("findings").dataset.state,
-  busy: document.getElementById("findings").getAttribute("aria-busy"), download: document.getElementById("download").disabled,
-  verdicts: ["deadline-title", "intake-title", "case-county", "claimed-text", "wording-text"].map(id => document.getElementById(id).textContent).join("|")}));
-
 test("R-stale every supported input invalidates the verdict and download, and a late older response cannot bring them back", async () => {
   const engineInputs = await (await open()).evaluate(() => Object.keys(BlackoutVerify.OPTIONS).sort());
   assert.deepEqual(engineInputs, Object.keys(CONTROLS).sort(), "[R-stale] the test covers every input the engine supports");
@@ -438,6 +435,131 @@ test("FV-5 verdicts stay hidden until the visitor answers the deadline question 
   assert.deepEqual(page.errors, []);
 });
 
+test("A one-input comparison keeps the original run and exports both replayable records", async () => {
+  const page = await open();
+  await page.setViewportSize({width: 390, height: 844});
+  await check(page);
+  const original = await downloaded(page);
+  await page.locator("#open-comparison").press("Enter");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "compare-title");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator(":focus").getAttribute("data-compare"), "wording");
+  for (const [key, finding] of [["receiver", "application intake"], ["county", "household deadline"], ["wording", "award claim"]]) {
+    const control = page.locator('[data-compare="' + key + '"]');
+    await control.focus();
+    await control.press("Enter");
+    await page.waitForSelector("#compare-output tbody");
+    assert.equal(await text(page, "#compare-status"), "Changed findings: " + finding + ".");
+    assert.equal(await control.getAttribute("aria-pressed"), "true");
+    const fixed = await downloaded(page, page.getByRole("button", {name: "Save original evidence"}));
+    const changed = await downloaded(page, page.getByRole("button", {name: "Save changed evidence"}));
+    assert.deepEqual(fixed, original);
+    assert.deepEqual(Object.keys(fixed.inputs).filter(input => fixed.inputs[input] !== changed.inputs[input]), [key]);
+    assert.equal(changed.verdicts.intake.status, key === "receiver" ? "received" : "unconfirmed");
+    assert.equal(changed.observed.matching_rows, key === "receiver" ? 1 : 0);
+    assert.equal(changed.observed.decision_rows, 0);
+    if (key === "county") assert.equal(changed.verdicts.deadline.coverage, "unlisted");
+    if (key === "wording") assert.equal(changed.verdicts.approval.status, "unconfirmed");
+    const replayOK = await page.evaluate(async saved => (await BlackoutVerify.replay(saved, {SQL: await initSqlJs()})).ok, changed);
+    assert.equal(replayOK, true);
+  }
+  assert.equal(await page.locator("#compare-output table").evaluate(table => table.getBoundingClientRect().right <= window.innerWidth), true);
+  await set(page, "receipt", "unavailable");
+  assert.equal(await page.locator("#compare-output table").count(), 0);
+  await page.locator('[data-compare="wording"]').click();
+  await page.waitForSelector("#compare-output tbody");
+  assert.match(await text(page, "#compare-output"), /Receiver unavailable/);
+  await page.click("#reset");
+  assert.equal(await page.locator("#compare-output").innerText(), "");
+  assert.deepEqual(page.errors, []);
+});
+
+test("The same-timeout challenge finds a checked alternative and withholds it for an unreadable receiver", async () => {
+  const page = await open();
+  await page.setViewportSize({width:390, height:844});
+  await check(page);
+  await set(page, "county", "Wake");
+  await set(page, "wording", "approved");
+  const challenge = page.locator("#same-timeout");
+  await challenge.focus();
+  await challenge.press("Enter");
+  await page.waitForSelector("#compare-output .same-message");
+  const fixed = await downloaded(page, page.getByRole("button", {name: "Save original evidence"}));
+  const changed = await downloaded(page, page.getByRole("button", {name: "Save changed evidence"}));
+  assert.deepEqual(Object.keys(fixed.inputs).filter(key => fixed.inputs[key] !== changed.inputs[key]), ["receiver"]);
+  assert.equal(changed.inputs.county, "Wake");
+  assert.equal(changed.inputs.wording, "approved");
+  assert.deepEqual(fixed.applicant, changed.applicant);
+  assert.ok((await text(page, ".same-message")).includes(fixed.applicant.message));
+  assert.ok((await text(page, "#compare-output")).includes("check for a receiver receipt matching this application and draft"));
+  assert.deepEqual([fixed.observed.matching_rows, changed.observed.matching_rows], [0, 1]);
+  assert.notEqual(fixed.observed.artifact.sha256, changed.observed.artifact.sha256);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  for (const record of [fixed, changed]) {
+    assert.equal(await page.evaluate(async saved => (await BlackoutVerify.replay(saved, {SQL: await initSqlJs()})).ok, record), true);
+  }
+  await set(page, "receipt", "unavailable");
+  await challenge.press("Enter");
+  await page.waitForFunction(() => {
+    const status = document.querySelector("#compare-status").textContent;
+    return status.length > 0 && !status.startsWith("Looking for");
+  });
+  assert.equal(await page.locator("#compare-output table").count(), 0);
+  assert.match(await text(page, "#compare-status"), /receiver|database|artifact/i);
+  assert.deepEqual(page.errors, []);
+});
+
+test("A family note carries the current finding, historical source and matching evidence checksum", async () => {
+  const page = await open();
+  assert.equal(await page.locator("#save-note").isVisible(), false);
+  await check(page);
+  await set(page, "county", "Wake");
+  await set(page, "wording", "approved");
+  for (const state of ["match", "unavailable"]) {
+    await set(page, "receipt", state);
+    const evidence = await downloaded(page);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#save-note")]);
+    assert.equal(file.suggestedFilename(), "blackout-family-note.txt");
+    const note = fs.readFileSync(await file.path(), "utf8");
+    assert.match(note, /Historical exercise with a fictional applicant/);
+    assert.match(note, /Wake County/);
+    assert.match(note, /deadline is unconfirmed/);
+    assert.match(note, /https:\/\//);
+    assert.ok(note.includes(evidence.checksum));
+    assert.ok(note.includes(evidence.verdicts.intake.reason));
+    for (const line of evidence.correction) assert.ok(note.includes(line.text));
+    if (state === "match") assert.ok(note.includes(evidence.receipt.receipt_ref));
+    else assert.doesNotMatch(note, /SIM-[0-9A-F]{10}/);
+  }
+  await page.click("#reset");
+  assert.equal(await page.locator("#save-note").isDisabled(), true);
+});
+
+test("The same case exposes only findings supported by the selected sources", async () => {
+  const page = await open();
+  const panel = page.locator("#source-lab");
+  const results = panel.locator("dd");
+  assert.ok(await panel.isHidden());
+  await check(page);
+  await set(page, "county", "Buncombe");
+  await set(page, "wording", "approved");
+  await set(page, "receipt", "match");
+  await panel.getByRole("button", {name: "Notice only"}).click();
+  assert.match(await results.nth(0).innerText(), /April 7/);
+  assert.match(await results.nth(1).innerText(), /Unconfirmed/);
+  await panel.getByRole("button", {name: "Receiver only"}).click();
+  assert.match(await results.nth(0).innerText(), /Unconfirmed/);
+  assert.match(await results.nth(1).innerText(), /SIM-/);
+  assert.match(await results.nth(2).innerText(), /0 matching decision rows/);
+  await set(page, "county", "Wake");
+  assert.equal(await panel.getByRole("button", {name: "Both sources"}).getAttribute("aria-pressed"), "true");
+  assert.match(await results.nth(0).innerText(), /Household date unconfirmed/);
+  await set(page, "receipt", "unavailable");
+  assert.match(await results.nth(1).innerText(), /Receiver unavailable/);
+  await page.click("#reset");
+  assert.ok(await panel.isHidden());
+});
+
 test("R-scope controls are labelled, there is exactly one <summary>, and scope labels are visible", async () => {
   const page = await open();
   assert.equal(await page.locator("summary").count(), 1);
@@ -457,6 +579,7 @@ test("R-scope controls are labelled, there is exactly one <summary>, and scope l
     for (const [name, fn] of tests) {
       try { await fn(); console.log("PASS  " + name); }
       catch (error) { failed++; console.log("FAIL  " + name + "\n      " + String(error.stack || error).split("\n").slice(0, 7).join("\n      ")); }
+      finally { await Promise.all(browser.contexts().map(context => context.close())); }
     }
   } finally { await browser.close(); server.close(); }
   console.log("\n" + (tests.length - failed) + " passed, " + failed + " failed, " + tests.length + " total");

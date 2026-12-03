@@ -40,6 +40,7 @@
   }
   function markStale() {
     clearComparison();
+    field("source-lab").hidden = true;
     lastRecord = null;
     field("save-note").disabled = true;
     field("download").disabled = true;
@@ -71,6 +72,34 @@
       {title: approval.title, detail: observation.available ? observation.decisions.length + " matching decision rows" : "Receiver unavailable"}
     ];
   }
+
+  const sourceButtons = Array.from(document.querySelectorAll("[data-source]"));
+  function showSources(result, source) {
+    const rows = comparisonRows(result);
+    const list = field("source-verdicts");
+    list.replaceChildren();
+    for (const button of sourceButtons) button.setAttribute("aria-pressed", String(button.dataset.source === source));
+    for (const [index, label] of ["Household deadline", "Application intake", "Award claim"].entries()) {
+      const omitted = index === 0 ? source === "receiver" : source === "notice";
+      add(list, "dt", label);
+      const cell = add(list, "dd");
+      if (index === 2 && result.inputs.wording !== "approved") {
+        cell.textContent = "No award claimed in this answer.";
+      } else if (omitted) {
+        cell.textContent = index === 0 ? "Unconfirmed · the receiver has no filing notice." :
+          "Unconfirmed · the public notice has no individual " + (index === 1 ? "intake receipt." : "award decision.");
+      } else {
+        add(cell, "strong", rows[index].title);
+        cell.append(" · ");
+        if (rows[index].url) add(cell, "a", rows[index].detail).href = rows[index].url;
+        else cell.append(rows[index].detail);
+      }
+    }
+    field("source-lab").hidden = false;
+  }
+  for (const button of sourceButtons) button.addEventListener("click", () => {
+    if (lastRecord) showSources(previous, button.dataset.source);
+  });
 
   function showComparison(before, after, inputId, key) {
     const output = field("compare-output");
@@ -239,6 +268,7 @@
     field("change").textContent = changeMessage(result);
     previous = result;
     lastRecord = result.record;
+    showSources(result, "both");
     field("save-note").disabled = false;
     field("download").disabled = false;
     field("findings").dataset.state = "fresh";

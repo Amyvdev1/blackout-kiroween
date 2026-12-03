@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "normalization": "UTF-8, CRLF to LF",
+  "files": [
+    {
+      "path": ".kiro/steering/product.md",
+      "writtenAt": "2026-12-02T18:31:47.375Z",
+      "bytes": 1795,
+      "sha256": "2ce31250297b318403b684ec15ce04861fbeb378ab6ae84fff8b38f4ac4a0017",
+      "completedAt": "2026-12-02T18:31:50.456Z"
+    },
+    {
+      "path": ".kiro/specs/invariant-properties/design.md",
+      "writtenAt": "2026-12-03T10:12:29.323Z",
+      "bytes": 4443,
+      "sha256": "08c2c5ec25a87637c9e779e9e6a5da7d8319c852e4711e63b8d96018b62a09aa",
+      "completedAt": "2026-12-03T10:12:36.150Z"
+    },
+    {
+      "path": "exhibit/check-properties.cjs",
+      "writtenAt": "2026-12-03T10:13:06.623Z",
+      "bytes": 11949,
+      "sha256": "c3070107f7cb3ddc2579c04e8afe59c2df9ee2d3d750d030ba445e1eaeac4692",
+      "completedAt": "2026-12-03T10:13:53.988Z"
+    }
+  ]
+}
