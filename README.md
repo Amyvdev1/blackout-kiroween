@@ -10,6 +10,19 @@ BLACKOUT is a recovery drill for the person who has to decide whether it's safe 
 - **Intake.** A fictional family sees the same timeout in two runs. Interrupt before the save and the receiver has zero matching rows. Interrupt after it and one receipt survives.
 - **Award.** Change “received” to “approved.” The receipt still proves the application arrived. An award requires a decision on that application.
 
+## Reproduce the headline (about one minute, no installs)
+
+From the repository root, with only Node and Python:
+
+```
+node exhibit/experiment-intake-boundary.cjs   # same timeout in both runs: 0 rows before commit, 1 after, read back by a second SQLite
+node exhibit/check-intake.cjs                 # 20 tests: retry stays at 1 row; deadline, intake, approval, replay and stale results stay independent
+node exhibit/check-spec-trace.cjs             # every one of the 30 requirement IDs is carried by a tagged assertion
+python judge/sql_baseline.py                  # what plain SQL establishes, and what it cannot
+```
+
+The claims behind these commands are in [the requirements](.kiro/specs/persisted-intake/requirements.md), and [the requirement-to-test map](.kiro/evidence/pi-id-map.md) shows which assertions carry each one. `python review/check_readme_reproduce.py` runs this block and checks each result.
+
 ## The same question when a payment system times out
 
 **Ghost transactions. The screen said timeout. The receipt was already there.** An old queue can also pay a transfer the customer canceled. Make a prediction, reveal which payments arrived, and decide whether to reopen. [Try the payment lab](https://amyvdev1.github.io/blackout-kiroween/exhibit/index.html#predict)
@@ -45,7 +58,7 @@ On December 1, 2026, we used the Kiro IDE to build recovery exercises on an exis
 - The [evidence desk](https://amyvdev1.github.io/blackout-kiroween/exhibit/answers.html) checks supplied passages, conflicting numbers and arithmetic. The [case library](https://amyvdev1.github.io/blackout-kiroween/exhibit/cases.html) links the exercises to historical sources.
 - The [blind navigator trial](https://amyvdev1.github.io/blackout-kiroween/judge/navigator-trial.html) saves a participant’s first answer locally with consent. The [notebook](https://github.com/Amyvdev1/blackout-kiroween/blob/main/recovery_lab.ipynb) runs the 16-candidate recovery search.
 
-To try the private candidate, run `python -m http.server 8824 --bind 127.0.0.1` from the repository root and open the local server in your browser.
+To run the exhibit locally, run `python -m http.server 8824 --bind 127.0.0.1` from the repository root and open the local server in your browser.
 
 ## Reproduce a recovery
 
@@ -104,4 +117,4 @@ The [browser-engine sweep](https://github.com/Amyvdev1/blackout-kiroween/blob/ma
 
 The engine uses separate local databases for the ledger, executor and receiver. All identities and transfers are synthetic. [MIT license](https://github.com/Amyvdev1/blackout-kiroween/blob/main/LICENSE)
 
-The repository includes a [Kiro hook](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/hooks/check-exhibit.json) configured to reproduce the exhibit after a spec task. The recovery CLI’s `kiro_evidence` field describes the scope of its automated run. The CLI checks recovery behavior. Kiro authorship is documented above.
+The repository includes two Kiro hooks: [one that reproduces the exhibit after a spec task](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/hooks/check-exhibit.json) and [one that runs the spec-trace and intake checks when a spec or check file is saved](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/hooks/verify-intake-evidence-and-plan-explanations.json). No automatic run of either was captured; their commands ran manually ([hook observation](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/hook-auto-run.md)). The recovery CLI’s `kiro_evidence` field describes the scope of its automated run. The CLI checks recovery behavior. Kiro authorship is documented above.

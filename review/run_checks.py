@@ -20,7 +20,8 @@ EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'chec
            'check-judge-prediction', 'check-judge-trial']
 PYTHON = [['-m', 'unittest', 'discover', '-s', 'tests'], ['exhibit/build.py', '--check'],
           ['comparison/run_comparison.py'], ['comparison/check_server_preflight.py'],
-          ['judge/build_entry.py', '--check'], ['exhibit/record-server-http.py', '--check']]
+          ['judge/build_entry.py', '--check'], ['exhibit/record-server-http.py', '--check'],
+          ['review/check_readme_reproduce.py']]
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
