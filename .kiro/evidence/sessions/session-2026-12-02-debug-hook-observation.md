@@ -4,9 +4,9 @@ Session title: "Debug Hook Observation Documentation" (agent mode vibe).
 Source: Kiro's local session store. This is an index derived from the session's message log, not a transcript. Each row is a
 file-writing tool call that has a matching result. Only the time format (UTC) and the path (made relative) were changed.
 
-- The log covers 2026-12-02 21:56 to 2026-12-03 10:25 UTC, 12 user turns.
+- The log covers 2026-12-02 21:56 to 2026-12-03 10:42 UTC, 12 user turns.
 - Tools counted: fs_write, fs_append, str_replace, semantic_rename, smart_relocate, delete_file.
-- Writes outside both folders (throwaway scripts in the temp folder) are counted but not listed: 11 fs_write, 1 str_replace.
+- Writes outside both folders (throwaway scripts in the temp folder) are counted but not listed: 14 fs_write, 1 str_replace.
 - Not captured here: file changes made by shell commands (for example PowerShell or Python scripts), and anything Codex or Amy wrote.
 - Removed: prompts, assistant text, tool output, file contents, absolute paths and user names.
 
@@ -41,5 +41,7 @@ that was the open workspace for this session; those files are not all in this re
 | 2026-12-03 10:12 | fs_write | repository | spec | `.kiro/specs/invariant-properties/tasks.md` |
 | 2026-12-03 10:13 | fs_write | repository | test or check | `exhibit/check-properties.cjs` |
 | 2026-12-03 10:14 | str_replace | repository | test or check | `exhibit/check-spec-trace.cjs` |
+| 2026-12-03 10:25 | fs_write | repository | evidence | `.kiro/evidence/sessions/README.md` |
+| 2026-12-03 10:27 | fs_write | repository | evidence | `.kiro/evidence/WRITEUP-FACTS.md` |
 
-Totals: 10 evidence, 3 other, 6 spec, 5 test or check, 2 workflow or review tooling (26 writes).
+Totals: 12 evidence, 3 other, 6 spec, 5 test or check, 2 workflow or review tooling (28 writes).
