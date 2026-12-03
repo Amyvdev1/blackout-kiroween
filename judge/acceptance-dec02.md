@@ -23,7 +23,7 @@ Run from the release repository root. The browser checks need Node.js with Playw
 
 ## Film review
 
-The [selected film](../presentation/BLACKOUT-recovery-drill.mp4) runs 2:05 at 1920 × 1080. It shows the product for 92 seconds, including the receiver recording zero or one matching row and the replay identifying an altered receipt. The original narration and music are preserved. [English captions](../presentation/BLACKOUT-recovery-drill.vtt) · [Frames at five-second intervals](../review/frame-sheet-5s.jpg)
+The [selected film](../presentation/BLACKOUT-recovery-drill.mp4) runs 2:05 at 1920 × 1080. At 0:38 the full retry count is visible. At 1:10–1:33 an independently recorded reproduction shows the Kiro-authored rule, the removed assertion, the failed trace and the restored pass. The film includes the receiver recording zero or one matching row and replay identifying an altered receipt. The original narration and music are preserved. [English captions](../presentation/BLACKOUT-recovery-drill.vtt) · [Frames at five-second intervals](../review/frame-sheet-5s.jpg)
 
 At 1:26 an on-screen label identifies the filmed trace of 30 requirements across three specs as the December 2 run and gives the current count. Close-ups enlarge the Wake finding, receiver rows, approval finding and replay mismatch. The [December 3 handoff](../.kiro/evidence/HANDOFF-dec03.md) records 34 across four. Automatic hook execution still awaits a capture. [Hook observations](../.kiro/evidence/hook-auto-run.md)
 
