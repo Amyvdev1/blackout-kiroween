@@ -18,6 +18,8 @@ The [first-visit specification](../.kiro/specs/first-visit-clarity/requirements.
 
 ## Next response
 
+December 3 permission update for initial review 1: **quote OK** for the selected excerpt with name and LinkedIn profile in the public README and Devpost page. This supersedes the table’s initial permission for that excerpt only. It documents feedback on the earlier build. A first-time result for the revised drill is still pending.
+
 First-time reviewers can leave their own [public GitHub comment](https://github.com/Amyvdev1/blackout-kiroween/issues/4) after saving their answer. Link the individual comment here when documenting a change. Keep private replies private unless the reviewer approves the proposed use.
 
 On December 3 Amy confirmed that reviewer 2 permitted use of their opinion in the app. The payment drill uses an anonymous paraphrase about explaining the decision. Amy subsequently confirmed **quote OK** with name attribution on GitHub. That permission covers the earlier review. A trial of the revised build is still pending.

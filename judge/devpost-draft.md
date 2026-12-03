@@ -34,6 +34,8 @@ Kiro also recorded why the March 6 program notice changed six household test exp
 
 ## Outside feedback and expert review
 
+Yash Patel suggested “making the starting point a little more obvious and hiding the recovery outcomes until the user makes their first decision”. His feedback on the earlier version led to the blind payment prediction. [Yash Patel on LinkedIn](https://www.linkedin.com/in/yashpatel2006/) · [Make the first decision](https://amyvdev1.github.io/blackout-kiroween/exhibit/index.html#predict)
+
 Three outside reviewers responded. Two tried the earlier public site independently. The third read the repository and landing page source. We do not know whether they ran the exercise. Two wanted more context. One wanted to decide before seeing the outcome. We added a role, situation, decision, evidence prompt and learning outcome to each exercise, and linked to the payment drill’s blind prediction mode. The second reviewer also wanted every rejected plan to explain the conflicting records and next check. We have offered a re-test. A reply on this version and a specialist review of the recovery guarantees are pending. [Feedback record](https://github.com/Amyvdev1/blackout-kiroween/blob/main/judge/feedback-log.md) · [Entry and orientation checks](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/check-judge-path.cjs) · [Prediction test](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/check-judge-prediction.cjs)
 
 ## Challenges
