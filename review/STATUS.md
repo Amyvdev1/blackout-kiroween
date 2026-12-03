@@ -4,7 +4,13 @@ This candidate starts with the Kiro handoff through `a3bb505`. The later IDE obs
 
 To reproduce, use Python, Node, Playwright, Chromium and @axe-core/playwright. Install the browser test dependencies outside the checkout, set NODE_PATH to their node_modules directory, and run `python review/run_checks.py`. BLACKOUT_TEST_CHROME can point to an installed Chromium browser. The runner uses an isolated loopback origin, and exercises Wikipedia attachment with a deterministic API fixture, followed by a forced connection failure. For a separate live probe, run the general-review check with --live-wikipedia and a writable judge/results directory. The public service is outside the required CI checks.
 
-## Check results
+## December 3 judge candidate
+
+The [draft review](https://github.com/Amyvdev1/blackout-kiroween/pull/6) adds two replayable runs, a plain-text family handoff, and a bounded counterexample search that holds the caller's timeout fixed. The [machine comparison](../judge/machine-comparison/README.md) checks 96 claim results against the historical notice and native SQLite. These are automated checks. New first-time navigator outcomes and the two independent reader returns are pending.
+
+The approved 125-second film has SHA-256 `da05c569785ae9a431a4ca08318867b1c982032b364b08b7fae1dbda16c3f594`. Its [trace replay](../judge/trace-replay/index.html) includes the complete recorded outputs and a local reproduction command. The two GitHub jobs passed on [the approved film revision](https://github.com/Amyvdev1/blackout-kiroween/actions/runs/47145115065). Each subsequent PR run uploads its own full check transcript. The automatic IDE save hook still awaits a capture.
+
+## Earlier check results
 
 All 36 commands passed locally on the December 3 candidate. The December 2 suite had 34 commands. GitHub's first Ubuntu run also found the obsolete 140-second expectation. The navigator now checks 125 seconds and compares the presentation MP4 and captions byte for byte with the approved review files. Windows passed on the first run. The Python suite ran 78 tests. The offline live-UI suite is invoked by `exhibit/check-ui.cjs`. The all-screens check exercised iPhone, Pixel, landscape and desktop browser profiles. A physical phone trial remains outstanding.
 

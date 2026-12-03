@@ -120,6 +120,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .run-compare tbody th{border-top:1px solid var(--line);color:var(--mint)}
 .run-compare td small{display:block;color:var(--muted);margin-top:.25rem}
 .run-compare #compare-status:empty{margin:0}
+#same-timeout{color:var(--mint);text-align:left}
+#same-timeout[aria-pressed="true"]{border-color:currentColor}
+#compare-output .same-message{padding:.6rem .8rem;margin:.65rem 0;background:rgba(185,242,143,.07);border-left:2px solid var(--mint)}
 .result-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 #open-comparison{color:var(--mint);border-color:var(--mint)}
 #compare-title{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.04em;scroll-margin-top:6rem}

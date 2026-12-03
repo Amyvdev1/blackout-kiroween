@@ -477,6 +477,41 @@ test("A one-input comparison keeps the original run and exports both replayable 
   assert.deepEqual(page.errors, []);
 });
 
+test("The same-timeout challenge finds a checked alternative and withholds it for an unreadable receiver", async () => {
+  const page = await open();
+  await page.setViewportSize({width:390, height:844});
+  await check(page);
+  await set(page, "county", "Wake");
+  await set(page, "wording", "approved");
+  const challenge = page.locator("#same-timeout");
+  await challenge.focus();
+  await challenge.press("Enter");
+  await page.waitForSelector("#compare-output .same-message");
+  const fixed = await downloaded(page, page.getByRole("button", {name: "Save original evidence"}));
+  const changed = await downloaded(page, page.getByRole("button", {name: "Save changed evidence"}));
+  assert.deepEqual(Object.keys(fixed.inputs).filter(key => fixed.inputs[key] !== changed.inputs[key]), ["receiver"]);
+  assert.equal(changed.inputs.county, "Wake");
+  assert.equal(changed.inputs.wording, "approved");
+  assert.deepEqual(fixed.applicant, changed.applicant);
+  assert.ok((await text(page, ".same-message")).includes(fixed.applicant.message));
+  assert.ok((await text(page, "#compare-output")).includes("check for a receiver receipt matching this application and draft"));
+  assert.deepEqual([fixed.observed.matching_rows, changed.observed.matching_rows], [0, 1]);
+  assert.notEqual(fixed.observed.artifact.sha256, changed.observed.artifact.sha256);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  for (const record of [fixed, changed]) {
+    assert.equal(await page.evaluate(async saved => (await BlackoutVerify.replay(saved, {SQL: await initSqlJs()})).ok, record), true);
+  }
+  await set(page, "receipt", "unavailable");
+  await challenge.press("Enter");
+  await page.waitForFunction(() => {
+    const status = document.querySelector("#compare-status").textContent;
+    return status.length > 0 && !status.startsWith("Looking for");
+  });
+  assert.equal(await page.locator("#compare-output table").count(), 0);
+  assert.match(await text(page, "#compare-status"), /receiver|database|artifact/i);
+  assert.deepEqual(page.errors, []);
+});
+
 test("A family note carries the current finding, historical source and matching evidence checksum", async () => {
   const page = await open();
   assert.equal(await page.locator("#save-note").isVisible(), false);

@@ -13,6 +13,7 @@
   <script defer src="verify-deadline.js"></script>
   <script defer src="verify-receiver.js"></script>
   <script defer src="verify-case.js"></script>
+  <script defer src="verify-counterexample.js"></script>
   <script defer src="verify.js"></script>
 <script src="navigation-motion.js"></script>
 <link rel="stylesheet" href="../judge/orientation.css">
@@ -79,6 +80,7 @@
             <button class="quiet" type="button" data-compare="receiver" aria-pressed="false">Receiver</button>
             <button class="quiet" type="button" data-compare="county" aria-pressed="false">County</button>
           </div>
+          <button class="quiet" type="button" id="same-timeout" aria-pressed="false">Can the same timeout mean something else?</button>
           <p id="compare-status" role="status"></p>
           <div id="compare-output"></div>
         </section>
@@ -107,5 +109,6 @@
     </video>
     <p>At 1:26 the film shows the archived run of 30 requirements across three specs. The current build checks 34 across four.</p>
     <a href="../presentation/BLACKOUT-recovery-drill.mp4">Open the film directly ↗</a>
+    <a href="../judge/trace-replay/index.html">Try the trace shown at 1:10 ↗</a>
   </dialog>
 </body></html>

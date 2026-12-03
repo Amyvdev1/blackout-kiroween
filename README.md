@@ -12,6 +12,8 @@ BLACKOUT is a recovery drill for the person who has to decide whether it's safe 
 
 After your first decision, choose **Compare two runs**. Switch the county, the receiver state, or one word to see which finding changes. Download either run to replay it, or **Save a note for the family** to take away the correction, the notice and the records still needed.
 
+Choose **Can the same timeout mean something else?** to have BLACKOUT search for a second receiver database that would reverse the intake finding. It keeps the applicant's screen, wording, date and county fixed. Both saved evidence files can be checked independently.
+
 ## Reproduce the headline (about one minute, no installs)
 
 From the repository root, with only Node and Python:
@@ -37,6 +39,8 @@ The claims behind these commands are in [the requirements](.kiro/specs/persisted
 - [Eight controlled runs](judge/controlled-checks/eight-cases.json) hold the timeout fixed while varying county, commit timing and AI wording. [Approval regression](judge/controlled-checks/approval-fail-pass.json) shows what happens when the verifier accepts an intake receipt as an award. Reproduce with `node judge/controlled-checks/eight-cases.cjs` and `python judge/controlled-checks/verify-approval-property.py`.
 
 ## How Kiro built this
+
+**Try the trace from the film.** Open the [interactive recording](judge/trace-replay/index.html) from a local copy of this branch. Remove the assertion for the aid program, inspect the failure, then restore it. The release reference in the film identifies the revision used for recording. The page includes the actual command output and instructions for reproducing it.
 
 Kiro’s spec ties each claim to the record that could prove it. The browser receiver saves a local SQLite image, closes it, and reads the reopened database. The steering documents spell out how to handle missing evidence. The steering comparison used explicitly attached files. [Requirements](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/specs/persisted-intake/requirements.md) · [Receiver](https://github.com/Amyvdev1/blackout-kiroween/blob/main/exhibit/verify-receiver.js) · [Steering](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/steering/product.md) · [Steering experiment](https://github.com/Amyvdev1/blackout-kiroween/blob/main/.kiro/evidence/steering-check.md)
 

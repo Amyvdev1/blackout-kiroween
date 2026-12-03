@@ -51,6 +51,7 @@
     compareGate.invalidate();
     field("compare-output").replaceChildren();
     field("compare-status").textContent = "";
+    field("same-timeout").setAttribute("aria-pressed", "false");
     for (const button of compareButtons) button.setAttribute("aria-pressed", "false");
   }
 
@@ -117,6 +118,31 @@
   field("open-comparison").addEventListener("click", () => {
     field("compare-title").focus({preventScroll: true});
     field("compare-title").scrollIntoView({block: "start", behavior: "instant"});
+  });
+  field("same-timeout").addEventListener("click", async () => {
+    if (!lastRecord) return;
+    clearComparison();
+    const token = compareGate.begin();
+    const before = previous;
+    field("same-timeout").setAttribute("aria-pressed", "true");
+    field("compare-status").textContent = "Looking for a different receiver outcome…";
+    try {
+      const proof = await BlackoutCounterexample.find(before.record, {SQL: await sql()});
+      if (!compareGate.isCurrent(token)) return;
+      if (proof.status !== "witness") {
+        field("compare-status").textContent = proof.reason;
+        return;
+      }
+      const output = field("compare-output");
+      const message = add(output, "p", undefined, "same-message");
+      add(message, "strong", "In both runs, the applicant saw ");
+      message.append("“" + proof.original.applicant.message + "”");
+      add(output, "p", "Before telling the family it arrived, check for a receiver receipt matching this application and draft.");
+      showComparison(before, proof.assessment, "receipt", "receiver");
+      field("compare-status").textContent = "Same timeout, different intake outcome.";
+    } catch {
+      if (compareGate.isCurrent(token)) field("compare-status").textContent = "Could not verify a second run. Try the comparison again.";
+    }
   });
   for (const button of compareButtons) button.addEventListener("click", async () => {
     if (!lastRecord) return;
@@ -347,7 +373,7 @@
     }
     const missing = [...verdicts.deadline.missing, ...verdicts.approval.missing];
     if (missing.length) lines.push("Records still needed", ...missing, "");
-    lines.push("Intake evidence", verdicts.intake.reason, "", "Matching BLACKOUT evidence file (SHA-256)", checksum);
+    lines.push("Intake evidence", verdicts.intake.reason, "", "Evidence record checksum (SHA-256, inside the replay JSON)", checksum);
     saveFile(lines.join("\n") + "\n", "text/plain;charset=utf-8", "blackout-family-note.txt");
   });
 
