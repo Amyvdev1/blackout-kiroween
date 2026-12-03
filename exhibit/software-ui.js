@@ -37,7 +37,7 @@
   function syncMonitor() {
     const running=document.getElementById('run-live').disabled || document.getElementById('run-all-live').disabled;
     const hasResult=!single.hidden || !all.hidden;
-    const unverified=/^Not verified/i.test(status.textContent);
+    const unverified=/^Not verified/i.test(window.BlackoutLanguage?.canonicalText(status) ?? status.textContent);
     const decision=document.getElementById('plan-decision');
     const deciding=Boolean(decision) && !decision.hidden;   // FV-4: runs finished, outcomes withheld until the first decision
     idle.hidden=hasResult || running || unverified || deciding;

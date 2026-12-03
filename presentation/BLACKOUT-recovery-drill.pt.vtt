@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:03.972
+O BLACKOUT é um exercício de recuperação. É seguro agir quando o tempo de espera acaba?
+
+00:00:05.140 --> 00:00:07.726
+A tela indicou que o tempo havia esgotado. O recibo já estava lá.
+
+00:00:08.140 --> 00:00:10.474
+Em 6 de março, o prazo anunciado terminava no dia 8.
+
+00:00:10.474 --> 00:00:13.238
+No dia seguinte, o prazo foi prorrogado até 7 de abril.
+
+00:00:14.140 --> 00:00:16.565
+A prorrogação inclui Buncombe. Em Wake,
+
+00:00:16.565 --> 00:00:18.989
+o prazo dessa família continua sem confirmação.
+
+00:00:20.140 --> 00:00:23.152
+A segunda afirmação diz respeito a essa família.
+
+00:00:23.152 --> 00:00:26.280
+A solicitação chegou? Nos dois casos, a tela mostra o mesmo aviso de tempo esgotado.
+
+00:00:27.140 --> 00:00:29.980
+Interrompa a conexão antes de salvar os dados.
+
+00:00:29.980 --> 00:00:32.639
+Abra o sistema que recebeu o pedido. Nenhuma linha corresponde a esta solicitação.
+
+00:00:34.140 --> 00:00:38.355
+Interrompa a conexão depois de salvar. Agora resta uma linha com este recibo.
+
+00:00:40.140 --> 00:00:42.772
+Envie a mesma solicitação de novo. Continua havendo apenas uma linha.
+
+00:00:45.140 --> 00:00:48.348
+Mude uma palavra na resposta: de “recebida” para “aprovada”.
+
+00:00:50.140 --> 00:00:53.226
+O recibo continua lá. Ainda falta a decisão sobre o auxílio.
+
+00:00:55.140 --> 00:00:58.024
+E se o serviço de pagamentos parar? A fila anterior processou
+
+00:00:58.024 --> 00:01:00.854
+uma transferência cancelada de 250 dólares.
+
+00:01:02.140 --> 00:01:04.831
+Mantenha a fila parada. Compare o cancelamento
+
+00:01:04.831 --> 00:01:07.683
+com o recibo do destinatário antes de reiniciar o processo.
+
+00:01:10.140 --> 00:01:12.982
+A regra do Kiro sobre o programa levanta outra questão.
+
+00:01:12.982 --> 00:01:16.275
+O comunicado se aplica às famílias ou às organizações?
+
+00:01:18.140 --> 00:01:20.668
+Remova a asserção que verifica essa regra.
+
+00:01:20.668 --> 00:01:23.483
+O registro do Kiro mostra qual verificação está faltando.
+
+00:01:26.140 --> 00:01:29.409
+Agora são verificados 30 requisitos em três especificações.
+
+00:01:33.140 --> 00:01:36.062
+Três pessoas deram sua opinião. Duas pediram mais contexto.
+
+00:01:36.062 --> 00:01:38.984
+Uma queria decidir antes de ver o resultado.
+
+00:01:40.140 --> 00:01:43.302
+Baixe os dados desta execução e abra o arquivo de evidências.
+
+00:01:43.302 --> 00:01:46.401
+Um novo banco de dados reproduz o recibo e os resultados.
+
+00:01:47.140 --> 00:01:50.356
+Em uma cópia, altere um campo: a referência do recibo.
+
+00:01:50.356 --> 00:01:53.445
+Ao repetir a execução, você vê exatamente onde a cópia diverge.
+
+00:01:55.140 --> 00:01:57.774
+Abra o BLACKOUT e experimente mudar as evidências.

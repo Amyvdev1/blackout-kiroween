@@ -38,7 +38,18 @@
     if (!result.observation.available || !receipt) throw new Error("Receiver evidence unavailable");
     for (const notice of V.Deadline.NOTICES.filter(item => item.program === "individual")) {
       const article = addRecord(notice.id, notice.title, notice.excerpts);
-      if (notice.counties) article.append(element("p", "Counties listed in the notice: " + notice.counties.join(", ") + "."));
+      for (const paragraph of article.querySelectorAll("p")) {
+        const gloss=element("p");
+        gloss.className="localized-excerpt";
+        gloss.append(element("strong","Translated excerpt: "),element("span",paragraph.textContent));
+        paragraph.before(gloss);
+        paragraph.translate=false; paragraph.lang="en";
+      }
+      if (notice.counties) {
+        const line=element("p","Counties listed in the notice: ");
+        const counties=element("span",notice.counties.join(", ")+".");
+        counties.translate=false; line.append(counties); article.append(line);
+      }
       const link = element("a", "Open the original notice");
       link.href = notice.url;
       link.target = "_blank";
@@ -107,7 +118,7 @@
     if (submission || started === undefined || !form.reportValidity()) return;
     const answer = byId("answer").value;
     if (!answer.trim()) {
-      byId("answer").setCustomValidity("Enter your first answer.");
+      byId("answer").setCustomValidity(window.BlackoutLanguage?.translate("Enter your first answer.") ?? "Enter your first answer.");
       byId("answer").reportValidity();
       return;
     }

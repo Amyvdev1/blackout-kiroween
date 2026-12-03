@@ -20,7 +20,8 @@
       const buttons=[];
       function select(i){articles.forEach((a,j)=>{a.hidden=i!==-1&&i!==j});buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===(i===-1?articles.length:i))))}
       for(const [i,article] of articles.entries()){
-        const b=button(article.querySelector('h3').textContent,()=>select(i));buttons.push(b);nav.append(b);
+        const title=article.querySelector('h3');
+        const b=button(window.BlackoutLanguage?.canonicalText(title) ?? title.textContent,()=>select(i));buttons.push(b);nav.append(b);
       }
       const all=button('Read together',()=>select(-1));buttons.push(all);nav.append(all);select(0);
       q('#case-heading').scrollIntoView({block:'start',behavior:'instant'});

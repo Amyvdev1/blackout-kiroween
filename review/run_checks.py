@@ -17,7 +17,7 @@ EXHIBIT = ['check-live-parity', 'check-live-sweep', 'check-server-engine', 'chec
            'experiment-intake-boundary', 'check-intake', 'check-spec-trace', 'check-properties', 'check-plan-explanations',
            'check-verify-ui', 'check-first-visit', 'check-judge-path', 'check-workspace', 'check-ui',
            'check-design', 'check-motion', 'check-server-ui', 'check-incident-ui', 'check-answer-claims',
-           'check-judge-prediction', 'check-judge-trial', 'check-counterexample']
+           'check-judge-prediction', 'check-judge-trial', 'check-counterexample', 'check-languages']
 PYTHON = [['-m', 'unittest', 'discover', '-s', 'tests'], ['exhibit/build.py', '--check'],
           ['comparison/run_comparison.py'], ['comparison/check_server_preflight.py'],
           ['judge/build_entry.py', '--check'], ['exhibit/record-server-http.py', '--check'],

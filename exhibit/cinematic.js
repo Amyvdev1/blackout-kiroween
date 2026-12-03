@@ -8,12 +8,15 @@
   let frame = 0;
   let observer;
 
+  const heroLines = heading && [
+    [...heading.childNodes].find(node => node.nodeType === Node.TEXT_NODE)?.textContent.trim() || '',
+    heading.querySelector('em')?.textContent.trim() || ''
+  ];
   function animateHeading() {
     if (!heading || reducedMotion.matches || heading.dataset.kinetic) return;
     heading.dataset.kinetic = 'true';
     // Preserve the full accessible heading; decorative letter spans are ignored by assistive technology.
-    const firstLine = [...heading.childNodes].find(node => node.nodeType === Node.TEXT_NODE)?.textContent.trim() || '';
-    const accent = heading.querySelector('em')?.textContent.trim() || '';
+    const [firstLine, accent] = heroLines.map(value => window.BlackoutLanguage?.translate(value) ?? value);
     heading.setAttribute('aria-label', firstLine + ' ' + accent);
     const fragment = document.createDocumentFragment();
     let index = 0;
@@ -83,6 +86,16 @@
       art.style.removeProperty('--art-turn');
     });
   }
+  window.addEventListener('blackoutlanguagechange', () => {
+    if (!heading?.dataset.kinetic) return;
+    delete heading.dataset.kinetic;
+    if (reducedMotion.matches) {
+      const accent = document.createElement('em');
+      accent.textContent = window.BlackoutLanguage.translate(heroLines[1]);
+      heading.replaceChildren(document.createTextNode(window.BlackoutLanguage.translate(heroLines[0])), accent);
+      heading.removeAttribute('aria-label');
+    } else animateHeading();
+  });
   animateHeading();
   revealCards();
   reducedMotion.addEventListener('change',() => {

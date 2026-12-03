@@ -1,5 +1,7 @@
 # BLACKOUT
 
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md)
+
 BLACKOUT is a recovery drill for the person who has to decide whether it's safe to act after a timeout.
 
 **A timeout doesn't tell you what happened. BLACKOUT shows what the system actually saved before you retry, restart, or trust an AI's answer.**

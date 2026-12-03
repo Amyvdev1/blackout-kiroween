@@ -196,7 +196,7 @@
   }
   if(key==='server'){
     const evidence=q('#server-evidence');
-    function flag(){for(const row of evidence.querySelectorAll('tbody tr'))row.classList.toggle('failed-check',/^fail(?:ed)?$/i.test(row.lastElementChild?.textContent.trim()||''))}
+    function flag(){for(const row of evidence.querySelectorAll('tbody tr'))row.classList.toggle('failed-check',/^fail(?:ed)?$/i.test((window.BlackoutLanguage?.canonicalText(row.lastElementChild) ?? row.lastElementChild.textContent).trim()))}
     new MutationObserver(flag).observe(evidence,{childList:true,subtree:true});flag();
   }
 })();

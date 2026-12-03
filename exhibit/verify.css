@@ -99,6 +99,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @keyframes object-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(max-width:680px){
  #findings-title{scroll-margin-top:6rem}
+ /* The cinematic layout already reserves 58px for the sticky header. */
+ .cinematic #findings-title{scroll-margin-top:2rem}
  .bar{min-height:56px}.brand{font-size:.86rem}nav{gap:.8rem}nav a{font-size:.76rem}
  .hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:2.4rem 0 0}.object{height:clamp(140px,43vw,230px)}
  .object img{width:83%;margin-left:19%;height:100%;object-fit:cover}.object-label{right:0;bottom:3%;font-size:.5rem}

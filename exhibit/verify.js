@@ -203,7 +203,11 @@
       const link = add(box, "a", source.title + " · " + displayDate(source.deadline) + " deadline ↗", "source");
       link.href = source.url;
       for (const excerpt of source.excerpts) {
-        add(box, "p", "“" + excerpt + "” — " + source.issuer + ", " + displayDate(source.published) + ", 2025", "passage");
+        const gloss=add(box,"p",undefined,"localized-excerpt");
+        add(gloss,"strong","Translated excerpt: ");
+        add(gloss,"span",excerpt);
+        const quote=add(box, "p", "“" + excerpt + "” — " + source.issuer + ", " + displayDate(source.published) + ", 2025", "passage");
+        quote.translate=false; quote.lang="en";
       }
     }
   }

@@ -1,0 +1,7 @@
+.blackout-language {display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.2rem clamp(.75rem,4vw,3.5rem);background:#091810;color:#e7efdc;font:500 .85rem/1.2 system-ui,sans-serif;box-sizing:border-box}
+.blackout-language label {width:auto;display:inline-flex;align-items:center;gap:.55rem;margin:0;color:inherit;font:inherit}
+.blackout-language select {appearance:auto;width:auto;max-width:100%;min-height:34px;padding:.22rem .5rem;background:#12271b;color:#edffe2;border:1px solid #5b735e;border-radius:.45rem;font:inherit;cursor:pointer}
+.blackout-language select:focus-visible {outline:2px solid #c1fa82;outline-offset:2px}
+:lang(es) :is(h1,h2,h3,button),:lang(pt) :is(h1,h2,h3,button){overflow-wrap:break-word}
+video::cue {background:rgba(5,15,11,.95);color:white}
+html[lang=en] .localized-excerpt {display:none}

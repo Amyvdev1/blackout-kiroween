@@ -17,6 +17,8 @@ This public archive preserves the registered packet bytes and facilitator source
 
 ### Reproduce from a full Git clone
 
+For a multilingual practice run, use the separate [notices packet](localized/notices-reviewer.zip) or [reference packet](localized/reference-reviewer.zip). Extract the ZIP and open `START-HERE.html`. Choose English, Español or Português at the top. The files work offline. The original registration covers the English packets in `study/materials`. Record the language and packet edition when interpreting a practice result.
+
 From the repository root, create a local checkout of the exact engine release expected by the registered runner. These commands use the existing Git objects and require Python, Node and Git.
 
 ```sh
