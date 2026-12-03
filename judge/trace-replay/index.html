@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1711">
+  <title>Independent Kiro trace replay · BLACKOUT</title>
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="recording.js"></script>
+  <script defer src="replay.js"></script>
+<link rel="stylesheet" href="../../design/cinema.css"><script type="application/json" id="cinema-config">{"key": "trace", "name": "Kiro trace replay", "variant": "A", "scope": "Recorded requirement trace", "target": "#pane", "action": "Inspect the rule", "asset": "../../design/system.webp"}</script><script defer src="../../design/cinema.js"></script></head>
+<body>
+  <header>
+    <a href="../../index.html" aria-label="BLACKOUT home">BLACKOUT</a>
+    <span>Independent replay of Kiro’s work</span>
+  </header>
+  <main>
+    <h1>Can a missing check turn the trace red?</h1>
+    <p class="intro">A notice for organizations can list the same date as a household notice. Remove the test that checks which program applies, then run the trace.</p>
+    <div id="command" class="command">.kiro/specs/persisted-intake/requirements.md</div>
+    <article id="pane" aria-live="polite" aria-atomic="true">
+      <h2 id="title">R-program · lines 41–44</h2>
+      <pre id="output">SYSTEM SHALL report that the household's Individual Assistance deadline is not established</pre>
+    </article>
+    <nav aria-label="Trace replay controls">
+      <button id="source" type="button">Read rule</button>
+      <button id="remove" type="button">Remove assertion</button>
+      <button id="trace" type="button">Run trace</button>
+      <button id="restore" type="button">Restore &amp; run</button>
+      <button id="current" type="button">Check release</button>
+    </nav>
+    <p id="where" class="context">Archive 12274e4 · assertion present</p>
+    <details>
+      <summary>Inspect the source and full output</summary>
+      <p id="detail-description"></p>
+      <pre id="full-output" tabindex="0" aria-label="Full source or recorded command output"></pre>
+      <a id="source-link" href="https://github.com/Amyvdev1/blackout-kiroween/blob/12274e4a9fd9affc1724516cc774679a2ee19331/.kiro/specs/persisted-intake/requirements.md#L41-L45">Open this revision on GitHub</a>
+    </details>
+    <section aria-labelledby="reproduce-title">
+      <h2 id="reproduce-title">Reproduce the run</h2>
+      <p>This offline player shows the saved output of real Node runs. The independent recording used an exported copy of Kiro’s files. With a full Git checkout, Python and Node, run this command at the repository root to repeat the removal and restoration, verify the recorded output, and check your current revision.</p>
+      <pre class="shell">python judge/trace-replay/reproduce.py</pre>
+      <a href="reproduce.py">Inspect the reproduction script</a>
+    </section>
+    <noscript><p>Enable JavaScript for the five replay controls, or run the reproduction script locally.</p></noscript>
+  </main>
+</body>
+</html>

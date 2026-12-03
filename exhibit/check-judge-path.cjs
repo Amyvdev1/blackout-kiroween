@@ -7,10 +7,10 @@ const {chromium} = require("playwright");
 
 const sections = [
   ["index.html", "#judge-start"],
-  ["exhibit/verify.html", ".opening .primary"],
+  ["exhibit/verify.html", "#check"],
   ["exhibit/index.html", "#start-fresh"],
-  ["exhibit/server.html", ".challenge-start"],
-  ["exhibit/incident.html", ".challenge-start"],
+  ["exhibit/server.html", ".backup-picker button:first-of-type"],
+  ["exhibit/incident.html", "#incident-seed"],
   ["exhibit/answers.html", ".answer-jump"],
 ];
 const labels = ["Your role:", "What happened:", "What you're deciding:", "What to look for:", "What you'll learn:"];
@@ -95,7 +95,7 @@ async function check(browser, address, width) {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(address, {waitUntil:"domcontentloaded"});
-    assert.equal(await page.locator(".opening .primary").count(), 1);
+    assert.equal(await page.locator(".cin-stage #judge-start.primary").count(), 1);
     assert.equal(await page.locator(".blackout-position").innerText(), positioning);
     assert.equal(await page.locator(".drill-purpose").innerText(), "BLACKOUT is a recovery drill for the person who has to decide whether it's safe to act after a timeout.");
     // Follow the actual skip link from a cold page using only physical keys.
