@@ -71,7 +71,12 @@
     section.append(heading);
     for (const verdict of [result.deadline, result.intake, result.approval]) {
       const block = element("article");
-      block.append(element("h3", verdict.title), element("p", verdict.reason));
+      block.append(element("h3", verdict.title));
+      if (verdict === result.deadline) {
+        const guidance = BlackoutVerify.Deadline.countyGuidance(verdict);
+        if (guidance) block.append(element("p", guidance));
+      }
+      block.append(element("p", verdict.reason));
       section.append(block);
     }
     const download = element("button", "Export my response as JSON");

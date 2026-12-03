@@ -168,6 +168,7 @@ test("R-county a county absent from the governing notice makes coverage unverifi
   await set(page, "receipt", "match");
   await set(page, "county", "Wake");
   assert.equal(await text(page, "#deadline-title"), "Coverage unverified");
+  assert.equal(await text(page, "#deadline-title + #county-guidance"), "The March 7 notice doesn’t list Wake County, so it can’t confirm this household’s deadline.");
   assert.match(await text(page, "#deadline-why"), /Wake County is not among them/);
   assert.equal(await page.locator("#program-date").isVisible(), true);
   assert.match(await text(page, "#program-date"), /Published program date: April 7, 2025 · NC Department of Public Safety · March 7 extension/);
@@ -175,6 +176,7 @@ test("R-county a county absent from the governing notice makes coverage unverifi
   assert.equal(await text(page, "#intake-title"), "Received in this simulation");
   await set(page, "county", "Buncombe");                          // the listed county is untouched by the rule
   assert.equal(await text(page, "#deadline-title"), "Supported as of March 10");
+  assert.ok(await page.locator("#county-guidance").isHidden());
   assert.match(await text(page, "#coverage-line"), /Coverage for Buncombe County: listed in the governing notice/);
   assert.match(await text(page, "#program-date"), /Published program date: April 7, 2025/);
 });

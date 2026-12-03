@@ -240,6 +240,9 @@
 
   function render(result, focus) {
     field("deadline-title").textContent = result.deadline.title;
+    const guidance = V.Deadline.countyGuidance(result.deadline);
+    field("county-guidance").textContent = guidance;
+    field("county-guidance").hidden = !guidance;
     field("deadline-why").textContent = result.deadline.reason +
       (result.deadline.missing.length ? " Missing evidence: " + result.deadline.missing.join("; ") + "." : "");
     renderNotices(result);
@@ -365,7 +368,7 @@
     note.hidden = true;
     note.textContent = "";
     // Discard the rendered verdicts too, so none exist in the page before the next answer.
-    for (const id of ["deadline-title", "deadline-why", "program-date", "coverage-line", "intake-title", "intake-why",
+    for (const id of ["deadline-title", "county-guidance", "deadline-why", "program-date", "coverage-line", "intake-title", "intake-why",
       "decision-title", "decision-why", "change"]) field(id).textContent = "";
     for (const id of ["notices", "records", "correction"]) field(id).replaceChildren();
     previous = null;

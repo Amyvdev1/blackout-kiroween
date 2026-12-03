@@ -9,10 +9,12 @@ const source = process.argv[2] || pathToFileURL(path.resolve(__dirname, "../judg
 const testAnswer = "The household's deadline and award need more evidence. The receiver did save DEMO-017.";
 const titles = ["Coverage unverified", "Received in this simulation", "Approval unconfirmed"];
 
+const guidance = "The March 7 notice doesn’t list Wake County, so it can’t confirm this household’s deadline.";
+
 async function blind(page) {
   assert.equal(await page.locator("#verdict, video, track, a[href$='.mp4']").count(), 0);
   const dom = await page.locator("body").textContent();
-  for (const title of titles) assert.ok(!dom.includes(title), title + " leaked before submit");
+  for (const title of [...titles, guidance]) assert.ok(!dom.includes(title), title + " leaked before submit");
 }
 
 async function run(browser, width) {
@@ -51,6 +53,10 @@ async function run(browser, width) {
     await answer.fill(testAnswer);
     await submit.click();
     for (const title of titles) assert.ok(await page.getByRole("heading", {name:title, exact:true}).isVisible());
+    const explanation = page.locator("#verdict article").first().locator("h3 + p");
+    assert.equal(await explanation.innerText(), guidance);
+    assert.ok(await explanation.isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const film = page.locator("video");
     assert.ok(await film.isVisible());
     assert.match(await film.getAttribute("src"), /BLACKOUT-recovery-drill\.mp4$/);

@@ -99,6 +99,12 @@ const BlackoutVerifyDeadline = (() => {
       reason: stated + " It lists " + county + " County.", missing:[], sources};
   }
 
-  return {SNAPSHOT, NOTICES, PACKETS, OPTIONS, LISTED_COUNTIES, displayDate, fullDate, packetFingerprint, resolve};
+  function countyGuidance(deadline) {
+    if (deadline.coverage !== "unlisted") return "";
+    return "The " + displayDate(deadline.current.published) + " notice doesn’t list " + deadline.county +
+      " County, so it can’t confirm this household’s deadline.";
+  }
+
+  return {SNAPSHOT, NOTICES, PACKETS, OPTIONS, LISTED_COUNTIES, displayDate, fullDate, packetFingerprint, resolve, countyGuidance};
 })();
 if (typeof module !== "undefined") module.exports = BlackoutVerifyDeadline;
