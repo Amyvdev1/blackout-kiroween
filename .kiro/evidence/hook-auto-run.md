@@ -74,3 +74,24 @@ Missing evidence: a screenshot or log showing a hook name and output produced by
 and an enabled (not crossed-eye) hook state. The README and Devpost wording should stay at "awaits a capture".
 Not done, because no run was captured: choosing a source-of-truth hook file, recreating `check-exhibit.json` through
 the panel, and the `.kiro/evidence/README.md` and `HANDOFF.md` updates.
+
+## Guided hook and agent-edit trial, December 2, 2026 (Chicago)
+
+Codex used the Agent Hooks panel in the intake workspace to create
+[the active save hook](../hooks/verify-intake-evidence-and-plan-explanations.json).
+The form showed **Hook enabled**, **File Saved** and **Run Command**. It generated
+a two-check command for spec trace and intake. The earlier hand-written
+`verify-intake.json` is explicitly disabled to avoid duplicate execution.
+`check-verify-ui.cjs` remains in CI.
+
+Two ordinary editor saves added and removed a trailing blank line in
+`.kiro/specs/persisted-intake/requirements.md`. No automatic output appeared.
+Kiro's [File Save trigger documentation](https://kiro.dev/docs/hooks/types/)
+describes an agent edit. In the existing Debug Hook Observation Documentation
+session, Kiro then made the same reversible change using two native Replace in
+File operations. It reported successful edits and no attached check output or
+hook error. Codex verified the specification had no Git diff at the end, at
+18:21 Chicago. No checks were invoked manually during that agent trial.
+
+The enabled configuration and both kinds of saves were observed. Whether the
+command ran silently remains unknown. Automatic execution still awaits a capture.

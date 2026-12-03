@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify intake evidence and plan explanations",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "node exhibit/check-spec-trace.cjs && node exhibit/check-intake.cjs"
+      },
+      "description": "Check requirement traceability and persisted intake evidence when a matching file is saved.",
+      "matcher": "(^|[\\\\/])\\.kiro[\\\\/]specs[\\\\/].+$|(^|[\\\\/])exhibit[\\\\/](check-[^\\\\/]*\\.cjs|live-engine\\.js|verify[^\\\\/]*\\.js|[^\\\\/]*intake[^\\\\/]*)$|(^|[\\\\/])blackout[\\\\/]engine\\.py$",
+      "enabled": true
+    }
+  ]
+}
