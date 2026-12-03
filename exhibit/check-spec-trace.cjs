@@ -16,7 +16,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const SPECS = path.join(root, ".kiro", "specs");
 const TESTS = ["exhibit/check-intake.cjs", "exhibit/check-verify-ui.cjs", "exhibit/check-first-visit.cjs",
-  "exhibit/check-plan-explanations.cjs", "tests/test_already_delivered.py"]
+  "exhibit/check-plan-explanations.cjs", "tests/test_already_delivered.py", "exhibit/check-properties.cjs"]
   .map(file => path.join(root, file));
 const ID = "[A-Z]{1,3}-[a-z0-9]+(?:-[a-z0-9]+)*";
 const relative = file => path.relative(root, file).replace(/\\/g, "/");
