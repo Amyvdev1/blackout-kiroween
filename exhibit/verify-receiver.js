@@ -50,8 +50,8 @@ const BlackoutVerifyReceiver = (() => {
 
     /* Fresh read. Never reuses the connection that wrote the data. */
     function inspect(image, {caseId, application}) {
-      if (!(image instanceof Uint8Array) || image.length < 512) return {available:false, reason:"no-database"};
-      if (new TextDecoder("latin1").decode(image.subarray(0, 16)) !== MAGIC) return {available:false, reason:"not-a-database"};
+      if (!(image instanceof Uint8Array) || image.length < 512) return {available:false, application, reason:"no-database"};
+      if (new TextDecoder("latin1").decode(image.subarray(0, 16)) !== MAGIC) return {available:false, application, reason:"not-a-database"};
       let db;
       try {
         db = new SQL.Database(image);
@@ -62,10 +62,10 @@ const BlackoutVerifyReceiver = (() => {
         const decisions = rows(["SELECT application_id, outcome FROM decision WHERE case_id=? AND application_id=?", [caseId, application]])
           .map(([application_id, outcome]) => ({application_id, outcome}));
         const total = rows(["SELECT COUNT(*) FROM intake"])[0][0];
-        return {available:true, total, matching, otherApplications:others, decisions,
+        return {available:true, application, total, matching, otherApplications:others, decisions,
           artifact:{bytes:image.length, sha256:Hash.sha256(image)}, sqlite:rows(["SELECT sqlite_version()"])[0][0]};
       } catch (error) {
-        return {available:false, reason:"unreadable"};
+        return {available:false, application, reason:"unreadable"};
       } finally {
         db?.close();
       }

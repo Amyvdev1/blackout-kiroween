@@ -54,6 +54,8 @@ jobs:
         run: python comparison/check_server_preflight.py
       - name: Compare against the independent SQL check
         run: python comparison/run_comparison.py
+      - name: Replay four externally specified receiver lookups
+        run: node judge/machine-comparison/check-held-out.cjs
       # Browser checks (FV-1..FV-6, R-...): Linux only. Playwright is a development-only
       # dependency, installed outside the repository so nothing is added to the project.
       - name: Install Playwright with Chromium

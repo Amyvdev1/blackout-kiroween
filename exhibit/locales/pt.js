@@ -1,5 +1,6 @@
 window.blackoutLocales ??= {};
 window.blackoutLocales.pt = {
+ "The approval is recorded for this application. The decision does not identify which draft was approved.": "A aprovação consta deste pedido. A decisão não identifica a versão do rascunho que foi aprovada.",
  "Check both claims without answering": "Verificar as duas afirmações sem responder",
  "Application received. Approval unconfirmed.": "Pedido recebido. Aprovação por confirmar.",
  "Choose which records to inspect. The notice covers the deadline. The receiver holds individual receipts and decisions.": "Escolha os registos a consultar. O aviso indica o prazo. O sistema recetor guarda os recibos e as decisões de cada pedido.",

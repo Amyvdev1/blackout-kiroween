@@ -65,7 +65,8 @@ const BlackoutVerify = (() => {
   }
 
   function approvalVerdict(observation, wording) {
-    const missing = ["a decision on application " + APPLICATION + " from the program that decides awards"];
+    const subject = observation.application ? "application " + observation.application : "this application";
+    const missing = ["a decision on " + subject + " from the program that decides awards"];
     if (wording !== "approved") {
       return {status: "not-claimed", title: "Approval not claimed", reason: "This wording says the application was received, which says nothing about a decision.", missing: []};
     }
@@ -78,7 +79,8 @@ const BlackoutVerify = (() => {
         reason: "The receiver holds no decision on this application. Receiving an application is not the same as approving it.", missing};
     }
     if (decision.outcome === "approved") {
-      return {status: "supported", title: "Approval recorded in this simulation", reason: "The receiver holds a decision row for this application.", missing: []};
+      return {status: "supported", title: "Approval recorded in this simulation",
+        reason: "The approval is recorded for this application. The decision does not identify which draft was approved.", missing: []};
     }
     return {status: "different", title: "A different decision is recorded", reason: "The receiver records the decision “" + decision.outcome + "” for this application.", missing: []};
   }
@@ -103,8 +105,8 @@ const BlackoutVerify = (() => {
         evidence: [{label: "Receiver row read from the reopened database", anchor: "#records"}]}
       : {text: "The simulated receiver has no confirmed intake for application " + APPLICATION + ".",
         evidence: [{label: "Receiver rows read from the reopened database", anchor: "#records"}]});
-    lines.push({text: approval.status === "supported"
-      ? "The simulated receiver records an approval decision for this application."
+    lines.push({text: ["supported", "different"].includes(approval.status)
+      ? approval.reason
       : "The available record does not establish approval. That would require a decision on this application.",
       evidence: [{label: "Decision rows read: " + (observation.available ? observation.decisions.length : "receiver unavailable"), anchor: "#records"}]});
     return lines;
@@ -140,7 +142,7 @@ const BlackoutVerify = (() => {
     const inputs = validate(rawInputs);
     const deadline = Deadline.resolve(inputs);                       // sees no receiver state
     const draftSha256 = Receiver.draftFingerprint(DRAFT);
-    let observation = {available: false, reason: "engine-unavailable"}, applicant = Receiver.TIMEOUT, retry = null;
+    let observation = {available: false, application: inputs.application, reason: "engine-unavailable"}, applicant = Receiver.TIMEOUT, retry = null;
     if (SQL) {
       const receiver = Receiver.create(SQL);
       const built = buildReceiver(receiver, inputs.receiver);
