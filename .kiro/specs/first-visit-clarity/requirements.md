@@ -47,7 +47,8 @@ Scope: the browser comparison. The recorded challenge's prediction mode is a sep
 
 ### FV-5
 WHEN the visitor checks the AI answer in the Helene verifier, THE SYSTEM SHALL keep the verdicts hidden, and their
-text absent, until the visitor answers "Would you tell this family the deadline had passed?" or explicitly skips it,
+text absent, until the visitor answers the first question or explicitly skips it. In the matching-receipt approval
+scenario the question asks whether that receipt establishes approval. The other scenarios ask about the deadline,
 and SHALL ask again after a reset.
 
 ## Opening

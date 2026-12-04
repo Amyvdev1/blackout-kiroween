@@ -1,5 +1,13 @@
 window.blackoutLocales ??= {};
 window.blackoutLocales.pt = {
+ "The receiver has one matching receipt. Can you tell the family their application was approved?": "O sistema tem um recibo que corresponde à solicitação. Você pode dizer à família que a solicitação foi aprovada?",
+ "Yes, I can confirm approval": "Sim, posso confirmar a aprovação",
+ "No, I need the award decision": "Não, preciso da decisão sobre o benefício",
+ "You answered: yes, i can confirm approval. Compare that with the records below.": "Você respondeu que podia confirmar a aprovação. Compare sua resposta com os registros.",
+ "You answered: no, i need the award decision. Compare that with the records below.": "Você respondeu que precisava da decisão. Compare sua resposta com os registros.",
+ "At 0:20, compare the two timeouts. Which application reached the receiver?": "Aos 20 segundos, compare os dois casos de tempo esgotado. Qual solicitação chegou ao sistema?",
+ "Watch on YouTube ↗": "Assistir no YouTube ↗",
+ "Inspect the archived Kiro trace ↗": "Examinar o registro arquivado do Kiro ↗",
  "$250.00 recorded": "$250.00 gravado",
  "% of": "% de",
  "(before posting, after posting, after reopening SQLite, after retry):": "(antes de postar, após postar, após reabrir o SQLite, após tentar novamente):",

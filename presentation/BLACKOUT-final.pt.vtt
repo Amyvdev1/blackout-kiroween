@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.830 --> 00:00:03.730
+O tempo de espera acabou.
+Minha solicitação chegou?
+
+00:00:05.940 --> 00:00:09.100
+Uma família fictícia.
+Condado de Wake. 6 de março.
+
+00:00:12.540 --> 00:00:14.460
+A data publicada era 8 de março.
+
+00:00:14.590 --> 00:00:16.320
+O aviso não lista nenhum condado.
+
+00:00:16.540 --> 00:00:18.920
+O prazo dessa família continua sem confirmação.
+
+00:00:20.720 --> 00:00:22.950
+Interrupção antes de salvar. Zero registros.
+
+00:00:27.220 --> 00:00:29.760
+Interrupção depois. Um registro com recibo.
+
+00:00:41.710 --> 00:00:44.160
+Mude uma palavra.
+De “recebida” para “aprovada”.
+
+00:00:44.310 --> 00:00:45.790
+Falta a decisão.
+
+00:01:01.180 --> 00:01:02.590
+A reprodução reconstrói o registro.
+
+00:01:02.700 --> 00:01:05.420
+Altere um recibo e o sistema
+indica qual dado não confere.
+
+00:01:10.230 --> 00:01:12.430
+No Kiro, salvar uma especificação
+acionou este hook.
+
+00:01:12.510 --> 00:01:13.880
+As duas verificações passaram.
+
+00:01:25.510 --> 00:01:27.570
+O fim do tempo de espera
+não diz o que aconteceu.
+
+00:01:27.650 --> 00:01:29.420
+O BLACKOUT mostra o que foi salvo.

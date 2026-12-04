@@ -72,7 +72,7 @@
   }
   function tracks(video) {
     const film=video.getAttribute('src')?.split('/').pop();
-    if (film !== 'BLACKOUT-recovery-drill.mp4') return;
+    if (film !== 'BLACKOUT-recovery-drill.mp4' && film !== 'BLACKOUT-final.mp4') return;
     if (language !== 'en' && !video.querySelector('track[data-blackout]')) {
       for (const code of ['es','pt']) {
         const track = document.createElement('track');

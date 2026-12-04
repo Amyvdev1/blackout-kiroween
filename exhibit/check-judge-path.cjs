@@ -107,6 +107,8 @@ async function check(browser, address, width) {
     await page.keyboard.press("Enter");
     // FV-5: the verifier asks its question first. Still keys only: Tab to the first answer, Enter.
     await page.locator("#family-question").waitFor({state:"visible"});
+    assert.match(await page.locator("#family-question-title").innerText(), /one matching receipt.*approved\?/);
+    assert.equal(await page.locator("#answer-no").innerText(), "No, I need the award decision");
     await page.keyboard.press("Tab");
     assert.equal(await page.locator(":focus").getAttribute("id"), "answer-yes");
     await page.keyboard.press("Enter");

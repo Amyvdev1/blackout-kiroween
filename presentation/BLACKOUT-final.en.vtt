@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.830 --> 00:00:03.730
+The screen timed out.
+Did my application arrive?
+
+00:00:05.940 --> 00:00:09.100
+A fictional family.
+Wake County. March 6.
+
+00:00:12.540 --> 00:00:14.460
+March 8 was the published date.
+
+00:00:14.590 --> 00:00:16.320
+The notice lists no counties.
+
+00:00:16.540 --> 00:00:18.920
+This family's deadline is unconfirmed.
+
+00:00:20.720 --> 00:00:22.950
+Cut before the commit. Zero rows.
+
+00:00:27.220 --> 00:00:29.760
+Cut after it. One row with its receipt.
+
+00:00:41.710 --> 00:00:44.160
+Change one word.
+“Received” to “approved.”
+
+00:00:44.310 --> 00:00:45.790
+The decision is missing.
+
+00:01:01.180 --> 00:01:02.590
+Replay rebuilds it.
+
+00:01:02.700 --> 00:01:05.420
+Edit one receipt,
+and it names the mismatch.
+
+00:01:10.230 --> 00:01:12.430
+In Kiro, saving a spec ran this hook.
+
+00:01:12.510 --> 00:01:13.880
+Both checks passed.
+
+00:01:25.510 --> 00:01:27.570
+A timeout doesn't say what happened.
+
+00:01:27.650 --> 00:01:29.420
+BLACKOUT shows what was saved.

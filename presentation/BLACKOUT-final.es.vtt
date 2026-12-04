@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.830 --> 00:00:03.730
+Se agotó el tiempo de espera.
+¿Llegó mi solicitud?
+
+00:00:05.940 --> 00:00:09.100
+Una familia ficticia.
+Condado de Wake. 6 de marzo.
+
+00:00:12.540 --> 00:00:14.460
+La fecha publicada era el 8 de marzo.
+
+00:00:14.590 --> 00:00:16.320
+El aviso no menciona ningún condado.
+
+00:00:16.540 --> 00:00:18.920
+El plazo de esta familia sigue sin confirmarse.
+
+00:00:20.720 --> 00:00:22.950
+Corte antes de guardar. Cero registros.
+
+00:00:27.220 --> 00:00:29.760
+Corte después. Un registro con su recibo.
+
+00:00:41.710 --> 00:00:44.160
+Cambia una palabra.
+De «recibida» a «aprobada».
+
+00:00:44.310 --> 00:00:45.790
+Falta la resolución.
+
+00:01:01.180 --> 00:01:02.590
+La repetición lo reconstruye.
+
+00:01:02.700 --> 00:01:05.420
+Modifica un recibo y el sistema
+indica qué dato no coincide.
+
+00:01:10.230 --> 00:01:12.430
+En Kiro, guardar una especificación
+activó este hook.
+
+00:01:12.510 --> 00:01:13.880
+Ambas comprobaciones pasaron.
+
+00:01:25.510 --> 00:01:27.570
+Un tiempo de espera agotado
+no indica qué ocurrió.
+
+00:01:27.650 --> 00:01:29.420
+BLACKOUT muestra qué se guardó.

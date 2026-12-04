@@ -317,11 +317,22 @@
   question.hidden = true;
   question.setAttribute("role", "group");
   question.setAttribute("aria-labelledby", "family-question-title");
-  const prompt = add(question, "p", "Before you see the records: would you tell this family the deadline had passed?");
+  const deadlineQuestion = "Before you see the records: would you tell this family the deadline had passed?";
+  const approvalQuestion = "The receiver has one matching receipt. Can you tell the family their application was approved?";
+  const prompt = add(question, "p", deadlineQuestion);
   prompt.id = "family-question-title";
   prompt.tabIndex = -1;
   const choices = add(question, "div", undefined, "actions");
   const answers = {yes: "Yes, it had passed", no: "No, it was still open", skip: "Skip and show the evidence"};
+  const approvalAnswers = {yes: "Yes, I can confirm approval", no: "No, I need the award decision", skip: answers.skip};
+  const asksAboutApproval = () => field("wording").value === "approved" && field("receipt").value === "match";
+  function updateQuestion() {
+    const approval = asksAboutApproval();
+    prompt.textContent = approval ? approvalQuestion : deadlineQuestion;
+    for (const [choice, label] of Object.entries(approval ? approvalAnswers : answers)) {
+      field("answer-" + choice).textContent = label;
+    }
+  }
   for (const [choice, label] of Object.entries(answers)) {
     const button = add(choices, "button", label, choice === "skip" ? "quiet" : "primary");
     button.type = "button";
@@ -330,7 +341,7 @@
       answer = choice;
       question.hidden = true;
       note.textContent = choice === "skip" ? "You skipped the question. The records are below."
-        : "You answered: " + label.toLowerCase() + ". Compare that with the records below.";
+        : "You answered: " + (asksAboutApproval() ? approvalAnswers[choice] : label).toLowerCase() + ". Compare that with the records below.";
       note.hidden = false;
       active = true;
       run(true);
@@ -342,6 +353,7 @@
   field("check").after(question, note);
   field("check").addEventListener("click", () => {
     if (!answer) {
+      updateQuestion();
       question.hidden = false;
       prompt.focus();
       return;
@@ -352,6 +364,7 @@
   for (const id of ["receipt", "day", "packet", "claim", "county", "wording"]) {
     field(id).addEventListener("change", () => {
       syncSentence();
+      if (!question.hidden) updateQuestion();
       if (active) run();
     });
   }

@@ -92,7 +92,8 @@ async function exercise(browser, base, width) {
     assert.equal(await page.locator('#judge-start').count(),1);
     await page.click('#watch');
     const film=page.locator('#film[open] video');
-    assert.match(await film.getAttribute('src'), /BLACKOUT-recovery-drill\.mp4$/);
+    assert.match(await film.getAttribute('src'), /BLACKOUT-final\.mp4$/);
+    assert.equal(await film.locator('track[kind=captions][srclang=en]').count(),1);
     await film.locator('track[srclang=pt]').waitFor({state:'attached'});
     assert.equal(await film.evaluate(v=>Array.from(v.textTracks).find(t=>t.language==='pt')?.mode),'showing');
     await page.click('#close-film');
