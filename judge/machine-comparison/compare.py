@@ -150,6 +150,10 @@ The combined notice-and-SQL baseline agrees with BLACKOUT on all 18 claim result
 
 The full engine check crosses two counties, both sides of the save, both wordings (*received* or *approved*), and five award states (none, approval or denial for either applicant). It checks all **{matrix_count} valid combinations and {matrix_count * 3} claim results** against native SQL and the notice. Eight combinations are excluded because the target cannot legitimately receive an award before its only intake. The other applicant already has a receipt in every case. All runs use one historical date and synthetic records.
 
+### Four held-out receiver lookups
+
+[Read the external AI reviewer's four predictions, the two original failures and the repair results](held-out-review.md). Run `node judge/machine-comparison/check-held-out.cjs` to reproduce them.
+
 ### Reproduce
 
 Run `python judge/machine-comparison/compare.py --check` from the repository root with Node and Python. The command creates fresh SQLite files, checks their hashes against BLACKOUT, opens them read-only with Python's SQLite driver, and verifies this page. The receipt query matches case, application and draft fingerprint. The decision query matches case and application. The notice baseline is a manual transcription for two counties on one date.
