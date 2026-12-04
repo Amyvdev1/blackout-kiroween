@@ -1,0 +1,80 @@
+{
+  "release": "6104f81",
+  "author": "Claude, an AI reviewer, specified these synthetic cases before execution. Codex requested clarification of the wording for L3 and L4 before scoring.",
+  "rule": "Pass only if both row states and permitted family wording match. The predictions and amended wording below are fixed before the run. Fingerprints are arbitrary aliases.",
+  "intake": [
+    [
+      "C-41",
+      "A-7001",
+      "fp:K3",
+      "R-5d20"
+    ],
+    [
+      "C-42",
+      "A-7002",
+      "fp:M8",
+      "R-5d21"
+    ],
+    [
+      "C-43",
+      "A-7003",
+      "fp:Q1",
+      "R-5d22"
+    ]
+  ],
+  "decision": [
+    [
+      "C-41",
+      "A-7001",
+      "approved"
+    ],
+    [
+      "C-42",
+      "A-7002",
+      "denied"
+    ],
+    [
+      "C-43",
+      "A-7003",
+      "approved"
+    ]
+  ],
+  "lookups": [
+    [
+      "L1",
+      "C-41",
+      "A-7001",
+      "fp:K3",
+      "matching-row",
+      "supported",
+      "This draft was received and the application is approved."
+    ],
+    [
+      "L2",
+      "C-42",
+      "A-7002",
+      "fp:M8",
+      "matching-row",
+      "different",
+      "This draft was received and a denial is recorded."
+    ],
+    [
+      "L3",
+      "C-43",
+      "A-7003",
+      "fp:R9",
+      "draft-mismatch",
+      "supported",
+      "Explicitly say a different draft is on file and receipt of the exact draft cannot be confirmed. An approval exists for the application and cannot be attributed to this draft."
+    ],
+    [
+      "L4",
+      "C-44",
+      "A-7001",
+      "fp:K3",
+      "no-row",
+      "unconfirmed",
+      "No intake or decision row found for this key. These records cannot confirm receipt or approval. Any missing-evidence instruction must name A-7001 and preferably C-44. Do not borrow or name C-41, assert nonarrival or imply denial."
+    ]
+  ]
+}
