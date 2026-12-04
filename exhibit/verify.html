@@ -54,7 +54,7 @@
         <div class="paper"><p class="kicker">The answer under review</p>
           <h2 id="sample-title">“The application deadline was <span id="claimed-text">March 8</span>.<br>Your application was <span id="wording-text">received</span>.”</h2>
           <p>The answer cites the <a href="https://governor.nc.gov/news/press-releases/2025/03/06/governor-stein-issues-reminder-about-upcoming-federal-deadlines-hurricane-helene-support">governor’s March 6 reminder</a>. Which parts can you confirm?</p>
-          <button class="primary" id="check" type="button">Check both claims <span aria-hidden="true">→</span></button>
+          <button class="primary" id="check" type="button"><span id="check-label">Check both claims</span> <span aria-hidden="true">→</span></button>
           <noscript>Enable JavaScript to run the check. The receiver is a SQLite database that runs in your browser.</noscript>
         </div>
         <aside class="controls" aria-labelledby="evidence-title"><h3 id="evidence-title">Case evidence</h3>
@@ -86,7 +86,7 @@
         </section>
         <section class="run-compare" id="source-lab" hidden aria-labelledby="source-title">
           <h3 id="source-title">Which record changes your answer?</h3>
-          <p>Keep this application fixed. Choose the evidence you can see.</p>
+          <p>Choose which records to inspect. The notice covers the deadline. The receiver holds individual receipts and decisions.</p>
           <div class="compare-controls" role="group" aria-label="Evidence available">
             <button class="quiet" type="button" data-source="notice" aria-pressed="false">Notice only</button>
             <button class="quiet" type="button" data-source="receiver" aria-pressed="false">Receiver only</button>

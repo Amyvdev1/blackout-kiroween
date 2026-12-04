@@ -1,5 +1,8 @@
 window.blackoutLocales ??= {};
 window.blackoutLocales.es = {
+ "Check both claims without answering": "Verificar ambas afirmaciones sin responder",
+ "Application received. Approval unconfirmed.": "Solicitud recibida. Aprobación sin confirmar.",
+ "Choose which records to inspect. The notice covers the deadline. The receiver holds individual receipts and decisions.": "Elige qué registros consultar. El aviso indica el plazo. El sistema receptor guarda los recibos y las decisiones de cada solicitud.",
  "The receiver has one matching receipt. Can you tell the family their application was approved?": "El sistema tiene un recibo que coincide con la solicitud. ¿Puedes decirle a la familia que su solicitud fue aprobada?",
  "Yes, I can confirm approval": "Sí, puedo confirmar la aprobación",
  "No, I need the award decision": "No, necesito la resolución de la ayuda",

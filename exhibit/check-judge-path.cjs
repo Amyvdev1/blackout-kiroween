@@ -113,6 +113,8 @@ async function check(browser, address, width) {
     assert.equal(await page.locator(":focus").getAttribute("id"), "answer-yes");
     await page.keyboard.press("Enter");
     await page.locator('#findings[data-state="fresh"][aria-busy="false"]').waitFor({state:"visible"});
+    const receiptVerdict = "Application received. Approval unconfirmed.";
+    assert.equal(await page.locator("#findings-title").innerText(), receiptVerdict);
     assert.equal(await page.locator("#intake-title").innerText(), "Received in this simulation");
     assert.equal(await page.locator("#decision-title").innerText(), "Approval unconfirmed");
     assert.match(await page.locator("#decision-why").innerText(), /Missing evidence: a decision on application DEMO-017/);
@@ -131,6 +133,18 @@ async function check(browser, address, width) {
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.deepEqual(errors, []);
+    await page.locator('[data-source="both"]').click();
+    assert.match(await page.locator("#source-verdicts").innerText(), /Approval unconfirmed.*0 matching decision rows/s);
+    await page.reload();
+    await page.locator("#judge-start").click();
+    await page.locator("#judge-start").click();
+    assert.ok(await page.locator("#findings").isHidden());
+    await page.getByRole("button", {name:"Check both claims without answering"}).click();
+    await page.locator("#findings").waitFor({state:"visible"});
+    assert.equal(await page.locator("#findings-title").innerText(), receiptVerdict);
+    await page.selectOption("#receipt", "draft");
+    await page.waitForFunction(() => document.getElementById("findings").getAttribute("aria-busy") === "false");
+    assert.equal(await page.locator("#findings-title").innerText(), "What the records say.");
     console.log(width + "px PASS: Tab, Enter, Enter from root; matching intake and missing award decision; no overflow or page error.");
     await page.goto(address + "#live");
     await page.waitForURL("**/exhibit/index.html#live");

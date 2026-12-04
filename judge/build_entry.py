@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def entry():
     page = (ROOT / "exhibit/verify.html").read_text(encoding="utf-8")
     deep_link = ('<script>{const params=new URLSearchParams(location.search);'
-                 'params.delete("lang");if (params.size || location.hash) '
+                 'params.delete("lang");if (params.size || ["#live","#predict","#compare","#inspect","#tools"].includes(location.hash)) '
                  'location.replace("exhibit/index.html" + location.search + location.hash);}</script>')
     page = page.replace("<head>", "<head>\n" + deep_link, 1)
     def local_url(match):

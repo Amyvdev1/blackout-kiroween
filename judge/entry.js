@@ -13,5 +13,6 @@ document.getElementById("judge-start").addEventListener("click", () => {
     control.value = value;
     control.dispatchEvent(new Event("change", {bubbles:true}));
   }
-  document.getElementById("check").click();
+  if (document.getElementById("family-question").hidden) document.getElementById("check").click();
+  else document.getElementById("family-question-title").focus();
 });

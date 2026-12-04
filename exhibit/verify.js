@@ -39,6 +39,7 @@
     field("case-county").textContent = field("county").value + " County, NC";
   }
   function markStale() {
+    field("findings-title").textContent = "What the records say.";
     clearComparison();
     field("source-lab").hidden = true;
     lastRecord = null;
@@ -243,6 +244,10 @@
   }
 
   function render(result, focus) {
+    if (result.inputs.wording === "approved" && result.intake.status === "received" &&
+        result.approval.status === "unconfirmed" && result.observation.available && result.observation.decisions.length === 0) {
+      field("findings-title").textContent = "Application received. Approval unconfirmed.";
+    }
     field("deadline-title").textContent = result.deadline.title;
     const guidance = V.Deadline.countyGuidance(result.deadline);
     field("county-guidance").textContent = guidance;
@@ -340,6 +345,7 @@
     button.addEventListener("click", () => {
       answer = choice;
       question.hidden = true;
+      field("check-label").textContent = "Check both claims";
       note.textContent = choice === "skip" ? "You skipped the question. The records are below."
         : "You answered: " + (asksAboutApproval() ? approvalAnswers[choice] : label).toLowerCase() + ". Compare that with the records below.";
       note.hidden = false;
@@ -353,8 +359,13 @@
   field("check").after(question, note);
   field("check").addEventListener("click", () => {
     if (!answer) {
+      if (!question.hidden) {
+        field("answer-skip").click();
+        return;
+      }
       updateQuestion();
       question.hidden = false;
+      field("check-label").textContent = "Check both claims without answering";
       prompt.focus();
       return;
     }
@@ -382,6 +393,8 @@
     active = false;
     answer = null;                            // FV-5: a reset visitor is asked again
     question.hidden = true;
+    field("check-label").textContent = "Check both claims";
+    field("findings-title").textContent = "What the records say.";
     note.hidden = true;
     note.textContent = "";
     // Discard the rendered verdicts too, so none exist in the page before the next answer.
